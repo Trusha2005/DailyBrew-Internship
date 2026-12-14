@@ -23,3 +23,5 @@ htmlcov/
 .env.*
 !.env.example
 **/.streamlit/secrets.toml
+# Internal project documentation
+/docs/
