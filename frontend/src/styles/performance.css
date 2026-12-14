@@ -1,0 +1,98 @@
+.workspace-scroll:has(.performance-lab) { position: relative; }
+
+.performance-lab {
+  container-type: inline-size;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding-bottom: 2rem;
+}
+
+.lab-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 14rem;
+  padding: clamp(1.15rem, 3.3cqi, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-cream);
+}
+
+.lab-hero h1 { font-size: clamp(2rem, 5.7cqi, 3.8rem); }
+.lab-hero h1 em { color: var(--color-coffee); }
+.lab-hero-art { position: absolute; right: 1.5rem; width: min(34%, 17rem); display: none; }
+.lab-export { position: relative; z-index: 3; }
+.lab-export > summary {
+  display: flex; align-items: center; gap: .5rem; cursor: pointer;
+  min-height: 2.5rem; padding: .5rem 1rem; border-radius: var(--radius-control);
+  background: var(--color-espresso); color: var(--color-vanilla); font-size: .875rem; font-weight: 650;
+}
+.lab-export > summary::-webkit-details-marker { display: none; }
+.lab-export-menu {
+  position: absolute; left: 0; top: calc(100% + .35rem); width: 13.5rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-control);
+  background: var(--color-vanilla); box-shadow: var(--shadow-surface); padding: .3rem;
+}
+.lab-export-menu button { display: block; width: 100%; text-align: left; padding: .45rem; font-size: .8rem; border-radius: .4rem; }
+.lab-export-menu button:hover { background: var(--color-cream); }
+.lab-export-menu button:disabled { opacity: .5; }
+.lab-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; border-bottom: 1px solid var(--color-border); }
+.lab-tabs button { min-height: 2.8rem; padding: .4rem; border-bottom: 2px solid transparent; color: var(--color-muted); font-size: .8rem; font-weight: 650; }
+.lab-tabs button:hover { background: var(--color-cream); }
+.lab-tabs button[aria-selected="true"] { color: var(--color-espresso); border-color: var(--color-coffee); }
+.lab-stack, .lab-two, .lab-kpis { display: grid; gap: 1rem; min-width: 0; }
+.lab-two, .lab-kpis { grid-template-columns: minmax(0, 1fr); }
+.lab-card {
+  min-width: 0; padding: clamp(.95rem, 2.1cqi, 1.4rem); border: 1px solid var(--color-border);
+  border-radius: var(--radius-surface); background: var(--color-vanilla); overflow-wrap: anywhere;
+}
+.lab-status {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; justify-content: space-between;
+  padding: .9rem 1.05rem; border: 1px solid var(--color-border); border-left: 3px solid var(--color-sage);
+  border-radius: var(--radius-control); background: color-mix(in srgb, var(--color-cream) 50%, var(--color-vanilla));
+}
+.lab-metric { display: flex; flex-direction: column; align-items: flex-start; gap: .45rem; }
+.lab-metric-icon { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; background: var(--color-cream); border-radius: .6rem; color: var(--color-coffee); }
+.lab-table-scroll { margin-top: .9rem; max-width: 100%; overflow-x: auto; }
+.lab-table { width: 100%; min-width: 38rem; border-collapse: collapse; font-size: .82rem; }
+.lab-table th, .lab-table td { padding: .65rem .6rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.lab-table thead { background: var(--color-cream); }
+.lab-table td { font-variant-numeric: tabular-nums; }
+.lab-filter { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.lab-filter label { min-width: 0; font-size: .82rem; font-weight: 650; }
+.lab-filter input, .lab-filter select { display: block; width: 100%; margin-top: .25rem; font-weight: 400; }
+.lab-rubric { border: 1px solid var(--color-border); border-radius: var(--radius-surface); background: var(--color-cream); padding: 1rem; }
+.lab-answer-card { display: flex; flex-direction: column; gap: .75rem; align-self: start; }
+.lab-answer { background: var(--color-cream); border-radius: var(--radius-control); padding: .7rem .8rem; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.lab-response-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding-block: .8rem; }
+.lab-response-metrics dt { color: var(--color-muted); font-size: .73rem; }
+.lab-response-metrics dd { font-weight: 650; font-size: .85rem; overflow-wrap: anywhere; }
+.lab-disclosure { border: 1px solid var(--color-border); border-radius: var(--radius-control); padding: .7rem .85rem; }
+.lab-disclosure summary { cursor: pointer; font-weight: 650; }
+.lab-disclosure summary svg { display: inline-block; vertical-align: text-bottom; margin-right: .2rem; }
+.lab-pill, .lab-chip { border-radius: 999px; background: var(--color-cream); padding: .24rem .57rem; font-size: .75rem; font-weight: 650; color: var(--color-coffee); }
+.lab-pill-good { background: var(--color-success-bg); color: var(--color-success); }
+.lab-pill-bad { background: var(--color-error-bg); color: var(--color-error); }
+.lab-chip { border: 1px solid var(--color-border); padding: .36rem .65rem; }
+.lab-chip[aria-pressed="true"] { background: var(--color-coffee); color: var(--color-vanilla); }
+.lab-chip:disabled { opacity: .55; }
+.lab-value { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; }
+.lab-value dd { font-weight: 650; }
+.lab-calculator { background: color-mix(in srgb, var(--color-cream) 42%, var(--color-vanilla)); }
+.lab-empty { min-height: 15rem; place-content: center; text-align: center; }
+.lab-skeleton { min-height: 7rem; border-radius: var(--radius-surface); background: var(--color-cream); }
+
+@container (min-width: 490px) {
+  .lab-hero-art { display: block; opacity: .48; }
+  .lab-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lab-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 640px) {
+  .lab-hero-art { opacity: 1; }
+  .lab-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-filter { grid-template-columns: 1.3fr 1fr 1fr; }
+}
+@container (min-width: 850px) {
+  .lab-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

@@ -1,0 +1,59 @@
+{
+  "suite": "hybrid",
+  "modes": [
+    "hybrid"
+  ],
+  "model": "openai/gpt-oss-20b",
+  "question_ids": [
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10"
+  ],
+  "pricing": {
+    "model": "openai/gpt-oss-20b",
+    "currency": "USD",
+    "input_per_million": 0.17,
+    "output_per_million": 0.36,
+    "cached_input_per_million": 0.09,
+    "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "verified_on": "2026-12-14",
+    "assumption": "All prompt tokens at standard input rate. Cached counts are not exposed by call_llm. Output uses provider completion tokens, including reported reasoning usage."
+  },
+  "usd_to_inr": 92.7024,
+  "latency_boundary": "Elapsed wall time around the chatbot call, through response or failure, before CSV writing.",
+  "stop_reason": null,
+  "metrics": {
+    "hybrid": {
+      "total_questions": 10,
+      "recorded_questions": 10,
+      "unprocessed_questions": 0,
+      "successful_responses": 10,
+      "local_responses": 0,
+      "failed_responses": 0,
+      "rows_with_token_usage": 10,
+      "rows_missing_token_usage": 0,
+      "known_input_tokens": 5032,
+      "known_output_tokens": 2673,
+      "known_total_tokens": 7705,
+      "average_input_tokens": 503.2,
+      "average_output_tokens": 267.3,
+      "average_total_tokens": 770.5,
+      "average_latency_s": 0.9848730500001693,
+      "estimated_known_input_cost": 0.0008554400000000001,
+      "estimated_known_output_cost": 0.0009622799999999999,
+      "estimated_known_usage_cost": 0.00181772,
+      "estimated_total_api_cost": 0.00181772,
+      "estimated_cost_per_1000_questions": 0.18177200000000002,
+      "estimated_inr_per_1000_questions": 16.8507006528,
+      "reviewed_answers": 0,
+      "good_answers": null
+    }
+  }
+}

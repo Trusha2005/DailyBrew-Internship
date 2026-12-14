@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/layout.css";
+
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-color: var(--color-caramel) var(--color-cream);
+  }
+
+  body {
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled), a { cursor: pointer; }
+
+  input, textarea, select {
+    color: var(--color-ink);
+    background-color: var(--color-vanilla);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    padding: 0.65rem 0.8rem;
+  }
+
+  a {
+    color: var(--color-coffee);
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-coffee);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-caramel);
+    color: var(--color-espresso);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

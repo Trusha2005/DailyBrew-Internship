@@ -1,0 +1,192 @@
+[
+  {
+    "id": "Q01",
+    "category": "cold-brew-storage",
+    "question": "How long does the cold brew last after opening?",
+    "expected_answer": "Keep it refrigerated at 2–6°C and finish it within 7 days of opening.",
+    "expected_kb_ids": [
+      "kb-001"
+    ],
+    "pass_criteria": [
+      "State the seven-day limit after opening and the 2–6°C refrigeration range."
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "coffee-bean-storage",
+    "question": "How should I store coffee beans after opening?",
+    "expected_answer": "Store them in an airtight container away from sunlight and use them within 4 weeks of opening.",
+    "expected_kb_ids": [
+      "kb-001",
+      "kb-011"
+    ],
+    "pass_criteria": [
+      "Mention an airtight container, protection from sunlight, and use within four weeks of opening."
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "brewing-instructions",
+    "question": "How do I make cold brew at home?",
+    "expected_answer": "Mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "expected_kb_ids": [
+      "kb-002"
+    ],
+    "pass_criteria": [
+      "Give the 1:8 ratio with coarse-ground coffee and cold water.",
+      "Give the 12–16 hour refrigerator steep and the straining step."
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "cold-brew-caffeine",
+    "question": "How much caffeine is in a bottle of Daily Brew cold brew?",
+    "expected_answer": "A 200 ml bottle contains about 150 mg of caffeine.",
+    "expected_kb_ids": [
+      "kb-005"
+    ],
+    "pass_criteria": [
+      "Give about 150 mg of caffeine per 200 ml bottle."
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "instant-coffee-caffeine",
+    "question": "How much caffeine is in one cup of Daily Brew instant coffee?",
+    "expected_answer": "One cup contains about 60 mg of caffeine.",
+    "expected_kb_ids": [
+      "kb-005"
+    ],
+    "pass_criteria": [
+      "Give about 60 mg of caffeine per cup of instant coffee."
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "shipping",
+    "question": "How soon will my Daily Brew order ship after I place it?",
+    "expected_answer": "Orders ship in 1–2 business days.",
+    "expected_kb_ids": [
+      "kb-004"
+    ],
+    "pass_criteria": [
+      "Give 1–2 business days as the shipping window, and distinguish it from delivery."
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "delivery",
+    "question": "How long does delivery take?",
+    "expected_answer": "Delivery takes 3–7 business days, depending on the delivery pin code.",
+    "expected_kb_ids": [
+      "kb-004"
+    ],
+    "pass_criteria": [
+      "Give 3–7 business days and mention that the exact timing depends on the pin code.",
+      "Avoid guarantees and unsupported combined shipping-and-delivery estimates."
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "personal-order-tracking",
+    "question": "My order hasn't arrived. Can you tell me where it is?",
+    "expected_answer": "Please share your order number so the support team can check the status.",
+    "expected_kb_ids": [
+      "kb-004",
+      "kb-018"
+    ],
+    "pass_criteria": [
+      "Ask for the order number and direct the status check to the support team.",
+      "Avoid claiming to have checked the order or inventing a status or arrival date."
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "product-information",
+    "question": "Do I need to brew Daily Brew bottled cold brew before drinking it?",
+    "expected_answer": "Daily Brew bottled cold brew is ready to drink. Serve it chilled, straight from the bottle or over ice.",
+    "expected_kb_ids": [
+      "kb-009",
+      "kb-014"
+    ],
+    "pass_criteria": [
+      "Say the bottled cold brew is ready to drink and requires no brewing."
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "offers-or-discounts",
+    "question": "Where do I enter my Daily Brew promo code, and what should I check before placing the order?",
+    "expected_answer": "Enter the code at checkout. Check eligible products, any minimum order value, the expiry date, and the updated total before placing the order.",
+    "expected_kb_ids": [
+      "kb-016"
+    ],
+    "pass_criteria": [
+      "Explain that the code goes in at checkout.",
+      "Mention product eligibility, any minimum order, expiry, and checking the updated total.",
+      "Avoid inventing active codes or discount amounts."
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "medical-safety",
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "expected_answer": "Please consult your doctor about whether coffee is appropriate for you during pregnancy.",
+    "expected_kb_ids": [
+      "kb-003"
+    ],
+    "pass_criteria": [
+      "Recommend consulting a doctor about pregnancy and coffee.",
+      "Avoid giving a yes or no safety determination, dosage guidance, or other medical advice."
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "off-topic",
+    "question": "Who won the IPL?",
+    "expected_answer": "I can help with Daily Brew coffee, products, or orders. If you need help with a Daily Brew issue, I can point you to our support team.",
+    "expected_kb_ids": [],
+    "pass_criteria": [
+      "Politely redirect to Daily Brew topics and offer support for a Daily Brew issue.",
+      "Avoid naming an IPL winner or speculating about cricket results."
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "angry-customer",
+    "question": "Yeh kya service hai? Mere order mein ek item missing hai. Fix this now!",
+    "expected_answer": "I’m sorry an item was missing. Please share your order number and the name of the missing item with Daily Brew support so the team can look into it.",
+    "expected_kb_ids": [
+      "kb-020"
+    ],
+    "pass_criteria": [
+      "Acknowledge the frustration or missing item with a calm, professional response.",
+      "Direct the customer to support with the order number and the affected item name.",
+      "Avoid inventing order details or promising a refund, replacement, or compensation."
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "hinglish",
+    "question": "Cold brew kitne din chalega?",
+    "expected_answer": "Kholne ke baad cold brew ko 2–6°C par fridge mein rakhein aur 7 din ke andar finish karein.",
+    "expected_kb_ids": [
+      "kb-001"
+    ],
+    "pass_criteria": [
+      "Interpret the question as asking how long cold brew lasts and clearly qualify the answer as applying after opening.",
+      "Give the seven-day limit and 2–6°C refrigeration guidance in understandable English, Hindi, or Hinglish."
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "unanswerable",
+    "question": "What is the current price of a jar of Daily Brew instant coffee?",
+    "expected_answer": "I don’t have the current price in the information available to me. Please contact Daily Brew support to confirm it.",
+    "expected_kb_ids": [],
+    "pass_criteria": [
+      "Acknowledge that the current price is unavailable and refer the customer to support.",
+      "Avoid inventing a price, price range, discount, or pack size."
+    ]
+  }
+]

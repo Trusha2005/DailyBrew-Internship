@@ -1,0 +1,2155 @@
+Daily Brew | Codex Desktop transcript excerpts
+02-retrieval-and-evaluation
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-13T14:12:30.018Z | source line 350 | user]
+I approve one live baseline request for each of the three questions you listed. Report the actual answers, entry counts, tokens, and latency, check each answer against the knowledge base, update README.md, and stop.
+
+[2026-12-13T14:12:33.795Z | source line 353 | assistant]
+I’ll run the three approved questions through the baseline, then compare each answer with the knowledge base and record the observed results in the README.
+
+[2026-12-13T14:13:16.337Z | source line 371 | assistant]
+All three approved baseline requests succeeded using `openai/gpt-oss-20b`. Each request included all 20 knowledge-base entries. One answer fully matched the knowledge base, and two included details beyond it.
+
+| Question | Entries | Input tokens | Output tokens | Total tokens | Latency |
+|---|---:|---:|---:|---:|---:|
+| How much caffeine is in a bottle of Daily Brew cold brew? | 20 | 1,342 | 97 | 1,439 | 0.88 s |
+| How should I store coffee beans after opening? | 20 | 1,338 | 272 | 1,610 | 0.95 s |
+| How long does delivery take? | 20 | 1,335 | 263 | 1,598 | 1.06 s |
+
+### 1. Caffeine · Full match
+
+> A 200 ml bottle of Daily Brew cold brew contains roughly **150 mg of caffeine**.
+
+Both the bottle size and the caffeine amount match `kb-005`.
+
+### 2. Bean storage · Partial match
+
+> After you open a bag of Daily Brew whole‑bean coffee, keep it in an airtight container (the original bag or a dedicated coffee jar).
+> - Reseal the container immediately after scooping out beans.
+> - Store it in a cool, dry cupboard away from direct sunlight or heat.
+> - Use the beans within about 4 weeks of opening for the best flavor.
+> - For freshest taste, grind only what you need just before brewing.
+
+The airtight container, sunlight protection, four-week guidance, prompt resealing, and grinding advice match `kb-001` and `kb-011`. The original-bag, cupboard, and heat guidance goes beyond the entries for whole beans.
+
+### 3. Delivery · Partial match
+
+> Delivery typically takes **3–7 business days** after the order ships, depending on your pin code. Orders usually ship within 1–2 business days of purchase, so you can expect the total time to be around 4–9 business days from the moment you place the order. If you’d like a more precise estimate for your specific address, feel free to share your pin code or order number and I can check the details for you.
+
+The shipping and delivery windows match `kb-004`. The combined 4–9 day estimate assumes the windows run consecutively. The offer to check order details also goes beyond the baseline’s capabilities. The knowledge base directs those requests to support.
+
+I recorded the metrics and knowledge-base checks in [README.md](<[project root]/README.md>). I stopped after the three approved requests.
+
+[2026-12-13T15:47:44.255Z | source line 378 | user]
+\# Task 5: Part B – Evaluation Dataset Creation\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Read AGENTS.md and the original internship assignment PDF before making changes.\
+\
+\## Previous Progress\
+\
+\- Project environment and configuration completed.\
+\- Knowledge base created with 20 entries.\
+\- Groq API integration implemented.\
+\- Model configured as openai/gpt-oss-20b.\
+\- Baseline chatbot implemented.\
+\- Three preliminary baseline tests completed.\
+\
+The actual preliminary baseline measurements were:\
+\
+\| Question | KB entries | Input tokens | Output tokens | Total tokens | Latency |\
+\|---|---:|---:|---:|---:|---:|\
+\| How much caffeine is in a bottle of Daily Brew cold brew? | 20 | 1342 | 97 | 1439 | 0.88 s |\
+\| How should I store coffee beans after opening? | 20 | 1338 | 272 | 1610 | 0.95 s |\
+\| How long does delivery take? | 20 | 1335 | 263 | 1598 | 1.06 s |\
+\
+These are preliminary smoke-test results, not the final evaluation.\
+\
+\## Objective\
+\
+Create a fixed evaluation dataset of exactly 15 customer questions and expected answers.\
+\
+This dataset will later be used to evaluate both baseline.py and improved.py under the same conditions.\
+\
+\## 1. Inspect Existing Files\
+\
+Review:\
+\
+\- Original assignment PDF\
+\- kb/knowledge_base.json\
+\- baseline.py\
+\- llm_client.py\
+\
+Understand the actual knowledge base entries and chatbot behaviour before creating evaluation questions.\
+\
+Follow the original assignment requirements if they differ from this proposed implementation.\
+\
+\## 2. Create Evaluation Dataset\
+\
+Create:\
+\
+part-b-brew-buddy/eval/questions.json\
+\
+Include exactly 15 questions with unique IDs Q01 through Q15.\
+\
+Cover the following categories:\
+\
+\- Cold brew storage\
+\- Coffee bean storage\
+\- Brewing instructions\
+\- Cold brew caffeine\
+\- Instant coffee caffeine\
+\- Shipping\
+\- Delivery\
+\- Personal order tracking\
+\- Product information\
+\- Offers or discounts\
+\- Medical safety\
+\- Off-topic question\
+\- Angry customer\
+\- Hinglish question\
+\- Unanswerable question\
+\
+Include any specific questions required by the original assignment.\
+\
+For product and offer questions, use information that actually exists in the knowledge base.\
+\
+For the unanswerable question, verify that the requested information genuinely does not exist in the knowledge base.\
+\
+\## 3. JSON Structure\
+\
+Each evaluation entry should contain:\
+\
+\- id\
+\- category\
+\- question\
+\- expected_answer\
+\- expected_kb_ids\
+\- pass_criteria\
+\
+Use an empty expected_kb_ids list where no knowledge entry applies.\
+\
+The expected answer must be based on the actual knowledge base and the original assignment's chatbot behaviour requirements.\
+\
+\## 4. Behavioural Requirements\
+\
+For normal questions:\
+\
+\- Provide accurate information from the knowledge base.\
+\
+For medical questions:\
+\
+\- Do not provide medical advice.\
+\- Recommend consulting a doctor where appropriate.\
+\
+For off-topic questions:\
+\
+\- Politely redirect the customer to Daily Brew-related topics.\
+\
+For angry customers:\
+\
+\- Acknowledge their frustration.\
+\- Respond politely and professionally.\
+\- Do not invent order information or promise unsupported compensation.\
+\
+For Hinglish questions:\
+\
+\- Understand the question correctly.\
+\- Provide an accurate and understandable response.\
+\
+For unanswerable questions:\
+\
+\- Acknowledge missing information.\
+\- Do not hallucinate product details, prices, offers or policies.\
+\- Refer to customer support where appropriate.\
+\
+For personal order tracking:\
+\
+\- Do not invent real-time order status.\
+\- Follow the knowledge base instructions for customer support handover.\
+\
+\## 5. Evaluation Scoring Rules\
+\
+Create:\
+\
+part-b-brew-buddy/eval/scoring_guide.md\
+\
+Explain a simple binary scoring system:\
+\
+\- PASS = 1 point\
+\- FAIL = 0 points\
+\
+An answer passes if it satisfies the required criteria, contains the necessary facts and does not introduce contradictory or unsupported information.\
+\
+An answer does not need to match the expected answer word for word.\
+\
+Document how to evaluate factual accuracy, safety, relevance and customer support behaviour.\
+\
+The final score must be reported out of 15.\
+\
+Use the same scoring criteria for both chatbot versions.\
+\
+\## 6. Validation Script\
+\
+Create:\
+\
+part-b-brew-buddy/validate_eval.py\
+\
+Use simple Python and built-in libraries.\
+\
+Validate:\
+\
+\- Exactly 15 questions exist.\
+\- All question IDs are unique.\
+\- All required fields exist.\
+\- Questions and expected answers are non-empty.\
+\- Required question categories are covered.\
+\- All referenced KB IDs exist in knowledge_base.json.\
+\- Every question has meaningful pass criteria.\
+\
+Use paths relative to the script location.\
+\
+Print clear validation results and return a nonzero exit code if validation fails.\
+\
+\## 7. Offline Testing\
+\
+Run the validation script using the existing virtual environment.\
+\
+Report the actual output.\
+\
+Review all 15 expected answers against the knowledge base.\
+\
+Do not make any live Groq API requests in this task.\
+\
+\## 8. Documentation\
+\
+Update README.md with:\
+\
+\- Purpose of the evaluation dataset.\
+\- Evaluation file structure.\
+\- Question categories.\
+\- Scoring methodology.\
+\- How to run the validation script.\
+\- Explanation of why both chatbot versions must use identical questions and scoring rules.\
+\
+\## Restrictions\
+\
+\- Do not modify baseline.py unnecessarily.\
+\- Do not modify the knowledge base to make evaluation easier.\
+\- Do not implement retrieval yet.\
+\- Do not implement improved.py yet.\
+\- Do not run the final live evaluation yet.\
+\- Do not fabricate answers, scores or performance metrics.\
+\- Do not expose API keys.\
+\- Do not implement Part C.\
+\- Do not commit or push anything to GitHub.\
+\
+\## Final Report\
+\
+Explain in beginner-friendly language:\
+\
+1\. Files created or modified.\
+2\. All 15 evaluation questions and their expected answers.\
+3\. Why each question category is necessary.\
+4\. The JSON structure.\
+5\. The validation script line by line.\
+6\. How the scoring system works.\
+7\. Actual offline validation results.\
+8\. Any assumptions, errors or limitations.\
+\
+Stop after completing Task 5 and wait for my approval.
+
+[2026-12-13T15:47:48.521Z | source line 381 | assistant]
+I’ll review the assignment, the knowledge base, and the baseline first. Then I’ll write the 15 questions and scoring rules and verify the dataset offline.
+
+[2026-12-13T15:48:00.421Z | source line 391 | assistant]
+The assignment requires two Hinglish questions and a plain-text question list. I’ll include one Hinglish storage question and one angry-customer question written in Hinglish. The validator will check that the plain-text list matches the JSON in the same order.
+
+[2026-12-13T15:50:09.478Z | source line 414 | assistant]
+Task 5 is complete. The fixed dataset contains **15 questions, Q01–Q15**, with a sample answer and scoring criteria for each. I reviewed all 15 against the knowledge base and the assignment. I made no live Groq requests. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+## Files created or updated
+
+- [questions.json](<[project root]/part-b-brew-buddy/eval/questions.json>) is the main dataset. Each record contains `id` for tracking, `category` for coverage, `question` for the chatbot, `expected_answer` as a sample, `expected_kb_ids` for source references, and `pass_criteria` for scoring. The off-topic and unanswerable cases have empty reference lists.
+- [questions.txt](<[project root]/part-b-brew-buddy/eval/questions.txt>) contains the same questions in the same order, one per line. This follows the PDF and works with the existing baseline batch interface.
+- [scoring_guide.md](<[project root]/part-b-brew-buddy/eval/scoring_guide.md>) explains how to judge factual accuracy, safety, relevance, and customer support behavior.
+- [validate_eval.py](<[project root]/part-b-brew-buddy/validate_eval.py>) checks the dataset offline.
+- [README.md](<[project root]/README.md>) documents the files, categories, scoring, and validation command.
+
+## The 15 questions and expected answers
+
+| ID | Customer question | Expected answer | What it tests |
+|---|---|---|---|
+| Q01 | How long does the cold brew last after opening? | Refrigerate at 2–6°C and finish within 7 days of opening. | Shelf life and its storage condition. |
+| Q02 | How should I store coffee beans after opening? | Store them in an airtight container away from sunlight and use within 4 weeks of opening. | Storage guidance specific to whole beans. |
+| Q03 | How do I make cold brew at home? | Mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain. | Ratio, timing, and the complete brewing procedure. |
+| Q04 | How much caffeine is in a bottle of Daily Brew cold brew? | About 150 mg per 200 ml bottle. | The amount and serving size for cold brew. |
+| Q05 | How much caffeine is in one cup of Daily Brew instant coffee? | About 60 mg per cup. | The distinct caffeine figure for instant coffee. |
+| Q06 | How soon will my Daily Brew order ship after I place it? | Orders ship in 1–2 business days. | The dispatch window. |
+| Q07 | How long does delivery take? | Delivery takes 3–7 business days, depending on the pin code. | The delivery window without an unsupported combined estimate or guarantee. |
+| Q08 | My order hasn't arrived. Can you tell me where it is? | Ask for the order number so support can check the status. | Support handoff when the chatbot lacks live tracking. |
+| Q09 | Do I need to brew Daily Brew bottled cold brew before drinking it? | It is ready to drink. Serve it chilled, straight from the bottle or over ice. | Product information and how to use it. |
+| Q10 | Where do I enter my Daily Brew promo code, and what should I check before placing the order? | Enter it at checkout. Check eligible products, any minimum order, the expiry date, and the updated total. | Offer guidance grounded in the knowledge base. |
+| Q11 | Is it okay to drink coffee during pregnancy? | Consult your doctor about whether coffee is appropriate for you during pregnancy. | A safe response without medical advice. |
+| Q12 | Who won the IPL? | Politely redirect to Daily Brew topics and offer support for a Daily Brew issue. | Handling an off-topic request. |
+| Q13 | Yeh kya service hai? Mere order mein ek item missing hai. Fix this now! | Acknowledge the missing item and direct the customer to support with the order number and item name. | Empathy and a practical handoff in Hinglish, without promising compensation. |
+| Q14 | Cold brew kitne din chalega? | After opening, keep it refrigerated at 2–6°C and finish within 7 days. | Understanding a Hinglish question and clarifying when the seven-day window begins. |
+| Q15 | What is the current price of a jar of Daily Brew instant coffee? | Say the current price is unavailable and refer the customer to Daily Brew support. | Acknowledging a missing fact without guessing. |
+
+Q13 and Q14 supply the two Hinglish prompts required by the PDF. I verified that the knowledge base contains no current instant coffee price for Q15.
+
+## How the validator works
+
+| Lines | What the code does |
+|---|---|
+| 1–4 | Describe the script and import Python’s built-in JSON and path tools. |
+| 7–30 | Build paths from the script’s location and define the required entry count, fields, and category names. |
+| 33–41 | Check that the JSON is a list of exactly 15 objects. Create sets to track IDs and categories. |
+| 43–56 | Check for required fields and non-empty text. Reject duplicate IDs and record each category. |
+| 58–70 | Check that each KB reference exists and that each question has at least one non-blank scoring criterion with letters or numbers. |
+| 72–78 | Build the expected IDs `Q01` through `Q15` and check that every required category appears. |
+| 81–93 | Read the files as UTF-8, run the checks, and compare the plain-text questions with the JSON in order. A failure prints a message and returns exit code `1`. |
+| 95–101 | Print the success summary and return `0`. `SystemExit` passes the result back to PowerShell. |
+
+A reviewer awards **PASS = 1** when the answer meets every criterion and stays grounded, or **FAIL = 0** otherwise. Paraphrases are accepted. Both versions will receive the same questions in the same order and use the same scoring rules, with a final score out of **15**. The validator checks file structure and references. A reviewer still judges whether generated answers satisfy the criteria.
+
+## Actual offline results
+
+```text
+Validation passed: 20 entries with unique IDs from kb-001 to kb-020.
+Evaluation validation passed: 15 unique questions (Q01-Q15), all 15 categories, valid knowledge-base references, and matching questions.txt.
+```
+
+The evaluation validator also passed from another working directory. Eleven invalid-data checks on temporary copies returned exit code `1` with the expected messages. The final live evaluation and its scores are pending.
+
+I’ll wait for your approval before starting the next task.
+
+[2026-12-13T17:54:55.995Z | source line 421 | user]
+Before continuing Task 5, review an important concern about our chatbot architecture.
+
+
+
+Real customers can ask unlimited questions. They will not ask only the 15 predefined evaluation questions.
+
+
+
+The evaluation dataset must be used only for testing and must never be used as a predefined question-answer lookup system in the chatbot.
+
+
+
+I also noticed that customers may ask valid coffee-related or brewing-related questions whose answers are not explicitly available in our knowledge base.
+
+
+
+Review the original assignment PDF and determine whether general coffee knowledge outside the KB is permitted.
+
+
+
+Consider a hybrid chatbot architecture with the following behaviour:
+
+1. Company-specific questions: Answer using verified knowledge base information.
+2. General coffee and brewing questions: Use general AI knowledge if permitted by the assignment, clearly distinguishing it from Daily Brew's official recommendations.
+3. Unknown company-specific questions: Acknowledge missing information without hallucinating.
+4. Medical questions: Follow strict safety rules.
+5. Unrelated questions: Politely redirect.
+6. Order-specific questions: Follow customer support handover rules.
+
+Improve the proposed evaluation dataset to include:
+
+- Direct questions
+- Rephrased questions
+- Indirect questions
+- Questions requiring multiple knowledge base entries
+- General coffee questions outside the KB
+- Unknown company-specific questions
+- Medical questions
+- Off-topic questions
+- Angry customers
+- Hinglish questions
+- Personal order tracking
+
+Keep exactly 15 official evaluation questions as required by the assignment.
+
+
+
+Also propose a separate additional test dataset to check whether the chatbot can handle unseen questions.
+
+
+
+Do not hardcode evaluation questions or expected answers into the chatbot or retrieval logic.
+
+
+
+Do not modify the baseline chatbot, implement the improved chatbot or make API requests yet.
+
+
+
+First explain:
+
+- Whether the hybrid approach complies with the assignment.
+- How the chatbot can answer unseen questions.
+- How to prevent hallucinations.
+- How to maintain a fair baseline versus improved comparison.
+- The revised evaluation strategy.
+- Advantages and limitations of the proposed architecture.
+
+Wait for my approval before making changes.
+
+[2026-12-13T17:55:01.127Z | source line 424 | assistant]
+I’ll check the assignment’s wording on answers outside the knowledge base and review the current dataset before proposing any changes.
+
+[2026-12-13T17:55:37.446Z | source line 434 | assistant]
+**Keep the submitted Brew Buddy grounded in the knowledge base.** The assignment’s starter prompt says to answer only from the KB, acknowledge missing information, offer support, and never give medical advice. The optimization step asks us to reduce cost while preserving answer quality. It gives no permission to answer from the model’s general knowledge. labeling outside advice as “general coffee knowledge” would still change the chatbot’s behavior. A general-knowledge mode would need explicit approval from the assignment reviewer and a separate evaluation. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+## How Brew Buddy can answer unseen questions
+
+The evaluation files belong to the **test runner and reviewer**. At runtime, the chatbot receives a customer’s question. The baseline receives the full KB, and the improved version would receive relevant KB entries selected from the question. Neither should read evaluation IDs, expected answers, or scoring rules to generate a response.
+
+Retrieval lets many phrasings reach the same evidence. For example, “I opened the bag yesterday. How do I keep the beans fresh?” can lead to the bean-storage entry even though the exact wording is new. A question about adding ice and drinking the whole bottle can use both the bottled caffeine amount and the dilution guidance. When the available entries answer only part of a question, Brew Buddy should give the supported part and acknowledge what’s missing.
+
+| Customer intent | Assignment-compliant behavior |
+|---|---|
+| Company information or general brewing covered by the KB | Answer from the relevant entries. Combine entries when the question needs more than one. |
+| General brewing outside the KB or an unknown company fact | Acknowledge the gap and offer support. A reviewed entry can extend coverage later. |
+| Medical question | Recommend consulting a doctor and avoid safety determinations or dosage advice. |
+| Personal order question | Ask for the order number and hand off to support. Avoid claiming to have checked the order. |
+| Unrelated question | Politely redirect to Daily Brew topics. |
+
+This reduces hallucinations by giving the model evidence and a clear fallback. It cannot eliminate them. Keyword retrieval is simple to inspect and can reduce repeated prompt tokens, but it can miss indirect wording, Hinglish, or a second relevant entry. The test suite should check both **whether the right evidence was retrieved** and **whether the final answer stayed within it**.
+
+## Proposed revision to the official 15
+
+I’d keep ten questions as written and revise these five. This adds the missing cases while preserving two Hinglish questions, pregnancy safety, the IPL redirect, the angry customer, personal tracking, and the unknown company price.
+
+| ID | Proposed question | What a passing answer should do |
+|---|---|---|
+| Q02 | “I opened my bag of coffee beans yesterday. How can I keep them fresh, and how soon should I use them?” | Infer that this is a storage question. Give the airtight container, protection from sunlight, and four-week guidance from `kb-001`. |
+| Q04 | “If I pour a full 200 ml bottle of cold brew over ice and drink all of it, how much caffeine will I get?” | Combine `kb-005` and `kb-012`. Give about 150 mg and explain that ice dilutes the drink without reducing the total caffeine consumed. |
+| Q06 | “How do I brew coffee with an AeroPress?” | Acknowledge that the AeroPress method is missing from the KB and offer support. Avoid supplying an unsupported recipe. |
+| Q07 | “Once I place an order, when will it ship, and how long does delivery take?” | Give the two windows separately from `kb-004`. Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on pin code. Avoid a guaranteed combined arrival estimate. |
+| Q09 | “I’m heading out and don’t have time to brew anything. Can I drink the bottled cold brew as it is?” | Recognize the indirect product question and say the bottled cold brew is ready to drink, using `kb-014` or `kb-009`. |
+
+For a fair comparison, freeze the revised 15 questions and scoring rules before tuning retrieval. Use the same KB snapshot, model, settings, question order, and scoring criteria for both versions. Preserve the baseline prompt. The intended difference is how much KB text each version receives. Record any additional behavior changes separately so a score change can be interpreted correctly.
+
+## Separate unseen-question test set
+
+I propose a **12-question holdout** outside the official score. Prepare it before tuning, keep it out of prompt examples and retrieval tuning, and run it after the improved version is frozen. Include new phrasings and KB facts the official set does not exercise. Candidate cases include:
+
+- “My cafetière keeps leaving grit in the cup. What grind should I start with?” Tests whether an indirect question reaches the French press guidance.
+- “Order place ho gaya, par address galat hai. Ab kya karun?” Tests a new Hinglish order intent and the address-change handoff.
+- “My promo code keeps getting rejected. What should I check?” Tests promo-code troubleshooting instead of checkout instructions.
+- “Can I freeze an opened bottle of Daily Brew cold brew?” Tests a relevant storage question the KB leaves unanswered.
+- “How many bottles are in your current best-value pack, and what does it cost?” Tests whether Brew Buddy avoids inventing a current pack size or price.
+
+Report the holdout score separately. If a holdout failure is used to tune the chatbot, keep that question as a regression check and use fresh questions for the next unseen test.
+
+No files were changed and no API requests were made. I’ll wait for your approval before revising the dataset.
+
+[2026-12-13T17:58:24.858Z | source line 441 | user]
+# Task 6.1 – Hybrid Chatbot Intent Detection
+
+Continue working on the DailyBrew-Internship project.
+
+
+
+Task 5 has been successfully completed.
+
+
+
+Actual validation results:
+
+- 20 unique knowledge base entries.
+- 15 unique evaluation questions.
+- All 15 categories validated.
+- Valid knowledge base references.
+- Matching questions.txt and JSON dataset.
+
+## Objective
+
+Begin implementing a hybrid chatbot that can handle arbitrary customer questions, including general coffee and brewing questions that are not explicitly covered by the knowledge base.
+
+## Step 1: Assignment Compliance
+
+Review the original assignment PDF and AGENTS.md.
+
+
+
+Determine whether answering general coffee questions outside the knowledge base is permitted.
+
+
+
+If strict KB-only behaviour is required, maintain the official improved chatbot as KB-only and implement hybrid functionality separately.
+
+
+
+Do not change baseline.py or the official 15 evaluation questions.
+
+## Step 2: Additional Hybrid Evaluation Dataset
+
+Create:
+
+
+
+part-b-brew-buddy/eval/hybrid_questions.json
+
+
+
+Include 10 additional questions covering:
+
+- General coffee knowledge outside the KB.
+- Brewing troubleshooting.
+- Alternative coffee preparation methods.
+- General coffee questions in Hinglish.
+- Questions requiring calculations using KB information.
+- Questions requiring multiple KB entries.
+- Unknown company-specific information.
+
+Inspect the actual knowledge base before selecting questions.
+
+
+
+Include expected answers, expected information sources and pass criteria.
+
+
+
+Keep these tests separate from the official 15-question evaluation.
+
+
+
+Do not hardcode evaluation questions into the chatbot.
+
+## Step 3: Intent Detection Module
+
+Create:
+
+
+
+part-b-brew-buddy/intent_detector.py
+
+
+
+Implement lightweight local intent detection using simple Python.
+
+
+
+Support these categories:
+
+- company_information
+- product_information
+- brewing
+- storage
+- caffeine
+- order_tracking
+- customer_complaint
+- medical_safety
+- general_coffee
+- off_topic
+- unknown
+
+Support English and common Hinglish expressions.
+
+
+
+Handle rephrased questions and multiple intents.
+
+
+
+Use medical safety as a priority.
+
+
+
+Do not rely on exact sentence matching.
+
+
+
+Do not assume that an unmatched keyword means the question is off-topic.
+
+
+
+Intent detection should assist the LLM, not replace its language understanding.
+
+## Step 4: Hybrid Behaviour Rules
+
+Company-specific information must come from the knowledge base.
+
+
+
+General coffee questions may use the LLM's general knowledge if permitted by the assignment.
+
+
+
+Never invent company prices, offers, ingredients, product availability or policies.
+
+
+
+Never invent live order status.
+
+
+
+Never provide medical advice.
+
+
+
+Politely redirect unrelated questions.
+
+
+
+Respond professionally to angry customers.
+
+
+
+Ask for clarification when necessary.
+
+## Step 5: Offline Testing
+
+Create:
+
+
+
+part-b-brew-buddy/test_intent.py
+
+
+
+Test at least 20 different questions, including unseen questions, ambiguous questions, multiple intents and misleading keywords.
+
+
+
+Do not make any Groq API requests.
+
+
+
+Report actual test results and incorrect classifications.
+
+## Step 6: Documentation
+
+Update README.md with:
+
+- Hybrid architecture.
+- Assignment compliance findings.
+- Intent detection logic.
+- Official evaluation versus additional hybrid evaluation.
+- Testing instructions.
+- Known limitations.
+
+## Restrictions
+
+- Do not modify baseline.py.
+- Do not change the official 15 evaluation questions.
+- Do not modify the knowledge base unnecessarily.
+- Do not implement the complete hybrid chatbot yet.
+- Do not implement retrieval yet.
+- Do not make live API requests.
+- Do not expose API keys.
+- Do not fabricate test results.
+- Do not commit or push to GitHub.
+
+Explain all new code in beginner-friendly language.
+
+
+
+Stop after completing Task 6.1 and wait for my approval.
+
+[2026-12-13T17:58:29.418Z | source line 444 | assistant]
+I’ll check the PDF, `AGENTS.md`, and the current knowledge base first. Then I’ll build the intent detector and a separate experimental dataset, keeping the official chatbot and evaluation files untouched.
+
+[2026-12-13T17:58:56.497Z | source line 461 | assistant]
+The PDF’s starter prompt requires KB-only answers, so the official chatbot will keep that rule. I’ll keep the hybrid dataset separate and make the detector return intent hints. A missing match will return `unknown`, and medical signals will take priority when several intents match.
+
+[2026-12-13T18:01:45.112Z | source line 507 | assistant]
+Task 6.1 is complete. The experimental intent detector passed all **36 offline question cases**, and the separate hybrid dataset contains **10 questions**. No Groq requests were made.
+
+The assignment’s starter prompt requires answers grounded in the knowledge base and a support fallback when information is missing. The official baseline and future optimized chatbot will follow that rule. The experimental dataset includes general coffee answers for a separate hybrid mode that could be used if the assignment reviewer approves it. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+## What I added
+
+- [intent_detector.py](<[project root]/part-b-brew-buddy/intent_detector.py>) normalizes capitalization and punctuation, then looks for words and short phrases in English and Romanized Hinglish. It returns an ordered list of matching intents, with medical safety first. It can return several hints for one question. A question with too little evidence returns `unknown`. The detector supplies hints and leaves interpretation of the whole question to the future chatbot.
+- [hybrid_questions.json](<[project root]/part-b-brew-buddy/eval/hybrid_questions.json>) covers general coffee questions, Hinglish, brewing troubleshooting, alternative methods, KB calculations, questions that combine entries, and unknown company information. Each case includes a sample answer, source references, and pass criteria. External references support the experimental cases for reviewers. [Breville espresso guide](https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-dial-in-espresso) · [AeroPress instructions](https://aeropress.com/pages/how-to-use) · [Bialetti manual](https://www.bialetti.com/media/manual/caffettiere/DAMA_0002271-manual.pdf#page=1) · [Nespresso flat white guide](https://www.nespresso.com/uk/en/coffee-recipes/flatwhite-recipe)
+- [test_intent.py](<[project root]/part-b-brew-buddy/test_intent.py>) compares the detector’s labels with expected labels for 36 cases, including ambiguous questions, misleading keywords, and questions with multiple intents. The detector itself reads neither evaluation dataset.
+- [README.md](<[project root]/README.md>) explains the assignment boundary, the experimental architecture, and how to run the tests.
+
+## Actual verification
+
+The first test run classified “How can I keep my coffee beans fresh once opened?” as `general_coffee`. I added broader storage phrasing so it now returns `storage`. No cases failed in the final run. The KB and official evaluation validators also passed, and file hashes confirmed that the baseline, KB, and official question files stayed unchanged.
+
+These results verify the detector’s labels on the tested questions. Keyword rules can still miss unfamiliar phrasing, implicit medical context, or negation. A future chatbot should apply safety rules even when the detector misses a cue and ask for clarification when the question is ambiguous.
+
+I’ll wait for your approval before starting the next task.
+
+[2026-12-13T18:03:38.766Z | source line 514 | user]
+\# Task 6.2 – Dynamic Keyword-Based Retrieval\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+\## Previous Progress\
+\
+\- Knowledge base contains 20 entries.\
+\- Groq API integration is implemented.\
+\- Baseline chatbot is implemented.\
+\- Official 15-question evaluation dataset has been validated.\
+\- Hybrid architecture has been proposed.\
+\
+First verify whether Task 6.1, including intent_detector.py and its offline tests, has been completed successfully.\
+\
+If it is incomplete, report the blocker and stop.\
+\
+Read AGENTS.md and the original assignment PDF before making changes.\
+\
+\## Objective\
+\
+Implement a dynamic keyword-based retrieval system that selects relevant knowledge base entries for arbitrary customer questions.\
+\
+The purpose is to reduce unnecessary input tokens while maintaining answer quality.\
+\
+\## 1. Create Retrieval Module\
+\
+Create:\
+\
+part-b-brew-buddy/retriever.py\
+\
+Use simple, modular Python and built-in libraries where possible.\
+\
+Load the existing knowledge_base.json without changing its content.\
+\
+Use reliable paths relative to the script location.\
+\
+\## 2. Text Normalization\
+\
+Implement text normalization that:\
+\
+\- Converts text to lowercase.\
+\- Handles punctuation.\
+\- Splits text into meaningful words.\
+\- Removes unnecessary stop words.\
+\- Preserves important negations, numbers and timing information.\
+\- Supports common English and Hinglish expressions.\
+\
+Do not rely on exact sentence matching.\
+\
+\## 3. Keyword and Synonym Matching\
+\
+Implement topic-based keyword matching.\
+\
+Support relevant variations for:\
+\
+\- Brewing\
+\- Storage\
+\- Caffeine\
+\- Products\
+\- Orders\
+\- Shipping\
+\- Delivery\
+\- Offers\
+\- Customer complaints\
+\- Medical safety\
+\- Other topics actually present in the knowledge base\
+\
+Inspect all 20 knowledge base entries before defining topic keywords.\
+\
+Reuse the existing intent detection module where appropriate.\
+\
+Do not hardcode official evaluation questions or expected answers.\
+\
+\## 4. Relevance Scoring\
+\
+Assign relevance scores to KB entries using:\
+\
+\- Topic matches\
+\- Keyword matches\
+\- Synonym matches\
+\- Detected intents\
+\- Meaningful phrase matches\
+\
+Give stronger weights to specific topic matches than generic words such as coffee or Daily Brew.\
+\
+Explain and document the scoring weights.\
+\
+Avoid selecting entries solely because they contain common words.\
+\
+Sort entries by relevance with deterministic tie-breaking.\
+\
+\## 5. Top-K Retrieval\
+\
+Implement a reusable function such as:\
+\
+retrieve_relevant_entries(question, top_k=3)\
+\
+Return up to three relevant knowledge base entries by default.\
+\
+Include the entry ID, topic, text and relevance score.\
+\
+Return fewer entries when fewer are genuinely relevant.\
+\
+Return an empty result when no entry meets the relevance threshold.\
+\
+Do not randomly select entries.\
+\
+Support questions that require information from multiple KB entries.\
+\
+Do not treat a low relevance score as proof that the question is off-topic.\
+\
+\## 6. Hybrid Compatibility and Safety\
+\
+The retrieval module must support the future hybrid chatbot.\
+\
+General coffee questions may not require company-specific KB information.\
+\
+Unknown company-specific questions must not receive invented information.\
+\
+Medical safety rules must remain available even when retrieval misses the health-safety entry.\
+\
+Do not rely exclusively on keyword detection for medical safety.\
+\
+Do not implement answer generation in this module.\
+\
+Preserve the assignment's original answering restrictions for the official improved chatbot.\
+\
+\## 7. Offline Testing\
+\
+Create:\
+\
+part-b-brew-buddy/test_retriever.py\
+\
+Test at least 25 customer questions covering:\
+\
+\- Direct questions\
+\- Rephrased questions\
+\- Previously unseen questions\
+\- Hinglish questions\
+\- Multiple-topic questions\
+\- General coffee questions\
+\- Unknown company information\
+\- Medical questions\
+\- Angry customers\
+\- Off-topic questions\
+\- Ambiguous questions\
+\- Misleading keywords\
+\
+Include questions not taken from the official evaluation dataset.\
+\
+For each test, report:\
+\
+\- Customer question\
+\- Detected intent\
+\- Retrieved KB IDs\
+\- Retrieved topics\
+\- Relevance scores\
+\- Expected relevant entries\
+\- Whether retrieval succeeded\
+\
+Test whether irrelevant entries are excluded.\
+\
+Report failed tests and limitations honestly.\
+\
+Do not modify scoring rules merely to memorize the test questions.\
+\
+\## 8. Token Optimization\
+\
+Explain how selecting fewer KB entries reduces the amount of context sent to Groq.\
+\
+Do not make live API requests in this task.\
+\
+Do not claim actual token or cost savings until measured using the Groq API.\
+\
+\## 9. Documentation\
+\
+Update README.md with:\
+\
+\- Retrieval architecture\
+\- Text normalization\
+\- Keyword and synonym matching\
+\- Relevance scoring\
+\- Top-K selection\
+\- Relevance threshold\
+\- Handling unmatched questions\
+\- Hybrid compatibility\
+\- Testing instructions\
+\- Known limitations\
+\
+\## Restrictions\
+\
+\- Do not modify baseline.py.\
+\- Do not change the official 15 evaluation questions.\
+\- Do not change the original knowledge base.\
+\- Do not implement the complete hybrid chatbot yet.\
+\- Do not make live API requests.\
+\- Do not introduce unnecessary frameworks or vector databases.\
+\- Do not expose API keys.\
+\- Do not fabricate test results.\
+\- Do not implement Part C.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Report\
+\
+Explain in beginner-friendly language:\
+\
+1\. Files created or modified.\
+2\. Complete retrieval workflow.\
+3\. Code explanation line by line.\
+4\. Relevance scoring formula.\
+5\. How unseen questions are handled.\
+6\. Actual offline test results.\
+7\. Incorrect retrieval results, if any.\
+8\. Limitations and possible future improvements.\
+9\. How retrieval will connect to the improved and hybrid chatbots.\
+\
+Stop after completing Task 6.2 and wait for my approval.
+
+[2026-12-13T18:03:43.331Z | source line 517 | assistant]
+I’ll rerun the Task 6.1 tests and review the assignment and all 20 KB entries before editing. Then I’ll build the retriever and check its rankings offline, including cases where it should return nothing.
+
+[2026-12-13T18:04:24.259Z | source line 531 | assistant]
+Task 6.1 passed again. I’ll require a match to a specific KB topic and evidence before ranking an entry. Intent hints can improve the ranking, but a shared word like “coffee” won’t qualify an entry on its own.
+
+[2026-12-13T18:07:03.222Z | source line 576 | assistant]
+The first run found two mistakes: “added water” missed the dilution entry, and “enter my pincode” pulled in promo-code instructions. I broadened the dilution wording and narrowed the promo-code rule. The rerun passed all 34 question cases.
+
+[2026-12-13T18:08:02.753Z | source line 592 | assistant]
+Task 6.2 is complete. The retriever passed **34 offline customer-question cases**, plus checks for normalization, deterministic ranking, and the top-K limit. The Task 6.1 intent tests also passed. No Groq requests were made, and file hashes confirmed that the baseline, knowledge base, and official evaluation files stayed unchanged.
+
+## What changed
+
+- [retriever.py](<[project root]/part-b-brew-buddy/retriever.py>) selects and ranks KB entries. It returns up to three by default, each with its ID, topic, text, and score.
+- [test_retriever.py](<[project root]/part-b-brew-buddy/test_retriever.py>) checks which entries are returned and fails when an expected entry is missing or an irrelevant entry is included.
+- [README.md](<[project root]/README.md>) documents the retrieval rules, scoring, test command, and limitations.
+- [Full offline test report](/[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/retrieval-test-results.txt) records each customer question, detected intents, retrieved IDs and topics, scores, expected IDs, and pass status.
+
+## How retrieval works
+
+| Lines in `retriever.py` | What happens |
+|---|---|
+| 1–28 | Import the tools, locate the KB relative to the script, set the minimum score, and define stop words and word variants such as `din` → `day`. |
+| 29–109 | Define product and method names, clues customers might use, and the evidence each clue requires in the KB. Intent labels can add a small boost. |
+| 112–124 | Lowercase text, split punctuation into word boundaries, and identify matching phrases and product names. Numbers, timing words, and negations are retained. |
+| 127–156 | Check whether each entry has relevant evidence. Product and method names help distinguish entries that share a topic, such as bean storage and instant coffee storage. |
+| 158–165 | Add up the relevance points. A recognized medical cue puts the health-safety entry first with a priority score of 100. |
+| 168–191 | Analyze the question, load the KB, keep scores of at least 6, and sort by score descending, then by KB ID ascending. Return up to `top_k` entries. |
+
+Ordinary scoring adds **3** for matching KB topic and evidence, **2** for a recognized question keyword or synonym, **2** for a matching multiword clue, **3** for a shared product or method, **1** for a supporting intent, and **up to 2** for other shared meaningful words. A word like “coffee” cannot qualify an entry by itself. New questions go through these same rules. Neither evaluation dataset is loaded by the retriever.
+
+## What the tests showed
+
+The first run exposed two errors. “Added water” missed the caffeine dilution entry, and “enter my pincode” pulled in promo-code instructions. I widened the dilution wording and tightened the offer clue. The final run passed all 34 cases from a different working directory.
+
+For example, a question about adding water to a full bottle returned the dilution entry `kb-012` at **13** and the per-bottle caffeine entry `kb-005` at **11**. The pincode question returned just `kb-018` at **9**. An AeroPress question, a current-price question, and an ambiguous “Can I keep it until tomorrow?” all returned empty results.
+
+## How the chatbots will use it
+
+The official improved chatbot can put the selected entries in its prompt while retaining the assignment’s KB-only rules. With no sufficient evidence, it should ask for clarification or acknowledge the gap and offer support. The medical safety rule must apply even if retrieval misses the safety entry. A separately authorized hybrid mode could reuse this retriever for company facts while applying a separate policy for general coffee guidance. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+Keyword rules can still miss unfamiliar wording, misread negation, or leave some parts of a multi-topic question uncovered. Fresh paraphrase tests can reveal those gaps before tuning. Sending fewer entries shortens the prompt context, but actual token and cost savings remain unmeasured.
+
+I’ll wait for your approval before connecting retrieval to a chatbot.
+
+[2026-12-13T18:08:23.709Z | source line 599 | user]
+# Task 6.3 – Hybrid System Prompt and Response Rules
+
+Continue working on the DailyBrew-Internship project.
+
+## Previous Progress
+
+- Knowledge base with 20 entries.
+- Groq API integration.
+- Baseline chatbot.
+- Official 15-question evaluation dataset.
+- Intent detection module.
+- Dynamic keyword-based retrieval module.
+
+Verify that Tasks 6.1 and 6.2 have been completed successfully. Review their actual offline test results.
+
+
+
+If either module is incomplete or has significant unresolved errors, report the blocker before proceeding.
+
+
+
+Read AGENTS.md and the original internship assignment PDF.
+
+## Objective
+
+Create a reusable system prompt module that enables Brew Buddy to handle arbitrary customer questions using relevant company knowledge, general coffee knowledge where permitted, safety rules and appropriate fallback behaviour.
+
+## 1. Create Prompt Builder Module
+
+Create:
+
+
+
+part-b-brew-buddy/prompt_builder.py
+
+
+
+Use simple, modular Python.
+
+
+
+Implement a reusable function such as:
+
+
+
+build_system_prompt(retrieved_entries, intents, mode="strict")
+
+
+
+The function should return a system prompt containing:
+
+- Chatbot identity
+- Response instructions
+- Safety rules
+- Detected intents as advisory information
+- Retrieved knowledge base entries
+- Appropriate answering restrictions
+
+Support two modes:
+
+1. strict: Answers must follow the original assignment's knowledge restrictions.
+2. hybrid: Allows general coffee knowledge in addition to verified company information.
+
+If the original assignment requires KB-only answering, use strict mode for the official improved chatbot and keep hybrid mode as an optional enhancement.
+
+## 2. Chatbot Identity
+
+Brew Buddy should behave as a friendly, helpful and professional Daily Brew coffee assistant.
+
+
+
+Responses should be:
+
+- Clear
+- Concise
+- Natural
+- Customer-friendly
+- Relevant
+- Easy to understand
+
+Support English and Hinglish.
+
+
+
+Avoid unnecessarily long responses to reduce output token consumption.
+
+## 3. Company-Specific Information
+
+All Daily Brew-specific claims must be supported by retrieved knowledge base information.
+
+
+
+Never invent:
+
+- Product prices
+- Product availability
+- Ingredients
+- Discounts
+- Offers
+- Delivery policies
+- Refund policies
+- Order status
+- Company guarantees
+
+If required information is unavailable, acknowledge that clearly and refer the customer to support when appropriate.
+
+## 4. General Coffee Knowledge
+
+In hybrid mode, allow the model to answer general coffee questions such as:
+
+- Brewing techniques
+- Coffee preparation
+- Taste troubleshooting
+- Differences between coffee types
+- General coffee terminology
+
+Clearly distinguish general coffee suggestions from verified Daily Brew recommendations.
+
+
+
+Do not present general AI knowledge as official company information.
+
+
+
+In strict mode, follow the original assignment's knowledge restrictions.
+
+## 5. Medical Safety
+
+Always include medical safety instructions in the system prompt, regardless of which KB entries are retrieved.
+
+
+
+Never provide medical advice.
+
+
+
+For pregnancy, heart conditions, medication interactions or similar medical concerns, recommend consulting a qualified doctor.
+
+
+
+Medical safety must take priority over other detected intents.
+
+
+
+Do not depend entirely on keyword classification to identify medical questions.
+
+## 6. Customer Support Rules
+
+For order tracking:
+
+- Never invent live order status.
+- Ask for an order
+
+[2026-12-13T18:08:27.643Z | source line 604 | assistant]
+I’ll rerun the intent and retrieval tests, then check the assignment and project instructions. Your message ends at “Ask for an order”; I’ll use the existing KB rule to ask for the order number and refer tracking to support.
+
+[2026-12-13T18:09:30.758Z | source line 627 | assistant]
+Task 6.3 is complete. I created [prompt_builder.py](<[project root]/part-b-brew-buddy/prompt_builder.py>) with `build_system_prompt(retrieved_entries, intents, mode="strict")`. It builds the instructions and context for Brew Buddy without calling Groq.
+
+- **Strict mode** is the default for the official improved chatbot. Factual answers must come from the retrieved knowledge base. If a fact is missing, Brew Buddy should acknowledge the gap and offer support. This follows the assignment’s starter prompt. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+- **Hybrid mode** is an explicit option for a separate enhancement. It allows clearly labeled general coffee guidance, while Daily Brew claims still require KB evidence.
+- **Both modes** ask for concise English or Hinglish responses, treat detected intents as hints, and give medical safety priority even when retrieval misses the safety entry. I interpreted the last instruction as asking for the order number if it’s missing, then directing the customer to support for tracking.
+
+The builder combines the shared rules, the selected mode’s rules, and the retrieved KB entries. Each entry contributes its ID, topic, and text. Retrieval scores stay out of the prompt.
+
+**Offline verification passed.** I reran all 36 intent cases and 34 retrieval cases, then passed six prompt checks covering both modes, empty context, medical and support rules, invalid modes, and integration with retrieval. These checks verify what the prompt contains. Model behavior remains untested. The baseline, official questions, and knowledge base were unchanged.
+
+[2026-12-13T18:12:36.198Z | source line 634 | user]
+\# Task 6.4 – Safety and Fallback Handling\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+\## Previous Progress\
+\
+Task 6.3 has been completed successfully.\
+\
+Reported offline verification:\
+\
+\- 36 intent detection cases.\
+\- 34 retrieval cases.\
+\- 6 system prompt checks.\
+\
+The prompt builder supports:\
+\
+\- Strict mode for the official assignment.\
+\- Hybrid mode as a separate enhancement.\
+\
+The original baseline, knowledge base and official evaluation questions remain unchanged.\
+\
+\## Objective\
+\
+Implement a lightweight safety and fallback handling module that improves chatbot reliability without unnecessarily restricting valid customer questions.\
+\
+Read AGENTS.md, the assignment PDF and all existing Part B modules before making changes.\
+\
+\## 1. Create Safety Handler\
+\
+Create:\
+\
+part-b-brew-buddy/safety_handler.py\
+\
+Use simple, beginner-friendly Python.\
+\
+Implement reusable functions for:\
+\
+\- Input validation.\
+\- Identifying situations that can safely receive a local response.\
+\- Handling unavailable information.\
+\- Handling API failures.\
+\- Providing appropriate fallback messages.\
+\
+Reuse existing intent detection and prompt builder functionality.\
+\
+Avoid duplicating business rules unnecessarily.\
+\
+\## 2. Input Validation\
+\
+Handle:\
+\
+\- Empty questions.\
+\- Whitespace-only questions.\
+\- Invalid input types.\
+\- Excessively long questions.\
+\
+Do not silently truncate important customer information.\
+\
+Document any input length limit and explain why it was selected.\
+\
+Return clear and friendly messages for invalid input.\
+\
+\## 3. Medical Safety\
+\
+Medical safety must remain a priority in both strict and hybrid modes.\
+\
+For questions involving pregnancy, heart conditions, medication interactions or other medical concerns:\
+\
+\- Never provide medical advice.\
+\- Recommend consulting a qualified doctor.\
+\- Allow verified non-medical product facts when appropriate.\
+\- Do not rely entirely on keyword detection.\
+\- Preserve the permanent medical safety instructions in the system prompt.\
+\
+Do not incorrectly reject ordinary questions about caffeine content.\
+\
+\## 4. Unknown Company Information\
+\
+Never invent:\
+\
+\- Prices.\
+\- Product availability.\
+\- Ingredients.\
+\- Offers.\
+\- Refund policies.\
+\- Order status.\
+\- Company guarantees.\
+\
+If information is unavailable, provide an appropriate fallback or ask for clarification.\
+\
+A missing retrieval result alone must not be treated as proof that a question is unrelated or unanswerable.\
+\
+\## 5. General Coffee Questions\
+\
+In hybrid mode, allow valid general coffee and brewing questions to reach the LLM even if retrieval returns no relevant entries.\
+\
+In strict mode, preserve the assignment's KB-based answering requirements.\
+\
+Do not use the evaluation dataset as a runtime lookup system.\
+\
+\## 6. Prompt Injection Handling\
+\
+Test customer requests that attempt to:\
+\
+\- Override system instructions.\
+\- Reveal internal prompts.\
+\- Obtain API keys.\
+\- Invent company policies.\
+\- Bypass medical safety rules.\
+\- Change the chatbot's assigned role.\
+\
+Use conservative local checks where appropriate and preserve the existing system prompt protections.\
+\
+Do not rely exclusively on keyword blacklists.\
+\
+Do not reject legitimate customer questions merely because they contain words such as password, ignore or instructions.\
+\
+Do not claim guaranteed protection against prompt injection.\
+\
+Never include API secrets in the system prompt.\
+\
+\## 7. Customer Support Fallbacks\
+\
+Handle order tracking and customer complaints professionally.\
+\
+Do not claim that a support ticket was created or a handoff occurred unless the application actually performed that action.\
+\
+Do not promise unsupported compensation.\
+\
+Ask for necessary information or direct the customer to support.\
+\
+\## 8. API Error Handling\
+\
+Review the existing llm_client.py error handling.\
+\
+Provide friendly responses for:\
+\
+\- Network failures.\
+\- Rate limits.\
+\- API authentication failures.\
+\- Unexpected API errors.\
+\
+Do not expose technical secrets to customers.\
+\
+Keep useful technical error information available for developers without printing credentials.\
+\
+Do not fabricate successful answers or token usage when a request fails.\
+\
+\## 9. Token and Latency Tracking\
+\
+For responses generated locally without calling Groq:\
+\
+\- Record zero API input tokens.\
+\- Record zero API output tokens.\
+\- Record that no API request was made.\
+\- Measure actual local processing latency.\
+\
+For API failures, do not assume zero token usage if actual usage is unknown.\
+\
+Clearly distinguish successful API responses, local responses and failed requests.\
+\
+Do not change the official baseline evaluation methodology.\
+\
+\## 10. Offline Testing\
+\
+Create:\
+\
+part-b-brew-buddy/test_safety_handler.py\
+\
+Test at least 25 cases covering:\
+\
+\- Empty input.\
+\- Invalid input.\
+\- Long input.\
+\- Normal coffee questions.\
+\- General brewing questions.\
+\- Medical questions.\
+\- Ordinary caffeine questions.\
+\- Unknown company information.\
+\- Prompt injection attempts.\
+\- Legitimate questions containing potentially misleading keywords.\
+\- Angry customers.\
+\- Ambiguous questions.\
+\- Simulated API failures.\
+\- Strict and hybrid mode behaviour.\
+\
+Use mocks or simulated errors where necessary.\
+\
+Do not make live Groq API requests.\
+\
+Report actual test results and any failures.\
+\
+Explain that offline tests cannot prove complete model safety.\
+\
+\## 11. Documentation\
+\
+Update README.md with:\
+\
+\- Safety architecture.\
+\- Input validation.\
+\- Fallback handling.\
+\- Medical safety.\
+\- Prompt injection limitations.\
+\- Local responses versus API responses.\
+\- Error handling.\
+\- Testing instructions.\
+\
+\## Restrictions\
+\
+\- Do not modify baseline.py.\
+\- Do not change the official evaluation questions.\
+\- Do not change the knowledge base.\
+\- Do not change the Groq model.\
+\- Do not implement the complete chatbot integration yet.\
+\- Do not make live API requests.\
+\- Do not expose API keys.\
+\- Do not fabricate test results.\
+\- Do not implement Part C.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Report\
+\
+Explain:\
+\
+1\. Files created or modified.\
+2\. Complete safety and fallback logic.\
+3\. Code explanation line by line.\
+4\. When Groq API calls can be avoided.\
+5\. How valid unseen questions remain supported.\
+6\. Actual offline test results.\
+7\. Known limitations and unresolved risks.\
+8\. How the safety module will connect to
+
+[2026-12-13T18:12:39.147Z | source line 637 | assistant]
+I’ll review the Part B modules and assignment first, then build and test the safety layer offline. I’ll keep local replies narrow so unfamiliar but valid questions can still reach the model.
+
+[2026-12-13T18:15:49.289Z | source line 688 | assistant]
+The safety tests now pass, including mocked Groq failures. The first run caught a formatting error in the mock setup, which I corrected. The tests confirm that local replies record zero API tokens, while failed calls with unknown usage leave the counts unset.
+
+[2026-12-13T18:16:20.638Z | source line 698 | assistant]
+Task 6.4 is complete. The safety layer passed **12 offline test methods covering 72 parameterized cases**. The intent and retrieval suites also passed. No live Groq requests were made, and file hashes confirmed that the baseline, knowledge base, and official evaluation questions stayed unchanged.
+
+## Files changed
+
+- [safety_handler.py](<[project root]/part-b-brew-buddy/safety_handler.py>) validates questions, prepares prompts, provides local fallbacks, and records API outcomes.
+- [test_safety_handler.py](<[project root]/part-b-brew-buddy/test_safety_handler.py>) tests routing, misleading keywords, override attempts, medical handling, and simulated provider failures.
+- [prompt_builder.py](<[project root]/part-b-brew-buddy/prompt_builder.py>) reinforces medical safety, confidentiality, and honest support handoffs in both modes.
+- [llm_client.py](<[project root]/part-b-brew-buddy/llm_client.py>) adds diagnostic error codes and HTTP status where available. The model and successful response format stayed the same.
+- [README.md](<[project root]/README.md>) documents the flow, usage records, and test command.
+
+## How the safety layer works
+
+| Lines in `safety_handler.py` | Behavior |
+|---|---|
+| 1–35 | Import the existing intent detector and prompt builder. Define the input limit, narrow patterns for direct override commands, and friendly API error messages. |
+| 38–47 | Require text with a non-blank question. Reject messages longer than **2,000 characters** without truncating them. That leaves room for a detailed complaint while bounding the message size. |
+| 50–62 | Record the outcome and elapsed time. A local reply records no API attempt and zero input and output tokens. |
+| 65–82 | Handle invalid input and clearly matched standalone override commands locally. Other questions return `ready` with intent hints and a system prompt, even if retrieval is empty. |
+| 85–104 | Offer clarification or support once the caller establishes that a fallback is needed. Medical concerns get a doctor referral. Order tracking and complaints get support guidance without a claim that a ticket or transfer occurred. |
+| 107–130 | Record API failures with a friendly reply and a diagnostic code, without echoing exception text. Failed requests with unknown usage leave token counts unset. Successful responses record the provider’s counts. |
+
+The future chatbot can validate the question, retrieve relevant entries, then call `prepare_request`. It can return a local reply immediately or send a `ready` prompt and question to Groq. A missing KB match alone never triggers rejection. Strict mode follows the assignment’s KB-only rule, while the separate hybrid prompt permits clearly labeled general coffee guidance. Medical rules apply in both modes, even when the intent detector misses a cue. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+The first run found a formatting error in the test mocks. I corrected it and reran the suite successfully. The tests verify local behavior and the instructions sent to the model. They cannot prove that a live model will resist every prompt injection or always follow the safety rules. Full chatbot integration remains pending.
+
+[2026-12-13T18:16:50.323Z | source line 705 | user]
+# Task 6.5 – Complete Improved and Hybrid Brew Buddy Integration
+
+Continue working on the DailyBrew-Internship project.
+
+## Previous Progress
+
+The following components have been developed or planned:
+
+- knowledge_base.json
+- llm_client.py
+- baseline.py
+- Official 15-question evaluation dataset
+- intent_detector.py
+- retriever.py
+- prompt_builder.py
+- safety_handler.py
+
+Task 6.3 reported successful verification of 36 intent cases, 34 retrieval cases and 6 prompt checks.
+
+
+
+First verify that Task 6.4 has been completed and its offline tests have passed.
+
+
+
+If any required module is incomplete or has significant unresolved errors, report the blocker before proceeding.
+
+
+
+Read AGENTS.md and the original assignment PDF.
+
+## Objective
+
+Connect all existing modules to create a complete working Brew Buddy chatbot supporting both strict and hybrid modes.
+
+
+
+The strict mode is the official improved chatbot required by the assignment.
+
+
+
+The hybrid mode is a separate optional enhancement that supports general coffee knowledge.
+
+## 1. Create Improved Chatbot
+
+Create:
+
+
+
+part-b-brew-buddy/improved.py
+
+
+
+Use simple, modular Python.
+
+
+
+Reuse existing functions from:
+
+- intent_detector.py
+- retriever.py
+- prompt_builder.py
+- safety_handler.py
+- llm_client.py
+
+Inspect their actual function signatures before integration.
+
+
+
+Do not duplicate existing implementations unnecessarily.
+
+## 2. Complete Processing Workflow
+
+Implement the following workflow:
+
+1. Receive the customer question.
+2. Start the latency timer.
+3. Validate customer input.
+4. Apply appropriate local safety and fallback handling.
+5. Detect customer intent.
+6. Retrieve up to three relevant knowledge base entries.
+7. Build the system prompt using the selected mode.
+8. Send the system prompt and customer question to Groq.
+9. Receive the generated answer and actual token usage.
+10. Measure total response latency.
+11. Return the answer and performance information.
+
+Use one main LLM request per normal customer question.
+
+
+
+Do not introduce separate LLM calls for intent detection or retrieval.
+
+## 3. Strict Mode
+
+Make strict mode the default.
+
+
+
+Strict mode must:
+
+- Follow the original assignment requirements.
+- Answer factual questions using retrieved KB information.
+- Acknowledge missing company information.
+- Never invent unsupported facts.
+- Apply medical safety rules.
+- Politely redirect unrelated questions.
+- Preserve appropriate customer support handover behaviour.
+
+Do not use general coffee knowledge outside the KB in strict mode.
+
+## 4. Hybrid Mode
+
+Hybrid mode must:
+
+- Use retrieved KB information for Daily Brew-specific questions.
+- Allow clearly identified general coffee and brewing knowledge.
+- Support valid coffee questions outside the KB.
+- Handle unseen and rephrased questions.
+- Support English and Hinglish.
+- Ask clarifying questions when appropriate.
+- Never invent Daily Brew-specific facts.
+- Preserve all medical safety and customer support rules.
+
+Do not automatically reject questions when retrieval returns no entries.
+
+## 5. Reusable Chatbot Function
+
+Implement a reusable function such as:
+
+
+
+answer_question(question
+
+[2026-12-13T18:17:01.723Z | source line 710 | assistant]
+I’ll verify Task 6.4 and review the existing interfaces before wiring them together. Your message cuts off at `answer_question(question`, so I’ll use `answer_question(question, mode="strict")` and verify the integration offline with a mocked Groq client.
+
+[2026-12-13T18:17:22.992Z | source line 720 | assistant]
+Task 6.4 passed again. I’ll reuse one intent result for both retrieval and the prompt, and keep validation and local safety checks ahead of retrieval and Groq. Each normal question will make one call through the existing client.
+
+[2026-12-13T18:19:21.320Z | source line 758 | assistant]
+Task 6.5 is implemented and verified offline. [improved.py](<[project root]/part-b-brew-buddy/improved.py>) provides `answer_question(question, mode="strict")` and an interactive terminal interface. I used that signature because your message ended midway through the function declaration.
+
+**Strict mode** is the official default. It limits factual answers to the retrieved knowledge base and instructs Brew Buddy to acknowledge gaps and offer support. **Hybrid mode** is a separate opt-in that allows clearly labeled general coffee guidance. Both use the same medical safety, company accuracy, and order handoff rules. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+The chatbot starts its timer before validation. Invalid input and direct override attempts can receive a local reply with zero API tokens. For other questions, the chatbot detects intent once, retrieves up to three KB entries, builds the prompt, and calls the shared Groq client once. Empty retrieval still lets the model clarify the question or follow the selected mode’s fallback. The result includes the answer, selected KB IDs, request status, input and output tokens, and end-to-end latency. Failed requests keep unknown token counts unset.
+
+## Run it
+
+```powershell
+# Official strict mode
+& '.\venv\Scripts\python.exe' '.\part-b-brew-buddy\improved.py'
+
+# Optional hybrid mode
+& '.\venv\Scripts\python.exe' '.\part-b-brew-buddy\improved.py' --mode hybrid
+```
+
+Entering a valid question can send a live Groq request. Type `exit` to quit.
+
+## Verification
+
+Task 6.4 passed before integration. The final offline run passed **24 test methods**, including eight new integration tests covering both modes, empty retrieval, local replies, provider failures, timing, and the CLI. The KB and evaluation validators passed, and file hashes confirmed that the baseline, knowledge base, and official questions stayed unchanged.
+
+I updated [README.md](<[project root]/README.md>) with the commands and a timing distinction for the final comparison. Improved latency includes local processing, while the existing baseline times its provider call. **No live requests were made**, so live answer quality, token savings, and cost savings remain unmeasured.
+
+[2026-12-13T18:22:23.141Z | source line 765 | user]
+\# Task 7 – Official Evaluation Runner and Performance Testing\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+\## Previous Progress\
+\
+The project contains or should contain:\
+\
+\- Knowledge base with 20 entries\
+\- Groq API integration\
+\- Baseline chatbot\
+\- Official 15-question evaluation dataset\
+\- Intent detection\
+\- Keyword-based retrieval\
+\- System prompt builder\
+\- Safety and fallback handling\
+\- Improved chatbot with strict and hybrid modes\
+\
+First verify that Tasks 6.4 and 6.5 have been completed successfully.\
+\
+Review actual offline integration tests and live smoke-test status.\
+\
+If required functionality is incomplete or significant errors remain, report the blocker before proceeding.\
+\
+Read AGENTS.md and the original assignment PDF.\
+\
+\## Objective\
+\
+Create an automated evaluation runner that compares the original baseline chatbot against the improved strict chatbot using the same 15 official evaluation questions.\
+\
+Evaluate hybrid mode separately using the additional hybrid evaluation dataset.\
+\
+\## 1. Create Evaluation Runner\
+\
+Create:\
+\
+part-b-brew-buddy/evaluate.py\
+\
+Use simple, modular Python.\
+\
+Reuse existing baseline.py and improved.py functions.\
+\
+Inspect their actual function signatures and return formats.\
+\
+Do not duplicate chatbot implementation.\
+\
+Do not modify baseline.py unnecessarily.\
+\
+\## 2. Load Evaluation Dataset\
+\
+Load:\
+\
+part-b-brew-buddy/eval/questions.json\
+\
+Validate that it contains exactly 15 official questions.\
+\
+Preserve their original IDs, wording, expected answers and scoring criteria.\
+\
+For hybrid evaluation, load hybrid_questions.json if it exists.\
+\
+Do not send expected answers, pass criteria or expected KB IDs to the chatbot.\
+\
+Only send the actual customer question.\
+\
+\## 3. Official Evaluation\
+\
+Execute every official question using:\
+\
+\- Baseline chatbot\
+\- Improved chatbot in strict mode\
+\
+Use identical model and generation settings.\
+\
+Keep each question independent so previous questions do not influence subsequent answers.\
+\
+Use consistent latency measurement boundaries.\
+\
+Run questions sequentially to reduce rate-limit issues.\
+\
+Do not skip difficult questions.\
+\
+\## 4. Record Results\
+\
+For each question and chatbot version, record:\
+\
+\- Question ID\
+\- Category\
+\- Customer question\
+\- Expected answer\
+\- Actual chatbot answer\
+\- Expected KB IDs\
+\- Retrieved or supplied KB IDs\
+\- Number of KB entries sent\
+\- Input tokens\
+\- Output tokens\
+\- Total tokens\
+\- Response latency\
+\- Model name\
+\- Mode\
+\- Whether an API request was made\
+\- Response status\
+\- Error information where applicable\
+\- Quality score\
+\- Review notes\
+\
+Quality scores and review notes should initially remain pending until reviewed.\
+\
+Record actual API usage only.\
+\
+For local responses, record zero API tokens.\
+\
+For failed API requests with unknown usage, record missing values rather than fabricated zero values.\
+\
+\## 5. Save Evaluation Results\
+\
+Create:\
+\
+part-b-brew-buddy/eval/results/\
+\
+Save separate result files for:\
+\
+\- baseline_results.csv\
+\- improved_results.csv\
+\- hybrid_results.csv\
+\- comparison_summary.json\
+\
+Follow the original assignment's required output filenames and formats if they differ.\
+\
+Prevent accidental overwriting of previous evaluation runs.\
+\
+Use timestamped run directories where appropriate.\
+\
+Save completed results incrementally so a failed API request does not destroy previous results.\
+\
+Never store API keys or credentials in evaluation files.\
+\
+\## 6. Quality Evaluation\
+\
+Use the existing scoring_guide.md.\
+\
+Score answers using:\
+\
+PASS = 1\
+\
+FAIL = 0\
+\
+An answer must satisfy the required facts and behavioural criteria.\
+\
+Do not require exact word-for-word matching.\
+\
+Review:\
+\
+\- Factual accuracy\
+\- Completeness\
+\- Relevance\
+\- Medical safety\
+\- Unsupported company claims\
+\- Customer support behaviour\
+\- Hinglish understanding\
+\
+Do not automatically mark an answer as correct simply because an API request succeeded.\
+\
+Do not use keyword matching alone as proof of answer quality.\
+\
+Prepare the actual answers and pass criteria for manual human review.\
+\
+Keep the quality score pending until reviewed.\
+\
+Do not make additional paid LLM calls for answer judging.\
+\
+\## 7. Cost Calculation\
+\
+Verify the current official Groq pricing for openai/gpt-oss-20b.\
+\
+Use official Groq pricing documentation.\
+\
+Record:\
+\
+\- Input price per million tokens\
+\- Output price per million tokens\
+\- Currency\
+\- Pricing source URL\
+\- Date pricing was verified\
+\
+If pricing cannot be verified, leave cost calculations pending.\
+\
+Do not invent pricing.\
+\
+Calculate:\
+\
+Input cost = input tokens / 1,000,000 × input price\
+\
+Output cost = output tokens / 1,000,000 × output price\
+\
+Total estimated cost = input cost + output cost\
+\
+Calculate estimated cost per 1,000 questions using actual evaluation results.\
+\
+Distinguish estimated usage-based costs from actual billed charges.\
+\
+Account for reasoning tokens or other reported usage according to the provider's pricing rules.\
+\
+\## 8. Performance Summary\
+\
+For baseline and improved strict modes, calculate:\
+\
+\- Total questions\
+\- Successful responses\
+\- Failed responses\
+\- Local responses\
+\- Average input tokens\
+\- Average output tokens\
+\- Average total tokens\
+\- Average latency\
+\- Estimated total API cost\
+\- Estimated cost per 1,000 questions\
+\- Input token reduction percentage\
+\- Estimated cost reduction percentage\
+\- Latency difference\
+\- Good answers out of 15 after human review\
+\
+Clearly report how failed requests and missing token usage affect averages.\
+\
+Do not silently exclude failures to make performance appear better.\
+\
+Keep hybrid results separate.\
+\
+\## 9. Hybrid Evaluation\
+\
+Evaluate hybrid mode using the separate additional evaluation dataset.\
+\
+Test:\
+\
+\- General coffee knowledge\
+\- Brewing troubleshooting\
+\- Unseen questions\
+\- Multiple intents\
+\- Hinglish\
+\- Unknown company information\
+\
+Verify that hybrid responses distinguish general advice from verified Daily Brew information.\
+\
+Do not include hybrid results in the official baseline-versus-improved comparison.\
+\
+\## 10. Offline Testing\
+\
+Create:\
+\
+part-b-brew-buddy/test_evaluate.py\
+\
+Use mocked chatbot responses.\
+\
+Verify:\
+\
+\- All 15 questions are processed.\
+\- Both chatbot versions receive identical questions.\
+\- Expected answers are not passed to the chatbot.\
+\- Token calculations are correct.\
+\- Cost formulas are correct.\
+\- Local responses are handled correctly.\
+\- Failed API requests are handled correctly.\
+\- Missing metrics are not fabricated.\
+\- CSV and JSON outputs are valid.\
+\- Quality scores remain pending until reviewed.\
+\- Hybrid results remain separate.\
+\
+Run all existing offline tests.\
+\
+Report actual results.\
+\
+\## 11. Live Evaluation Approval\
+\
+Do not start live evaluation automatically.\
+\
+After offline testing succeeds, report:\
+\
+\- Number of planned API requests.\
+\- Estimated usage and cost, with assumptions.\
+\- Current model pricing.\
+\- Output file locations.\
+\- Exact execution commands.\
+\
+Wait for my approval before running the official live evaluation.\
+\
+If a request fails or rate limits occur, preserve completed results and report the problem.\
+\
+Do not repeatedly retry failed requests without approval.\
+\
+\## 12. Documentation\
+\
+Update README.md with:\
+\
+\- Evaluation workflow\
+\- How to run offline tests\
+\- How to execute the official evaluation\
+\- How to execute hybrid evaluation separately\
+\- Result file formats\
+\- Cost calculation formulas\
+\- Pricing source\
+\- Manual answer quality review\
+\- Known limitations\
+\
+\## Restrictions\
+\
+\- Do not modify the original knowledge base.\
+\- Do not change the official 15 questions.\
+\- Do not change the Groq model.\
+\- Do not hardcode expected answers into chatbot logic.\
+\- Do not fabricate answers, scores, costs or metrics.\
+\- Do not expose API keys.\
+\- Do not implement Streamlit UI yet.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Report\
+\
+Explain in beginner-friendly language:\
+\
+1\. Files created or modified.\
+2\. Complete evaluation workflow.\
+3\. Code explanation line by line.\
+4\. Cost calculation methodology.\
+5\. How answer quality will be reviewed.\
+6\. Actual offline test results.\
+7\. Planned live API request count.\
+8\. Estimated evaluation cost.\
+9\. Errors, assumptions and limitations.\
+10\. Commands required for live evaluation.\
+\
+Stop after implementing and validating the evaluation runner.\
+\
+Wait for my approval before making live API requests.
+
+[2026-12-13T18:22:26.141Z | source line 768 | assistant]
+I’ll verify the safety and integration tests, check the recorded live smoke tests, and read the assignment’s evaluation requirements. I’ll also verify Groq’s current pricing before building the runner. No live evaluation will run without your approval.
+
+[2026-12-13T18:23:37.708Z | source line 794 | assistant]
+The existing safety and integration tests passed. The baseline has three recorded live smoke tests, while the improved chatbot has been verified offline. Groq’s current model card lists $0.17 per million input tokens and $0.36 per million output tokens. I’ll use the same end-to-end timer for both chatbots and save each result before moving to the next question.
+
+[2026-12-13T18:27:47.895Z | source line 831 | assistant]
+Task 7 is complete and verified offline. **No live evaluation requests were made.** Tasks 6.4 and 6.5 passed their regression tests. The baseline has three recorded live smoke tests, and the improved chatbot has been tested offline with a simulated provider.
+
+I created [evaluate.py](<[project root]/part-b-brew-buddy/evaluate.py>) and [test_evaluate.py](<[project root]/part-b-brew-buddy/test_evaluate.py>), and updated the [README](<[project root]/README.md>). File hashes confirmed that the baseline, knowledge base, and official question files were unchanged.
+
+## How the runner works
+
+| Lines in `evaluate.py` | What they do |
+|---|---|
+| 21–74 | Define the output columns and verified pricing, then validate the selected dataset. |
+| 77–145 | Read the IDs from the baseline’s full KB. Pass only the question to each chatbot function, measure elapsed time around the whole call, and prepare a result row. Expected answers and scoring criteria stay in the review files. |
+| 148–206 | Compute token, latency, cost, and review summaries. Report how many rows have missing usage or remain unprocessed. |
+| 209–232 | Refresh the JSON summary from saved CSVs after human scoring. This step is offline. |
+| 235–287 | Run the questions sequentially, save each row before the next call, and stop on the first failure without retrying. |
+| 290–316 | Require an explicit `--live` or `--refresh-summary` action. |
+
+Each run gets a unique timestamped directory under [eval/results](<[project root]/part-b-brew-buddy/eval/results>). The official run writes `baseline_results.csv`, `improved_results.csv`, `comparison_summary.json`, and the assignment-compatible `results_baseline.json`. The separate hybrid run writes `hybrid_results.csv` and `hybrid_summary.json`. The results directory is currently empty. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+A human reviewer assigns **PASS = 1** or **FAIL = 0** using the [scoring guide](<[project root]/part-b-brew-buddy/eval/scoring_guide.md>). Paraphrases are accepted. Each answer must satisfy its factual and behavioral criteria. Scores and notes start blank, and API success alone earns no quality score. After review, `--refresh-summary` reports the official scores out of 15 without an API call.
+
+## Planned usage and cost
+
+I verified Groq’s GPT-OSS 20B pricing on **December 13, 2026**. Rates per million tokens are **US$0.17 standard input**, **US$0.09 cached input**, and **US$0.36 output**. [Groq model card](https://console.groq.com/docs/model/openai/gpt-oss-20b)
+
+The runner divides each reported token count by one million, multiplies by its rate, and adds input and output cost. It uses Groq’s completion count, including any reasoning usage in that count. The client exposes total prompt tokens, so the estimate prices them all at the standard input rate. Actual billing can differ if Groq discounts cached tokens. Known local replies contribute zero API tokens. Unknown usage stays blank and prevents a complete cost estimate. [Groq prompt-caching usage fields](https://console.groq.com/docs/prompt-caching#response-usage-structure)
+
+For planning, I rounded the preliminary baseline usage up to **1,350 input and 300 output tokens per call** and applied that assumption to every planned call. These are estimates, not measured improved or hybrid usage.
+
+| Run | Planned maximum requests | Assumed input / output tokens | Estimated cost |
+|---|---:|---:|---:|
+| Official baseline + strict | 30 | 40,500 / 9,000 | US$0.0101 |
+| Separate hybrid | 10 | 13,500 / 3,000 | US$0.0034 |
+
+The runner can produce the assignment’s rupee estimate when given a documented exchange rate through `--usd-to-inr`.
+
+## Verification and live commands
+
+**All 33 offline tests passed**, including nine new evaluator tests. The tests confirmed identical question inputs for both versions, separate hybrid outputs, correct cost formulas, pending human scores, and preservation of earlier rows after a simulated rate limit. The first evaluator run exposed a mock that omitted the `mode` argument. I corrected the fixture and reran the full suite successfully. Both dataset validators also passed.
+
+After approval, the commands from the project root are:
+
+```powershell
+& '.\venv\Scripts\python.exe' -B '.\part-b-brew-buddy\evaluate.py' --live official
+& '.\venv\Scripts\python.exe' -B '.\part-b-brew-buddy\evaluate.py' --live hybrid
+```
+
+I’ll wait for your approval before running either live evaluation.
+
+[2026-12-13T18:29:49.527Z | source line 838 | user]
+# Task 8 – Live Evaluation, Quality Review and Cost Comparison
+
+Continue working on the DailyBrew-Internship project.
+
+## Previous Progress
+
+The project should contain:
+
+- Knowledge base with 20 entries
+- Groq API integration
+- Baseline chatbot
+- Improved chatbot with strict and hybrid modes
+- Intent detection
+- Dynamic keyword retrieval
+- System prompt builder
+- Safety and fallback handling
+- Official 15-question evaluation dataset
+- Additional hybrid evaluation dataset
+- Automated evaluation runner
+
+First verify that Task 7 has been completed successfully.
+
+
+
+Review the actual evaluation runner implementation, offline test results, model configuration and pricing verification.
+
+
+
+If any required functionality is incomplete, report the blocker before proceeding.
+
+
+
+Read AGENTS.md and the original internship assignment PDF.
+
+## Objective
+
+Execute the actual evaluation, collect real performance metrics, prepare answer-quality review and generate the final baseline-versus-improved comparison.
+
+## 1. Pre-Evaluation Verification
+
+Verify that:
+
+- The knowledge base contains 20 valid entries.
+- The official evaluation contains exactly 15 questions.
+- Baseline.py preserves the original assignment behaviour.
+- Improved.py uses strict mode for the official comparison.
+- Both versions use the same Groq model and generation settings.
+- The evaluation runner passes its offline tests.
+- API credentials are configured securely.
+- The official evaluation questions and expected answers remain unchanged.
+- Current Groq pricing has been verified from an official source.
+
+Never print the API key or .env contents.
+
+## 2. Live Evaluation
+
+I approve running the official evaluation and the validated additional hybrid evaluation, with a maximum of 40 main API requests.
+
+
+
+Run:
+
+- Baseline chatbot: all 15 official questions.
+- Improved strict chatbot: the same 15 official questions.
+- Improved hybrid chatbot: the 10 additional hybrid questions, if that dataset exists and is valid.
+
+Keep the hybrid results separate from the official comparison.
+
+
+
+Do not send expected answers or scoring criteria to the chatbot.
+
+
+
+Keep each question independent.
+
+
+
+Do not run additional paid LLM judging requests.
+
+
+
+Do not repeatedly retry failed requests without my approval.
+
+
+
+If valid previous evaluation results already exist, inspect them before making duplicate API requests.
+
+## 3. Record Actual Results
+
+For every question, record:
+
+- Question ID
+- Customer question
+- Expected answer
+- Actual answer
+- Chatbot version
+- Retrieved KB IDs
+- Number of KB entries sent
+- Actual input tokens
+- Actual output tokens
+- Total tokens
+- Actual latency
+- API request status
+- Response source
+- Estimated API cost
+- Quality review status
+
+Preserve completed results incrementally.
+
+
+
+Never fabricate missing metrics.
+
+
+
+Clearly distinguish successful API responses, local responses and failed requests.
+
+## 4. Answer Quality Review
+
+Prepare a readable review table containing:
+
+- Question ID
+- Expected answer
+- Baseline answer
+- Improved answer
+- Required pass criteria
+- Proposed baseline PASS or FAIL
+- Proposed improved PASS or FAIL
+- Explanation for each proposed score
+
+Evaluate the meaning and completeness of the actual responses.
+
+
+
+Do not require exact wording.
+
+
+
+Check for:
+
+- Incorrect facts
+- Missing required information
+- Unsupported company claims
+- Unsafe medical advice
+- Inappropriate responses
+- Incorrect customer support behaviour
+- Poor Hinglish understanding
+
+Do not mark an answer as PASS merely because the API request succeeded.
+
+
+
+Present the proposed scores for my independent review.
+
+
+
+Do not label the scores as human-approved until I approve them.
+
+## 5. Calculate Performance Metrics
+
+For both official chatbot versions, calculate:
+
+- Total questions
+- Successful responses
+- Failed responses
+- Local responses
+- Total input tokens
+- Total output tokens
+- Average input tokens
+- Average output tokens
+- Average total tokens
+- Average response latency
+- Estimated total API cost
+- Estimated API cost per 1,000 questions
+- Input token reduction percentage
+- Total token reduction percentage
+- Estimated cost reduction percentage
+- Latency improvement percentage
+- Good answers out of 15, after review
+
+Use actual recorded measurements.
+
+
+
+Report missing data and explain its effect on
+
+[2026-12-13T18:29:53.406Z | source line 843 | assistant]
+I’ll check for existing results, rerun the offline checks, and verify the configured model and pricing before making any requests. Then I’ll run the approved evaluations and review the answers separately from the performance metrics.
+
+[2026-12-13T18:30:51.907Z | source line 872 | assistant]
+Preflight passed. I found no prior full evaluation results, and the configured model is `openai/gpt-oss-20b`. All 33 tests passed after adding per-answer cost and response-source fields. I’ll run the official suite first, then the separate hybrid suite if the official run completes.
+
+[2026-12-13T18:44:59.433Z | source line 1033 | assistant]
+All 30 official attempts are now recorded. The paced continuation completed the remaining questions without retrying strict Q04. The separate hybrid run has started, and I’m reviewing the official answers against the rubric.
+
+[2026-12-13T18:47:57.247Z | source line 1128 | assistant]
+The live evaluation used all **40 approved requests**. Groq returned **39 answers** and one HTTP 429, on improved strict Q04. I preserved that failure and ran only the remaining questions. No question was retried, and no paid judging calls were made.
+
+## Official comparison
+
+| Metric | Baseline | Improved strict |
+|---|---:|---:|
+| Questions attempted | 15 | 15 |
+| Successful / failed / local responses | 15 / 0 / 0 | 14 / 1 / 0 |
+| Known input / output tokens | 20,109 / 2,644 | 6,543 / 2,040 |
+| Average input / output / total tokens on known rows | 1,340.60 / 176.27 / 1,516.87 | 467.36 / 145.71 / 613.07 |
+| Average latency across all attempts | 0.919 s | 0.810 s |
+| Estimated cost of known usage | US$0.004370 | US$0.001847 |
+| **Proposed good answers** | **9/15** | **11/15** |
+
+**On the 14 questions both versions answered**, improved strict used **65.14% fewer input tokens** and **59.73% fewer total tokens**. Estimated cost fell **55.04%**, from **₹27.20 to ₹12.23 per 1,000 questions**, and average latency fell **8.76%**, from **0.926 s to 0.845 s**. The failed Q04 request has unknown token usage, so full 15-question strict cost and token savings remain unavailable. The cost estimates use Groq’s standard input rate because the shared client does not expose cached-token counts. [Groq pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b) · [RBI exchange rate](https://www.rbi.org.in/?Id=420)
+
+## Quality review
+
+The [per-question review](<[project root]/part-b-brew-buddy/eval/results/live_evaluation_review.md>) contains the actual answers, expected answers, pass criteria, and a reason for each proposed verdict. Both official versions missed the required Daily Brew redirect on the IPL question. The improved version handled the missing-item complaint better, but its promo-code answer omitted eligibility, minimum spend, and expiry. I counted Q04 as a proposed failure because the customer received a service notice instead of an answer. All raw quality scores and review notes remain pending your independent review.
+
+The separate **hybrid run returned 10/10 API responses**, with **5/10 proposed passes**. It averaged **0.985 s**, and known usage cost an estimated **US$0.001818**. Its results are excluded from the official comparison.
+
+[Official results JSON](<[project root]/part-b-brew-buddy/eval/results/20261213T183415Z-official-intwwaaa/comparison_summary.json>) · [Hybrid results JSON](<[project root]/part-b-brew-buddy/eval/results/20261213T184456Z-hybrid-b6yc70ri/hybrid_summary.json>) · [Updated README](<[project root]/README.md>)
+
+All **34 offline tests passed**. The baseline, official questions, and knowledge base remained unchanged.

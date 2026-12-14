@@ -1,0 +1,102 @@
+[
+  {
+    "id": "kb-001",
+    "topic": "storage",
+    "text": "Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening."
+  },
+  {
+    "id": "kb-002",
+    "topic": "brewing",
+    "text": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain."
+  },
+  {
+    "id": "kb-003",
+    "topic": "health-safety",
+    "text": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, advise the customer to consult their doctor. Never give medical advice."
+  },
+  {
+    "id": "kb-004",
+    "topic": "orders",
+    "text": "Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team."
+  },
+  {
+    "id": "kb-005",
+    "topic": "caffeine",
+    "text": "One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg."
+  },
+  {
+    "id": "kb-006",
+    "topic": "brewing",
+    "text": "For French press coffee, use coarse grounds. Add hot water, steep for about 4 minutes, press the plunger slowly, and pour the coffee into your cup."
+  },
+  {
+    "id": "kb-007",
+    "topic": "brewing",
+    "text": "For pour-over coffee, start with medium-ground beans. Rinse the paper filter with hot water, discard the rinse water, then add the grounds and pour hot water over them in small circles."
+  },
+  {
+    "id": "kb-008",
+    "topic": "preparation",
+    "text": "For hot instant coffee, use the serving directions on the jar. Stir the instant coffee into hot water until it dissolves, then add milk or sugar to taste."
+  },
+  {
+    "id": "kb-009",
+    "topic": "preparation",
+    "text": "Serve Daily Brew bottled cold brew chilled, straight from the bottle or over ice. For a milder taste, add a splash of cold water or milk."
+  },
+  {
+    "id": "kb-010",
+    "topic": "storage",
+    "text": "Close the instant coffee jar tightly after each use. Keep it in a cool, dry cupboard and use a dry spoon to keep moisture out of the jar."
+  },
+  {
+    "id": "kb-011",
+    "topic": "storage",
+    "text": "For the freshest flavor from whole beans, grind only what you need just before brewing. Reseal the airtight container promptly after scooping."
+  },
+  {
+    "id": "kb-012",
+    "topic": "caffeine",
+    "text": "Adding water, ice, or milk to a full bottle of cold brew changes the caffeine concentration. The total caffeine in the drink stays the same if you drink the entire mixture."
+  },
+  {
+    "id": "kb-013",
+    "topic": "caffeine",
+    "text": "The caffeine in a cup brewed from whole beans varies with the amount of coffee used, the brewing method, and the serving size. Daily Brew gives no fixed caffeine figure for a home-brewed cup."
+  },
+  {
+    "id": "kb-014",
+    "topic": "products",
+    "text": "Daily Brew offers bottled cold brew, whole coffee beans, and instant coffee. Bottled cold brew is ready to drink, whole beans need grinding and brewing, and instant coffee dissolves in water."
+  },
+  {
+    "id": "kb-015",
+    "topic": "products",
+    "text": "Check the product label or product listing for its ingredient list and pack size. If either detail is unclear, contact support with the product name."
+  },
+  {
+    "id": "kb-016",
+    "topic": "offers",
+    "text": "If you have a Daily Brew promo code, check its terms for eligible products, any minimum order value, and the expiry date. Enter it at checkout and confirm the updated total before placing the order."
+  },
+  {
+    "id": "kb-017",
+    "topic": "offers",
+    "text": "If a promo code does not apply, check its spelling and the offer terms. If the problem continues, share the code and checkout error message with support."
+  },
+  {
+    "id": "kb-018",
+    "topic": "shipping",
+    "text": "Check the delivery pin code at checkout to see whether Daily Brew can deliver to that address. For a delivery estimate on an existing order, share the order number with support."
+  },
+  {
+    "id": "kb-019",
+    "topic": "orders",
+    "text": "If you need to change the delivery address after placing an order, contact support promptly with the order number. Support can check whether the address can still be updated."
+  },
+  {
+    "id": "kb-020",
+    "topic": "orders",
+    "text": "If an item is missing or damaged, contact support with the order number and the name of the affected item. For damage, keep the packaging and include a photo if available."
+  }
+]

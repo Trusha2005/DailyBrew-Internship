@@ -1,0 +1,1888 @@
+Daily Brew | Codex Desktop transcript excerpts
+03-react-and-admin-auth
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-13T18:50:56.914Z | source line 1140 | user]
+\# Task 9.1 – FastAPI Backend Setup for React Frontend\
+\
+\## Important Change in Technology Stack\
+\
+I have decided to use React instead of Streamlit because I am familiar with React and want a highly customized, premium and professional user interface.\
+\
+Cancel the previous Streamlit implementation plan.\
+\
+Our final technology stack will be:\
+\
+\- React.js\
+\- Vite\
+\- Tailwind CSS\
+\- Lucide React\
+\- Framer Motion\
+\- Recharts\
+\- FastAPI\
+\- Python\
+\- Groq API\
+\- SQLite for Part C\
+\
+Preserve the previously approved premium coffee-themed UI design.\
+\
+Do not implement the React frontend in this task.\
+\
+\## 1. Review Existing Project\
+\
+Read AGENTS.md and the original assignment PDF.\
+\
+Inspect the current project structure and existing implementation.\
+\
+Review:\
+\
+\- baseline.py\
+\- improved.py\
+\- llm_client.py\
+\- intent_detector.py\
+\- retriever.py\
+\- prompt_builder.py\
+\- safety_handler.py\
+\- knowledge_base.json\
+\- Evaluation results\
+\- Comparison reports\
+\- requirements.txt\
+\
+Verify the completion status of Tasks 6.5, 7 and 8.\
+\
+If evaluation results are missing or pending review, expose an appropriate pending status.\
+\
+Do not fabricate results.\
+\
+If any Streamlit files have already been created, report them before deleting or modifying them.\
+\
+\## 2. Objective\
+\
+Create a lightweight FastAPI backend that exposes the existing Brew Buddy functionality through REST APIs.\
+\
+Do not rewrite the existing chatbot engine.\
+\
+The backend should be simple, modular, beginner-friendly and suitable for integration with a React frontend.\
+\
+\## 3. Backend Folder Structure\
+\
+Create a backend folder at the project root.\
+\
+Proposed structure:\
+\
+backend/\
+&#x20;   \_\_init\_\_.py\
+&#x20;   main.py\
+&#x20;   schemas.py\
+&#x20;   routers/\
+&#x20;       \_\_init\_\_.py\
+&#x20;       chat.py\
+&#x20;       knowledge.py\
+&#x20;       analytics.py\
+&#x20;   services/\
+&#x20;       \_\_init\_\_.py\
+&#x20;       chatbot_service.py\
+&#x20;       knowledge_service.py\
+&#x20;       analytics_service.py\
+&#x20;   tests/\
+\
+Adjust this structure only if necessary.\
+\
+Explain any structural changes.\
+\
+Keep the existing part-b-brew-buddy directory and its chatbot modules unchanged wherever possible.\
+\
+Handle Python imports carefully because the existing folder name contains hyphens.\
+\
+Avoid unnecessary duplication of chatbot logic.\
+\
+\## 4. Install Dependencies\
+\
+Use the existing Python virtual environment.\
+\
+Install only necessary dependencies, such as:\
+\
+\- fastapi\
+\- uvicorn\
+\- pydantic\
+\- httpx for API testing, if required\
+\
+Update requirements.txt.\
+\
+Do not remove existing dependencies without approval.\
+\
+\## 5. Health Check API\
+\
+Create:\
+\
+GET /api/health\
+\
+Return basic backend availability information.\
+\
+Do not make a Groq request.\
+\
+Do not expose API keys or sensitive environment information.\
+\
+\## 6. Chat API\
+\
+Create:\
+\
+POST /api/chat\
+\
+Example request:\
+\
+{\
+&#x20;   "question": "How do I make cold brew at home?",\
+&#x20;   "mode": "strict"\
+}\
+\
+Support three modes:\
+\
+\- baseline\
+\- strict\
+\- hybrid\
+\
+Make strict the default mode.\
+\
+Reuse the existing baseline and improved chatbot functions.\
+\
+Validate the question and selected mode.\
+\
+Return a consistent JSON response containing available fields:\
+\
+\- question\
+\- answer\
+\- mode\
+\- intents\
+\- retrieved_kb_ids\
+\- retrieved_count\
+\- input_tokens\
+\- output_tokens\
+\- total_tokens\
+\- latency_s\
+\- estimated_cost\
+\- response_source\
+\- api_called\
+\- response_status\
+\
+Use actual backend measurements.\
+\
+Use null for unavailable metrics.\
+\
+Do not invent retrieved entries, token counts or response sources.\
+\
+Preserve the existing medical safety and customer support behaviour.\
+\
+Ensure a normal question does not trigger duplicate Groq requests.\
+\
+Handle blocking chatbot operations appropriately so they do not unnecessarily block the asynchronous server.\
+\
+\## 7. Chatbot Modes API\
+\
+Create:\
+\
+GET /api/modes\
+\
+Return information about the three available chatbot modes.\
+\
+Include:\
+\
+\- Mode ID\
+\- Display name\
+\- Description\
+\- Default mode\
+\
+Clearly distinguish strict mode as the official improved version and hybrid mode as an optional enhancement.\
+\
+Do not make Groq requests.\
+\
+\## 8. Knowledge Base API\
+\
+Create:\
+\
+GET /api/knowledge\
+\
+Load entries dynamically from the existing knowledge_base.json.\
+\
+Support optional query parameters:\
+\
+\- search\
+\- topic\
+\
+Search across:\
+\
+\- Entry ID\
+\- Topic\
+\- Entry text\
+\
+Return matching entries and their count.\
+\
+Do not modify the original knowledge base.\
+\
+Do not make Groq requests.\
+\
+\## 9. Analytics APIs\
+\
+Create:\
+\
+GET /api/analytics/summary\
+\
+GET /api/analytics/results\
+\
+GET /api/analytics/hybrid\
+\
+Read actual evaluation results generated in Tasks 7 and 8.\
+\
+Expose available information:\
+\
+\- Average input tokens\
+\- Average output tokens\
+\- Average total tokens\
+\- Average latency\
+\- Estimated cost per 1,000 questions\
+\- Token reduction percentage\
+\- Cost reduction percentage\
+\- Good answers out of 15\
+\- Evaluation questions\
+\- Actual chatbot answers\
+\- Review status\
+\- Retrieved knowledge entries\
+\- Pricing source and date\
+\
+Preserve the distinction between proposed and human-approved quality scores.\
+\
+Keep hybrid evaluation separate.\
+\
+Ensure the official cost comparison can be displayed in Indian rupees as required by the assignment, with the conversion rate, source and date documented.\
+\
+If conversion information is unavailable, report that limitation.\
+\
+Never trigger live evaluation when these endpoints are requested.\
+\
+Handle missing or incomplete evaluation files gracefully.\
+\
+\## 10. CORS Configuration\
+\
+Configure CORS to allow the React Vite development frontend at:\
+\
+http\://localhost:5173\
+\
+Allow 127.0.0.1 equivalents if necessary.\
+\
+Use configurable allowed origins.\
+\
+Avoid unrestricted production CORS settings.\
+\
+\## 11. Security and Error Handling\
+\
+\- Keep Groq API credentials in the backend environment.\
+\- Never send API keys to the React frontend.\
+\- Never expose .env contents.\
+\- Validate request bodies using Pydantic.\
+\- Handle invalid input safely.\
+\- Handle Groq API failures and rate limits.\
+\- Return appropriate HTTP status codes.\
+\- Do not expose sensitive stack traces.\
+\- Do not fabricate successful responses.\
+\
+\## 12. API Documentation\
+\
+Enable FastAPI Swagger documentation.\
+\
+The API documentation should be available at:\
+\
+http\://127.0.0.1:8000/docs\
+\
+Provide useful endpoint descriptions and request examples.\
+\
+\## 13. Testing\
+\
+Create offline API tests using FastAPI TestClient and mocked chatbot responses.\
+\
+Test:\
+\
+\- Health endpoint\
+\- Baseline mode\
+\- Strict mode\
+\- Hybrid mode\
+\- Invalid chatbot mode\
+\- Empty question\
+\- Knowledge base retrieval\
+\- Knowledge search\
+\- Topic filtering\
+\- Analytics summary\
+\- Missing evaluation results\
+\- Pending quality scores\
+\- API failures\
+\- Token and latency fields\
+\- No duplicate Groq requests\
+\- No Groq requests from read-only endpoints\
+\- CORS configuration\
+\- No exposed credentials\
+\
+Run the existing chatbot offline tests again.\
+\
+Do not make live Groq requests without my approval.\
+\
+\## 14. Documentation\
+\
+Update README.md and AGENTS.md with the approved React and FastAPI architecture.\
+\
+Include:\
+\
+\- Backend folder structure\
+\- Dependency installation\
+\- API endpoints\
+\- Request and response formats\
+\- Swagger documentation\
+\- How to start the backend\
+\- How to run offline tests\
+\- Known limitations\
+\
+Explain how the React frontend will connect to the backend in the next task.\
+\
+\## Restrictions\
+\
+\- Do not implement Streamlit.\
+\- Do not implement React yet.\
+\- Do not modify baseline behaviour.\
+\- Do not modify the original knowledge base.\
+\- Do not change the official evaluation questions.\
+\- Do not change the Groq model or generation settings.\
+\- Do not fabricate metrics.\
+\- Do not implement Part C yet.\
+\- Do not expose credentials.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Report\
+\
+Provide:\
+\
+1\. Files created or modified.\
+2\. Backend architecture.\
+3\. Explanation of FastAPI in beginner-friendly language.\
+4\. Explanation of each API endpoint.\
+5\. Actual offline test results.\
+6\. Exact backend launch command.\
+7\. Swagger documentation URL.\
+8\. Errors, assumptions and limitations.\
+\
+Stop after completing Task 9.1 and wait for my approval.
+
+[2026-12-13T18:50:59.541Z | source line 1143 | assistant]
+I’ll review the current chatbot, evaluation artifacts, and dependency setup first. Then I’ll build the FastAPI layer around the existing engine and test it offline, leaving the frontend for the next task.
+
+[2026-12-13T18:52:04.748Z | source line 1187 | assistant]
+I found no Streamlit app files or frontend assets in the workspace. The saved evaluation contains 30 official attempts and 10 hybrid attempts, with human approval still pending. I’ll expose the recorded results, proposed scores, and matched-pair comparison separately so the dashboard can label each correctly.
+
+[2026-12-13T18:57:36.868Z | source line 1283 | assistant]
+The API tests passed, including the checks for pending review scores, the saved HTTP 429, and the 14-question matched comparison. The first test launch stalled on Windows’ sandboxed loopback socket pair; the same offline suite passed with loopback access. I’ll now verify the Uvicorn launch command and rerun the chatbot regressions.
+
+[2026-12-13T18:58:32.175Z | source line 1313 | assistant]
+Task 9.1 is complete. The **FastAPI backend is ready for the React frontend** and reuses the existing Brew Buddy engine. I canceled the Streamlit implementation plan in the project documentation and kept the installed dependency as requested. I found no Streamlit app files to remove. The premium coffee-themed direction is documented for the frontend task.
+
+## Backend and endpoints
+
+[FastAPI app](<[project root]/backend/main.py>) connects HTTP requests to Python functions. [Pydantic schemas](<[project root]/backend/schemas.py>) validate incoming JSON, routers handle HTTP, and services call the chatbot or read saved files. FastAPI runs the blocking chat handler in a worker thread so a Groq call does not block the server’s event loop. [FastAPI concurrency documentation](https://fastapi.tiangolo.com/async/)
+
+| Endpoint | What React receives |
+|---|---|
+| `GET /api/health` | Backend availability. |
+| `POST /api/chat` | An answer in baseline, strict, or hybrid mode, with strict as the default. Returns measured latency, available token counts, estimated USD cost, response source, and status. |
+| `GET /api/modes` | Mode descriptions and the default mode. |
+| `GET /api/knowledge` | KB entries and counts, with optional search and topic filtering. |
+| `GET /api/analytics/summary` | Official performance metrics, pricing, INR conversion provenance, and the separately labeled matched-pair comparison. |
+| `GET /api/analytics/results` | Official answers, referenced KB entries, and review status. |
+| `GET /api/analytics/hybrid` | Separate hybrid metrics and answers. |
+
+Analytics reads the saved runs. The strict Q04 rate limit remains visible, its usage stays unknown, and proposed quality scores remain separate from human-approved scores. The backend exposes no evaluation execution endpoint. React can use `http://127.0.0.1:8000` as its API base URL. CORS allows both common Vite loopback origins by default and supports an explicit origin list.
+
+## Run and verify
+
+From the project root:
+
+```powershell
+& '.\venv\Scripts\python.exe' -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+**Swagger:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+I added the [backend package](<[project root]/backend>) and [API tests](<[project root]/backend/tests/test_api.py>), and updated [requirements.txt](<[project root]/requirements.txt>), [README.md](<[project root]/README.md>), and [AGENTS.md](<[project root]/AGENTS.md>).
+
+**13 API tests and 34 existing chatbot tests passed.** A temporary Uvicorn server returned HTTP 200 from Swagger and every read-only API route. The KB and evaluation validators passed, and no live Groq calls were made. The first API test launch stalled on the Windows sandbox’s loopback socket pair. The suite passed with loopback access, with a Starlette deprecation warning about its existing `httpx` test transport.
+
+The server is configured for local development and has no application authentication. I’ll wait for your approval before starting React.
+
+[2026-12-13T19:02:57.040Z | source line 1320 | user]
+# Files pasted by the user:
+
+## "# Task 9.2 – React, Vite and Tailwind CSS Frontend Foundation Continue working …": [local home]\.codex/attachments/42430cee-a03b-4ca0-9dfd-95b43d2a4603/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+[2026-12-13T19:03:00.076Z | source line 1323 | assistant]
+I’ll read the pasted Task 9.2 instructions and check the backend contracts before building the React foundation.
+
+[2026-12-13T19:03:42.140Z | source line 1347 | assistant]
+Node 24 and npm 11 are available, and there’s no existing `frontend/` directory. I didn’t find a separate design asset in the workspace, so I’ll use the supplied palette and typography for the temporary pages and leave the full layout for Task 9.3.
+
+[2026-12-13T19:07:14.096Z | source line 1422 | assistant]
+The frontend builds, and all six mocked service tests passed. I’ll now check the running pages in Chrome, including navigation, the mobile layout, and the health indicator with FastAPI stopped and running. The browser check will use only `GET /api/health`.
+
+[2026-12-13T19:09:32.544Z | source line 1462 | assistant]
+Task 9.2 is complete. The [React foundation](<[project root]/frontend>) builds successfully and connects to FastAPI. The three pages are temporary routing screens. The premium sidebar and full page designs are reserved for Task 9.3 and later.
+
+### What’s in place
+
+- **Routing.** `/` opens Coffee Assistant, `/performance` opens Performance Lab, and `/knowledge` opens Knowledge Library. Unknown paths show a Not Found page with a link back to the assistant.
+- **Design system.** `src/styles/` defines the supplied coffee palette, typography, spacing, focus, and reduced-motion styles. Playfair Display and DM Sans are self-hosted. `src/components/common/` contains the shared controls and page states. I used the supplied design specifications because I found no separate reference asset in the workspace. [Tailwind CSS v4 setup](https://tailwindcss.com/docs/installation/using-vite)
+- **API layer.** `src/services/` contains the shared Axios client and modules for chat, analytics, and knowledge search. The client uses the FastAPI contracts, preserves pending review and missing metrics, and never automatically retries chat requests.
+- **Setup and branding.** `public/` contains the original coffee-bean favicon. The browser title is **Brew Buddy | Daily Brew**. The frontend includes a lockfile, environment example, ignore rules, and mocked service tests. I updated [README.md](<[project root]/README.md>) and [AGENTS.md](<[project root]/AGENTS.md>).
+
+### Installed versions
+
+| Package | Version |
+|---|---:|
+| React / React DOM | 19.3.1 |
+| React Router DOM | 7.18.7 |
+| Vite / React plugin | 8.4.2 / 6.3.1 |
+| Tailwind CSS / Vite plugin | 4.3.5 |
+| Axios | 1.22.0 |
+| Lucide React | 1.91.0 |
+| Framer Motion | 15.0.2 |
+| Recharts | 3.11.3 |
+| Fontsource variable fonts | 5.3.1 |
+
+### Verification
+
+**Six frontend service tests and 34 existing chatbot tests passed.** `npm run build` passed. Lint was not configured. Chrome verified all routes, the original favicon and icons, local fonts, and no horizontal overflow at 375 px. The health indicator showed **Checking connection**, then **Backend unavailable** with FastAPI stopped, and **Backend connected** after startup and retry. That verified CORS and browser-to-backend connectivity. No chat or Groq traffic occurred.
+
+The first npm install hit a sandbox DNS restriction. It succeeded with registry access and generated the lockfile. Git ignore checks confirmed that local environment files, dependencies, and build output are excluded while `.env.example` and the lockfile stay shareable.
+
+### Launch commands
+
+From the project root, start the backend in one PowerShell window:
+
+```powershell
+& '.\venv\Scripts\python.exe' -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second window, from the project root:
+
+```powershell
+Set-Location '.\frontend'
+npm.cmd run dev
+```
+
+Open [Brew Buddy](http://127.0.0.1:5173/). The default API URL is `http://127.0.0.1:8000/api`.
+
+I’ll wait for your approval before starting Task 9.3.
+
+[2026-12-13T19:11:35.764Z | source line 1469 | user]
+\# Task 9.3 – Premium Brew Buddy Sidebar and Main Application Layout\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We have selected React + Vite + Tailwind CSS for the frontend and FastAPI for the backend.\
+\
+I have finalized the attached Brew Buddy UI design reference. I really like this design and want the actual application to closely match it.\
+\
+Do not replace it with a different design, generic dashboard or ordinary chatbot template.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Verify Task 9.1 and Task 9.2 completion.\
+\- Inspect the existing React frontend structure.\
+\- Review the configured Tailwind version.\
+\- Review the existing design tokens and reusable components.\
+\- Review React Router configuration.\
+\- Review the actual FastAPI endpoints.\
+\- Reuse existing components and API services wherever possible.\
+\
+Report any blockers before proceeding.\
+\
+\## 2. Design Objective\
+\
+Build a premium coffeehouse-inspired AI application.\
+\
+The interface should feel like a real commercial coffee brand's product rather than a college project.\
+\
+The design should be:\
+\
+\- Elegant\
+\- Cozy\
+\- Modern\
+\- Minimalistic\
+\- Sophisticated\
+\- Visually distinctive\
+\- Professional\
+\- Responsive\
+\- Easy to navigate\
+\
+Treat the attached reference screenshot as the primary visual target.\
+\
+Use the screenshot's layout, proportions, typography, spacing and visual hierarchy.\
+\
+\## 3. Colour Palette\
+\
+Preserve our approved colours:\
+\
+\- Dark Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla White: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Use existing design tokens instead of repeating hard-coded colours throughout components.\
+\
+Use espresso brown for the sidebar, vanilla white for the main workspace, cream for the hero section and caramel for accents.\
+\
+Use sage green for appropriate status indicators.\
+\
+Avoid excessive gradients, bright colours, glassmorphism and heavy shadows.\
+\
+\## 4. Typography\
+\
+Use:\
+\
+\- Playfair Display for elegant headings.\
+\- DM Sans for body text, buttons and navigation.\
+\
+Use appropriate fallback fonts.\
+\
+Make typography feel editorial and premium.\
+\
+Use italic serif typography for the second line of the hero headline.\
+\
+Maintain comfortable reading sizes and accessible colour contrast.\
+\
+\## 5. Component Structure\
+\
+Create or update:\
+\
+src/\
+&#x20;   layouts/\
+&#x20;       MainLayout.jsx\
+&#x20;   components/\
+&#x20;       layout/\
+&#x20;           Sidebar.jsx\
+&#x20;           Header.jsx\
+&#x20;           MobileSidebar.jsx\
+&#x20;           Footer.jsx\
+&#x20;       common/\
+&#x20;           BrandLogo.jsx\
+&#x20;           ModeSelector.jsx\
+&#x20;       chat/\
+&#x20;           HeroSection.jsx\
+&#x20;           SuggestionCard.jsx\
+&#x20;           WelcomeMessage.jsx\
+&#x20;           CoffeeIllustration.jsx\
+&#x20;   pages/\
+&#x20;       CoffeeAssistant.jsx\
+&#x20;       PerformanceLab.jsx\
+&#x20;       KnowledgeLibrary.jsx\
+\
+Reuse the existing structure from Task 9.2.\
+\
+Do not create duplicate components if equivalent components already exist.\
+\
+Keep components modular and beginner-friendly.\
+\
+\## 6. Main Application Layout\
+\
+Create a full-height application layout.\
+\
+Desktop:\
+\
+\- Fixed-width espresso sidebar, approximately 250–270px.\
+\- Flexible main workspace.\
+\- Clean top header.\
+\- Main content area with generous spacing.\
+\- Independently scrollable content where appropriate.\
+\- No unnecessary horizontal scrolling.\
+\
+Use CSS Grid or Flexbox appropriately.\
+\
+Avoid positioning every component using absolute coordinates.\
+\
+The design must adapt naturally to different screen sizes.\
+\
+Use React Router Outlet for page content.\
+\
+The sidebar and header should remain consistent when navigating between pages.\
+\
+\## 7. Premium Sidebar\
+\
+Create a dark espresso sidebar matching the reference.\
+\
+\### Branding\
+\
+At the top display:\
+\
+DAILY BREW\
+\
+Brew Buddy.\
+\
+Your personal coffee companion\
+\
+Use:\
+\
+\- Small uppercase Daily Brew text.\
+\- Letter spacing.\
+\- Caramel accent colour.\
+\- Elegant serif Brew Buddy wordmark.\
+\- A subtle original coffee-inspired brand icon.\
+\
+Do not copy an existing coffee company's logo.\
+\
+\### New Conversation Button\
+\
+Create a premium caramel-coloured button:\
+\
+\+ New conversation\
+\
+Use rounded corners, an appropriate Lucide icon and subtle hover feedback.\
+\
+Prepare the button to integrate with chat state in Task 9.4.\
+\
+If conversation state is not yet implemented, clearly document that limitation.\
+\
+Do not simulate clearing a conversation that does not exist.\
+\
+\### Navigation Section\
+\
+Section label:\
+\
+WORKSPACE\
+\
+Navigation items:\
+\
+1\. Coffee Assistant\
+2\. Performance Lab\
+3\. Knowledge Library\
+\
+Use appropriate Lucide React icons, such as:\
+\
+\- Coffee\
+\- ChartNoAxesCombined or a compatible chart icon\
+\- BookOpen\
+\
+Use icons available in the installed Lucide version.\
+\
+Implement actual React Router navigation.\
+\
+Highlight the active route with:\
+\
+\- Slightly lighter espresso background.\
+\- Cream-coloured text.\
+\- Subtle caramel accent.\
+\- Smooth transition.\
+\
+Do not use overly colourful navigation icons.\
+\
+\### Assistant Mode Section\
+\
+Section label:\
+\
+ASSISTANT MODE\
+\
+Create an attractive custom mode selector supporting:\
+\
+\- Baseline Mode\
+\- Smart Strict Mode\
+\- Smart Hybrid Mode\
+\
+Smart Strict Mode must be selected by default.\
+\
+Use a single shared React state or context for the selected mode.\
+\
+The selected mode must remain consistent between the sidebar and header.\
+\
+Show a short description for each mode.\
+\
+Baseline Mode:\
+Uses the entire knowledge base.\
+\
+Smart Strict Mode:\
+Uses relevant knowledge entries and follows the original assignment restrictions.\
+\
+Smart Hybrid Mode:\
+Combines verified Daily Brew information with general coffee guidance.\
+\
+Do not make Groq API requests when switching modes.\
+\
+Do not change the existing backend mode behaviour.\
+\
+\### Smart Brew Engine Card\
+\
+Create a small premium information card containing:\
+\
+SMART BREW ENGINE\
+\
+Less context. More relevance.\
+\
+Powered by Groq AI\
+\
+Use a slightly lighter espresso background, subtle border and caramel heading.\
+\
+Do not display invented cost savings or performance statistics.\
+\
+\### Sidebar Footer\
+\
+Display:\
+\
+Made for coffee lovers.\
+\
+Use understated typography and a subtle coffee icon.\
+\
+Position the footer naturally at the bottom of the sidebar.\
+\
+\## 8. Main Header\
+\
+Create a minimal top header.\
+\
+Left side:\
+\
+\- Current page title.\
+\- Mobile menu button on smaller screens.\
+\
+Right side:\
+\
+\- Selected assistant mode indicator.\
+\- Backend connection status, if actual health information is available.\
+\
+Do not use an online indicator to imply Groq connectivity unless verified.\
+\
+Keep the header clean and compact.\
+\
+Use a subtle bottom border.\
+\
+Update the page title dynamically based on the current route.\
+\
+\## 9. Coffee Assistant Hero Section\
+\
+Create the premium welcome banner shown in the reference.\
+\
+Use a warm cream background, rounded corners and elegant spacing.\
+\
+Left section:\
+\
+A LITTLE COFFEE. A LOT OF INTELLIGENCE.\
+\
+Good days begin\
+\
+with a better brew.\
+\
+Ask me anything about your favourite cup.\
+\
+Style the first heading line in dark espresso.\
+\
+Style the second line in italic coffee-brown serif typography.\
+\
+Use small uppercase text with letter spacing above the heading.\
+\
+The hero should be visually prominent without occupying the entire screen.\
+\
+\## 10. Original Coffee Illustration\
+\
+Create an original SVG coffee illustration for the right side of the hero.\
+\
+Include:\
+\
+\- Elegant ceramic coffee cup.\
+\- Coffee saucer.\
+\- Espresso or latte surface.\
+\- Subtle heart-shaped latte art.\
+\- Soft steam lines.\
+\- Warm neutral circular background.\
+\- Delicate shadows.\
+\
+Use SVG rather than a random stock photograph.\
+\
+Match the reference illustration's premium minimal aesthetic.\
+\
+Create it as a reusable React component or local SVG asset.\
+\
+Make the illustration responsive.\
+\
+Optionally add a very subtle steam animation using CSS or Framer Motion.\
+\
+Respect prefers-reduced-motion.\
+\
+Avoid excessive decorative animation.\
+\
+\## 11. Suggested Question Cards\
+\
+Below the hero display:\
+\
+FIND YOUR PERFECT BREW\
+\
+Create exactly four suggestion cards arranged in a 2×2 desktop grid.\
+\
+Card 1:\
+\
+01 / BREWING\
+\
+Perfect your cold brew\
+\
+Suggested question:\
+How do I make cold brew at home?\
+\
+Card 2:\
+\
+02 / COFFEE GUIDE\
+\
+Explore caffeine content\
+\
+Suggested question:\
+How much caffeine is in Daily Brew cold brew?\
+\
+Card 3:\
+\
+03 / COFFEE CARE\
+\
+Keep your coffee fresh\
+\
+Suggested question:\
+How should I store my coffee beans?\
+\
+Card 4:\
+\
+04 / SUPPORT\
+\
+Help with your order\
+\
+Suggested question:\
+My order hasn't arrived. What should I do?\
+\
+Each card should include:\
+\
+\- Small uppercase category label.\
+\- Clear question title.\
+\- Elegant arrow icon.\
+\- Warm border.\
+\- Subtle hover effect.\
+\- Keyboard-accessible interaction.\
+\
+Clicking a card should populate a shared draft question or prepare it for the chat input.\
+\
+Do not make live Groq requests in this task.\
+\
+Do not hard-code chatbot answers.\
+\
+On mobile, arrange the cards in a single column.\
+\
+\## 12. Welcome Message\
+\
+Create an attractive initial assistant message.\
+\
+Display the assistant name:\
+\
+Brew Buddy\
+\
+Message:\
+\
+Hello, coffee lover! I'm here to make your coffee journey a little smoother. What are we brewing today?\
+\
+Use:\
+\
+\- Original coffee-inspired assistant avatar.\
+\- Warm cream message bubble.\
+\- Comfortable text spacing.\
+\- Subtle rounded corners.\
+\
+This is a static welcome message, not a generated Groq response.\
+\
+Do not attach fabricated token usage or latency metrics to it.\
+\
+\## 13. Chat Composer Layout\
+\
+Create the visual foundation for the chat input.\
+\
+Placeholder:\
+\
+Ask anything about coffee...\
+\
+Include:\
+\
+\- Rounded input container.\
+\- Warm neutral border.\
+\- Espresso send button.\
+\- Lucide arrow-up or send icon.\
+\- Clear focus state.\
+\- Responsive width.\
+\
+Allow typing and populating the input through suggestion cards.\
+\
+Prepare the component for Task 9.4.\
+\
+Until live chat integration is implemented, do not pretend that submitting a question generates an answer.\
+\
+Make any unfinished submission behaviour explicit.\
+\
+The composer should remain conveniently accessible near the bottom of the chat workspace.\
+\
+Avoid covering content with a fixed input container.\
+\
+\## 14. Application Footer\
+\
+Display:\
+\
+Thoughtfully brewed with AI.\
+\
+General guidance is not medical advice.\
+\
+Use small, subtle typography.\
+\
+Maintain readable colour contrast.\
+\
+\## 15. Performance Lab and Knowledge Library Layout\
+\
+Ensure both existing routes use the new MainLayout.\
+\
+Create simple branded page headings:\
+\
+Performance Lab:\
+\
+Smarter answers. Fewer tokens.\
+\
+Knowledge Library:\
+\
+The knowledge behind every cup.\
+\
+Keep their content minimal for now.\
+\
+Do not implement full analytics or knowledge functionality yet.\
+\
+Do not display fabricated metrics, charts or knowledge entries.\
+\
+These pages will be completed in later tasks.\
+\
+\## 16. Responsive Mobile Design\
+\
+The application must work at:\
+\
+\- 1440px desktop\
+\- 1280px laptop\
+\- 1024px smaller laptop\
+\- 768px tablet\
+\- 390px mobile\
+\- 375px mobile\
+\
+On desktop:\
+\
+\- Persistent sidebar.\
+\- Two-column hero layout.\
+\- Two-column suggestion cards.\
+\
+On mobile:\
+\
+\- Collapsible sidebar drawer.\
+\- Compact top header.\
+\- Hero content stacked vertically.\
+\- Responsive coffee illustration.\
+\- Single-column suggestion cards.\
+\- Full-width chat composer.\
+\
+Implement:\
+\
+\- Mobile menu button.\
+\- Close button.\
+\- Background overlay.\
+\- Escape-key closing.\
+\- Appropriate keyboard focus handling.\
+\- Automatic closing after navigation.\
+\- No horizontal overflow.\
+\
+\## 17. Animations and Micro-interactions\
+\
+Use subtle animations only where they improve the experience.\
+\
+Examples:\
+\
+\- Gentle sidebar drawer transition.\
+\- Small suggestion card hover movement.\
+\- Smooth active navigation transition.\
+\- Subtle button press feedback.\
+\- Optional gentle coffee steam animation.\
+\
+Use Framer Motion or CSS transitions.\
+\
+Avoid excessive page entrance animations, bouncing elements and unnecessary delays.\
+\
+Respect reduced-motion preferences.\
+\
+\## 18. Accessibility and Code Quality\
+\
+\- Use semantic HTML.\
+\- Use actual buttons for interactions.\
+\- Provide accessible names for icon-only buttons.\
+\- Provide visible keyboard focus.\
+\- Ensure navigation works using the keyboard.\
+\- Use meaningful component names.\
+\- Avoid unnecessary abstraction.\
+\- Avoid large monolithic components.\
+\- Keep React state simple.\
+\- Do not use dangerouslySetInnerHTML for untrusted content.\
+\- Do not expose credentials.\
+\
+\## 19. Testing\
+\
+Verify:\
+\
+\- All routes render.\
+\- Sidebar navigation works.\
+\- Active navigation styling works.\
+\- Header title updates correctly.\
+\- Strict mode is selected by default.\
+\- Mode selection updates consistently.\
+\- Suggested cards populate the draft question.\
+\- Chat input accepts text.\
+\- Mobile sidebar opens and closes.\
+\- Keyboard navigation works.\
+\- Responsive layout has no horizontal overflow.\
+\- Coffee illustration renders correctly.\
+\- npm run build succeeds.\
+\- npm run lint succeeds if configured.\
+\- No live Groq API requests occur.\
+\
+If browser testing is available, inspect the actual rendered application at desktop and mobile sizes.\
+\
+Compare it against the attached reference.\
+\
+Fix visible differences, poor spacing, overlapping elements, typography problems and alignment issues.\
+\
+Capture screenshots if available.\
+\
+Do not claim visual testing was performed if browser testing is unavailable.\
+\
+\## 20. Documentation\
+\
+Update README.md with:\
+\
+\- Main layout architecture.\
+\- UI component structure.\
+\- Responsive behaviour.\
+\- Design system.\
+\- Current implementation status.\
+\- Known limitations.\
+\
+Add screenshots only if they are actually captured.\
+\
+\## Restrictions\
+\
+\- Do not use Streamlit.\
+\- Do not change the approved visual design unnecessarily.\
+\- Do not use a generic dashboard template.\
+\- Do not implement complete chatbot functionality yet.\
+\- Do not implement complete Performance Lab analytics yet.\
+\- Do not implement complete Knowledge Library functionality yet.\
+\- Do not implement Part C yet.\
+\- Do not modify existing Python chatbot behaviour.\
+\- Do not modify evaluation results.\
+\- Do not fabricate API responses or metrics.\
+\- Do not make live Groq requests.\
+\- Do not expose API keys.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete premium React application layout.\
+2\. Dark espresso sidebar.\
+3\. Functional navigation.\
+4\. Shared assistant mode selector.\
+5\. Premium coffee-themed hero section.\
+6\. Original SVG coffee illustration.\
+7\. Four interactive suggestion cards.\
+8\. Assistant welcome message.\
+9\. Chat composer visual foundation.\
+10\. Responsive mobile layout.\
+11\. Files created or modified.\
+12\. Actual build and testing results.\
+13\. Desktop and mobile screenshots, if available.\
+14\. Known limitations and unfinished functionality.\
+\
+Visual quality is extremely important.\
+\
+The application should closely match the approved design reference and feel like a polished commercial AI product.\
+\
+Stop after completing Task 9.3 and wait for my approval before implementing Task 9.4.
+
+[2026-12-13T19:11:39.413Z | source line 1474 | assistant]
+I’ll look for the finalized reference and check the existing frontend. The screenshot is the primary visual target, so I’ll confirm I have it before changing the layout.
+
+[2026-12-13T19:11:58.658Z | source line 1489 | assistant]
+Please reattach the finalized Brew Buddy screenshot or share its local file path. I found the mobile screenshot from Task 9.2, but the finalized design reference isn’t available in this message or the workspace.
+
+I reviewed the existing routes, Tailwind tokens, and FastAPI endpoints. All six frontend tests passed, and the production build succeeded. I left the source unchanged so the new layout can follow your reference.
+
+[2026-12-13T19:26:06.076Z | source line 1496 | user]
+This is the finalized Brew Buddy UI reference screenshot.
+
+
+
+I approve this design. Please proceed with Task 9.3 using this screenshot as the primary visual reference.
+
+
+
+Maintain the same:
+
+- Premium espresso-brown sidebar.
+- Warm cream and vanilla background.
+- Elegant Brew Buddy branding.
+- Serif hero typography.
+- Coffee cup illustration.
+- Four suggestion cards in a 2×2 layout.
+- Assistant mode selector.
+- Navigation structure.
+- Welcome message and chat composer.
+- Overall spacing, proportions and visual hierarchy.
+
+Use React, Tailwind CSS, Lucide React and subtle Framer Motion animations.
+
+
+
+Smart Strict Mode must remain the default.
+
+
+
+Follow all requirements from my previous Task 9.3 prompt.
+
+
+
+Make the actual application closely match the attached design.
+
+
+
+Proceed with implementation and responsive testing. Do not wait for additional design confirmation.
+
+[2026-12-13T19:26:10.309Z | source line 1501 | assistant]
+I’ll proceed with the approved espresso sidebar, cream hero, and vanilla workspace. I still can’t see the screenshot in the received message, so I’ll follow your written layout and visual details and verify the rendered result at the requested widths.
+
+[2026-12-13T19:32:02.412Z | source line 1557 | assistant]
+The layout is in place, and the build and six service tests pass. I’ll now check the rendered desktop and mobile layouts, including shared mode selection, keyboard focus, and whether suggestion cards fill the draft without sending it.
+
+[2026-12-13T19:34:27.580Z | source line 1645 | assistant]
+Task 9.3 is complete. Brew Buddy now has a **260 px espresso sidebar**, a vanilla workspace, an italic Playfair Display hero, and an original SVG cup with a saucer, steam, and heart-shaped latte art. I followed your written design specifications. The reference screenshot still wasn’t accessible in the received message, so I couldn’t verify a side-by-side match.
+
+**Smart Strict Mode** is the default. Switching modes updates the sidebar and header together without making a Groq request. The four suggestion cards fill the editable draft and move keyboard focus to it. The static welcome message is in place. **Send** and **New conversation** are disabled until chat integration in Task 9.4.
+
+I added [MainLayout.jsx](<[project root]/frontend/src/layouts/MainLayout.jsx>), the [layout components](<[project root]/frontend/src/components/layout>), and the [hero and suggestion components](<[project root]/frontend/src/components/chat>). I also updated routing, the shared mode and health indicators, all three pages, the theme styles, and [README.md](<[project root]/README.md>). Performance Lab and Knowledge Library use the shared layout and retain their introductory content.
+
+**Verification:** The production build and all six frontend tests passed. Chrome checks passed at **1440, 1280, 1024, 768, 390, and 375 px** with no horizontal overflow. I verified route navigation, active styling, keyboard activation, draft editing, drawer dismissal and focus restoration, and the FastAPI health indicator. No chat POST or live Groq requests occurred. Lint is not configured.
+
+**Screenshots:** [Desktop]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-desktop.png) · [Mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-mobile.png) · [Mobile drawer]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-mobile-menu.png) · [Mobile composer]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-mobile-composer.png)
+
+I’ll wait for your approval before starting Task 9.4.
+
+[2026-12-13T19:40:00.043Z | source line 1652 | user]
+# Task 9.4 – UI Requirement Correction
+
+Remove the Behind the Brew analytics panel from the customer-facing Coffee Assistant chat interface.
+
+
+
+I want the chatbot to provide a clean, premium and natural customer experience without unnecessary technical information.
+
+
+
+The Coffee Assistant should only display:
+
+- Customer questions
+- Assistant responses
+- Assistant mode
+- Copy and regenerate actions
+- Conversation history
+- Loading and error states
+- Chat composer
+
+Continue collecting actual response metadata from the backend, including tokens, latency, estimated cost, detected intents and retrieved knowledge entries.
+
+
+
+Do not remove the backend measurement functionality.
+
+
+
+Move the visualization of all technical metrics to the Performance Lab page, which will be implemented in Task 9.5.
+
+
+
+Keep the approved coffee-themed design unchanged.
+
+
+
+Follow all remaining requirements from Task 9.4.
+
+[2026-12-13T19:40:03.911Z | source line 1657 | assistant]
+I’ll check the current chat screen and API service, then keep the customer-facing interface focused on the conversation while retaining backend response metadata for Performance Lab.
+
+[2026-12-13T19:42:23.015Z | source line 1689 | assistant]
+There was no “Behind the Brew” panel in the current workspace. I’ve kept metadata out of the chat UI and connected the conversation controls to the existing FastAPI client. I’ll test sending, regenerating, and switching conversations in Chrome with every chat response mocked.
+
+[2026-12-13T19:43:12.699Z | source line 1712 | assistant]
+Task 9.4 is complete. **Coffee Assistant shows the conversation, not its technical measurements.** The approved coffee-themed layout remains, with the hero and suggestion cards on the welcome screen. Active chats show questions, replies, the selected mode, copy and regenerate actions, conversation history, loading and errors, and the composer.
+
+The frontend retains backend-reported tokens, latency, estimated cost, detected intents, and retrieved KB IDs for each attempt. Missing values stay unset, and backend measurement code was unchanged. **Performance Lab is the designated place for those metrics** and remains pending Task 9.5.
+
+Conversation history stays in memory until the page is refreshed. Regenerate uses the original question and mode. Failed requests require an explicit retry.
+
+**Verification:** All eight frontend tests and the production build passed. Mocked Chrome tests verified sending, copying, regenerating, error recovery, history, and that metadata stayed out of the rendered chat. No live Groq requests were made. Details are in the [README](<[project root]/README.md>).
+
+[2026-12-13T19:46:01.044Z | source line 1719 | user]
+\# Task 9.5.1 – Separate Customer Portal and Admin Studio\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+\## Important Architecture Decision\
+\
+I have decided to separate the customer-facing chatbot from the internal management dashboard.\
+\
+Customers should not see technical analytics, API costs, token consumption, knowledge base entries, chatbot modes or internal support management tools.\
+\
+The application will now have two dedicated portals:\
+\
+1\. Customer Portal – Brew Buddy\
+2\. Internal Admin Portal – Admin Studio\
+\
+Preserve the existing React, Vite, Tailwind CSS and FastAPI technology stack.\
+\
+Preserve the approved premium coffee-themed visual identity.\
+\
+Do not use Streamlit.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original assignment PDF.\
+\- Verify Tasks 9.1 through 9.4.\
+\- Inspect the existing React layouts, routes and components.\
+\- Inspect ChatContext and conversation history.\
+\- Inspect the assistant mode selector.\
+\- Review existing API services and FastAPI endpoints.\
+\- Review current frontend and backend tests.\
+\- Check whether any Performance Lab implementation has already been created.\
+\
+Preserve working functionality.\
+\
+Do not delete existing components unnecessarily.\
+\
+Report blockers and architectural concerns before proceeding.\
+\
+\## 2. Objective\
+\
+Separate the existing application into customer and internal admin layouts.\
+\
+The customer interface should feel like a real commercial coffee assistant.\
+\
+The admin interface should feel like a professional internal AI management and customer support workspace.\
+\
+This task focuses on layout separation, routing, customer API restrictions and preparation for admin authentication.\
+\
+Full admin authentication will be implemented in Task 9.5.2.\
+\
+Until authentication is implemented, internal admin pages and sensitive APIs must remain inaccessible to unauthenticated users.\
+\
+Do not treat frontend route hiding as sufficient security.\
+\
+\## 3. Proposed Folder Structure\
+\
+Create or update the existing frontend structure:\
+\
+src/\
+&#x20;   layouts/\
+&#x20;       CustomerLayout.jsx\
+&#x20;       AdminLayout.jsx\
+\
+&#x20;   components/\
+&#x20;       customer/\
+&#x20;           CustomerSidebar.jsx\
+&#x20;           CustomerHeader.jsx\
+\
+&#x20;       admin/\
+&#x20;           AdminSidebar.jsx\
+&#x20;           AdminHeader.jsx\
+&#x20;           ProtectedRoute.jsx\
+\
+&#x20;       common/\
+&#x20;           BrandLogo.jsx\
+&#x20;           Button.jsx\
+&#x20;           LoadingSpinner.jsx\
+&#x20;           ErrorState.jsx\
+\
+&#x20;   pages/\
+&#x20;       customer/\
+&#x20;           CoffeeAssistant.jsx\
+\
+&#x20;       admin/\
+&#x20;           AdminLogin.jsx\
+&#x20;           PerformanceLab.jsx\
+&#x20;           KnowledgeLibrary.jsx\
+&#x20;           ChatbotPlayground.jsx\
+\
+&#x20;   context/\
+&#x20;       ChatContext.jsx\
+&#x20;       AuthContext.jsx\
+\
+&#x20;   services/\
+&#x20;       api.js\
+&#x20;       chatService.js\
+&#x20;       analyticsService.js\
+&#x20;       knowledgeService.js\
+\
+&#x20;   App.jsx\
+\
+Adapt this structure to the existing codebase.\
+\
+Do not duplicate working components.\
+\
+Avoid unnecessary empty files and excessive abstraction.\
+\
+\## 4. Customer Portal\
+\
+Public route:\
+\
+/\
+\
+Brand name:\
+\
+Brew Buddy.\
+\
+Tagline:\
+\
+Your personal coffee companion.\
+\
+Preserve the existing premium coffee-themed customer interface.\
+\
+\### Customer Sidebar\
+\
+Display:\
+\
+\- Daily Brew branding.\
+\- Brew Buddy wordmark.\
+\- New Conversation button.\
+\- Coffee Assistant navigation.\
+\- Conversation history.\
+\- Delete conversation functionality.\
+\- Clear history functionality.\
+\- Coffee-themed footer.\
+\
+Replace the technical Smart Brew Engine card with a customer-friendly card:\
+\
+A BETTER BREW\
+\
+Good coffee.\
+\
+Even better conversations.\
+\
+Remove from the customer sidebar:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Assistant mode selector.\
+\- Model name.\
+\- Groq API information.\
+\- Technical statistics.\
+\- Admin management navigation.\
+\
+Do not display an admin role switcher to customers.\
+\
+\## 5. Customer Main Workspace\
+\
+Preserve the approved hero:\
+\
+A LITTLE COFFEE. A LOT OF INTELLIGENCE.\
+\
+Good days begin\
+\
+with a better brew.\
+\
+Ask me anything about your favourite cup.\
+\
+Preserve:\
+\
+\- Original coffee cup illustration.\
+\- Four suggestion cards.\
+\- Welcome message.\
+\- Chat composer.\
+\- Conversation messages.\
+\- Copy and regenerate functionality.\
+\- Loading and error states.\
+\- Responsive mobile design.\
+\
+Remove:\
+\
+\- Behind the Brew analytics.\
+\- Assistant mode labels from messages.\
+\- Technical token information.\
+\- Cost information.\
+\- Retrieved knowledge IDs.\
+\- Internal evaluation information.\
+\
+The customer should only see information relevant to their coffee questions.\
+\
+\## 6. Customer Chatbot Behaviour\
+\
+Use Smart Strict Mode automatically for all public customer requests.\
+\
+Do not allow customers to select Baseline or Hybrid Mode.\
+\
+Enforce this restriction in FastAPI, not only in React.\
+\
+The public chatbot endpoint must not trust a customer-supplied mode parameter.\
+\
+If necessary, create a dedicated endpoint:\
+\
+POST /api/customer/chat\
+\
+Example request:\
+\
+{\
+&#x20;   "question": "How do I make cold brew at home?"\
+}\
+\
+Internally call the existing improved chatbot using strict mode.\
+\
+Do not rewrite the existing chatbot engine.\
+\
+Preserve:\
+\
+\- Dynamic knowledge retrieval.\
+\- Medical safety.\
+\- Customer support behaviour.\
+\- Unknown information handling.\
+\- Hinglish support.\
+\- Existing Groq model settings.\
+\
+Return only customer-safe response fields.\
+\
+Do not return internal prompts, token usage, estimated cost, retrieved knowledge entries or technical debugging information to the public customer frontend.\
+\
+Continue measuring these values internally where appropriate.\
+\
+Do not create unnecessary persistent logging of public customer questions.\
+\
+\## 7. Admin Studio Layout\
+\
+Create a separate premium AdminLayout.\
+\
+Brand name:\
+\
+Admin Studio.\
+\
+Small branding:\
+\
+DAILY BREW\
+\
+Subtitle:\
+\
+Internal management workspace.\
+\
+Use the existing espresso, cream, caramel and sage colour palette.\
+\
+Maintain consistent typography:\
+\
+\- Playfair Display.\
+\- DM Sans.\
+\
+The admin layout should contain:\
+\
+\- Dark espresso sidebar.\
+\- Clean top header.\
+\- Main content workspace.\
+\- Responsive mobile drawer.\
+\- Administrator profile area.\
+\- Sign-out area prepared for authentication.\
+\
+Do not implement fake sign-out functionality.\
+\
+Complete actual authentication and sign-out in Task 9.5.2.\
+\
+\## 8. Admin Sidebar Navigation\
+\
+Create two navigation groups.\
+\
+\### AI MANAGEMENT\
+\
+\- Performance Lab\
+\- Knowledge Library\
+\- Chatbot Playground\
+\
+\### CUSTOMER SUPPORT\
+\
+\- Order Management\
+\- Support Tickets\
+\- Alerts & Flags\
+\
+The customer support features will be implemented in Part C.\
+\
+Until then, omit unfinished links or clearly label them as unavailable.\
+\
+Do not create fake working order management screens.\
+\
+Use appropriate Lucide React icons.\
+\
+Maintain elegant active-route styling.\
+\
+Do not include the customer's private conversation history in the admin sidebar.\
+\
+\## 9. Routing\
+\
+Configure the proposed routes:\
+\
+/ — Public Customer Coffee Assistant\
+\
+/admin/login — Admin login page\
+\
+/admin — Admin entry route\
+\
+/admin/performance — Performance Lab\
+\
+/admin/knowledge — Knowledge Library\
+\
+/admin/chatbot-testing — Chatbot Playground\
+\
+Future Part C routes:\
+\
+/admin/orders\
+\
+/admin/tickets\
+\
+/admin/alerts\
+\
+Use React Router and separate layout components.\
+\
+Preserve existing functionality where possible.\
+\
+Handle old /performance and /knowledge routes safely.\
+\
+Do not leave old unprotected routes that bypass the new admin access restrictions.\
+\
+Unknown routes should display the existing Not Found page.\
+\
+\## 10. Temporary Admin Access Protection\
+\
+Full authentication will be implemented in the next task.\
+\
+For now:\
+\
+\- Prepare the ProtectedRoute component.\
+\- Prepare the AuthContext interface.\
+\- Keep protected admin content unavailable until authentication exists.\
+\- Redirect unauthenticated admin requests to the login or unavailable page.\
+\- Do not use a hard-coded isAdmin=true value.\
+\- Do not create a fake authentication token.\
+\- Do not store an admin password in React.\
+\- Do not create a public admin access bypass.\
+\
+Use mocked authentication only in isolated automated tests.\
+\
+Do not enable mock authentication in the normal application.\
+\
+\## 11. Backend Access Restrictions\
+\
+Review existing FastAPI endpoints:\
+\
+\- /api/chat\
+\- /api/modes\
+\- /api/knowledge\
+\- /api/analytics/summary\
+\- /api/analytics/results\
+\- /api/analytics/hybrid\
+\
+Identify which endpoints contain internal information.\
+\
+Separate public customer functionality from internal administrative functionality.\
+\
+Until real admin authentication is implemented, disable or deny unauthenticated access to internal endpoints.\
+\
+Do not leave sensitive legacy endpoints publicly accessible.\
+\
+Ensure customers cannot bypass restrictions by manually calling the API through browser developer tools or Postman.\
+\
+Keep the public health endpoint limited to basic service availability.\
+\
+Do not expose environment variables, API credentials or sensitive configuration.\
+\
+\## 12. Chatbot Playground Preparation\
+\
+Prepare the future admin-only Chatbot Playground page.\
+\
+This page will eventually support:\
+\
+\- Baseline Mode.\
+\- Smart Strict Mode.\
+\- Smart Hybrid Mode.\
+\- Actual response metrics.\
+\- Retrieved knowledge details.\
+\- Technical response analysis.\
+\
+Reuse existing chatbot components where appropriate.\
+\
+Do not implement the full playground in this task.\
+\
+Keep admin testing conversations separate from customer conversations.\
+\
+Do not mix playground results with official evaluation results.\
+\
+\## 13. Conversation History\
+\
+Preserve existing customer conversation history.\
+\
+Customer history should remain browser-local unless a proper authenticated storage system is implemented later.\
+\
+Requirements:\
+\
+\- Preserve existing conversation messages.\
+\- Keep customer and admin testing history separate.\
+\- Do not expose one customer's conversations to another customer.\
+\- Do not expose customer browser history through public APIs.\
+\- Do not claim that browser-local history provides authenticated user isolation.\
+\- Allow customers to clear their history.\
+\- Do not store credentials or unnecessary sensitive information.\
+\
+If existing customer history contains internal technical metadata, migrate or remove those fields from customer-accessible storage where practical.\
+\
+Do not expose historical technical metadata through the customer UI.\
+\
+\## 14. Internal Measurement Strategy\
+\
+Preserve the existing Python token, latency and cost measurement functionality.\
+\
+Preserve all official evaluation files.\
+\
+The Performance Lab will use:\
+\
+\- Saved official evaluation results.\
+\- Optional hybrid evaluation results.\
+\- Authorized admin playground response metrics.\
+\
+Do not depend on customer-visible technical metadata.\
+\
+Do not create a public endpoint that exposes raw customer conversations.\
+\
+If centralized production analytics are not implemented, document that limitation.\
+\
+\## 15. Responsive Design\
+\
+Both layouts must work on:\
+\
+\- 1440px desktop.\
+\- 1280px laptop.\
+\- 1024px laptop.\
+\- 768px tablet.\
+\- 390px mobile.\
+\- 375px mobile.\
+\
+Preserve the existing customer mobile experience.\
+\
+Create an appropriate admin mobile sidebar.\
+\
+Ensure:\
+\
+\- No horizontal page overflow.\
+\- No overlapping navigation.\
+\- Accessible controls.\
+\- Consistent typography.\
+\- Proper spacing.\
+\- Keyboard navigation.\
+\- Reduced-motion support.\
+\
+\## 16. Testing\
+\
+Use the existing frontend and backend testing frameworks.\
+\
+Use mocked chatbot responses.\
+\
+Verify:\
+\
+1\. Customer route renders correctly.\
+2\. Customer sidebar does not contain Performance Lab.\
+3\. Customer sidebar does not contain Knowledge Library.\
+4\. Customer sidebar does not contain model selection.\
+5\. Customer messages do not display technical metadata.\
+6\. Public chatbot uses strict mode.\
+7\. Customers cannot request baseline mode through the public API.\
+8\. Customers cannot request hybrid mode through the public API.\
+9\. Public API responses exclude internal metadata.\
+10\. Admin routes use the separate admin layout when tested with mocked authorization.\
+11\. Unauthenticated users cannot access protected admin content.\
+12\. Internal API endpoints deny unauthenticated access.\
+13\. Legacy routes do not bypass restrictions.\
+14\. Existing customer chat functionality still works.\
+15\. Conversation history remains functional.\
+16\. Customer and admin testing state remain separate.\
+17\. Responsive layouts work.\
+18\. No credentials are exposed.\
+19\. No live Groq requests occur during testing.\
+20\. Existing evaluation files remain unchanged.\
+\
+Run existing frontend and backend tests.\
+\
+Run npm run build.\
+\
+Run npm run lint if configured.\
+\
+Report actual results.\
+\
+\## 17. Documentation\
+\
+Update README.md and AGENTS.md.\
+\
+Document:\
+\
+\- Customer portal architecture.\
+\- Admin portal architecture.\
+\- Updated routes.\
+\- Public and internal API separation.\
+\- Strict mode enforcement.\
+\- Customer response schema.\
+\- Authentication implementation status.\
+\- Conversation history limitations.\
+\- Future Part C integration.\
+\- Testing commands.\
+\
+Clearly state that complete admin authentication is planned for Task 9.5.2.\
+\
+Do not claim the application is production-ready.\
+\
+\## Restrictions\
+\
+\- Preserve the approved premium coffee-themed design.\
+\- Do not use Streamlit.\
+\- Do not expose technical analytics to customers.\
+\- Do not allow customers to select chatbot modes.\
+\- Do not rely solely on frontend route hiding for security.\
+\- Do not create fake authentication.\
+\- Do not rewrite the existing chatbot engine.\
+\- Do not modify the original knowledge base.\
+\- Do not modify official evaluation questions or results.\
+\- Do not fabricate analytics.\
+\- Do not make live Groq requests.\
+\- Do not implement full Performance Lab yet.\
+\- Do not implement full Knowledge Library yet.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Separate CustomerLayout and AdminLayout.\
+2\. Updated customer sidebar.\
+3\. Premium Admin Studio sidebar.\
+4\. Separate routing structure.\
+5\. Customer-safe chat endpoint.\
+6\. Backend-enforced strict mode.\
+7\. Internal endpoint access restrictions.\
+8\. Authentication preparation.\
+9\. Preserved customer chat functionality.\
+10\. Responsive layouts.\
+11\. Files created or modified.\
+12\. Actual test results.\
+13\. Production build results.\
+14\. Screenshots if available.\
+15\. Known limitations and security considerations.\
+\
+Stop after completing Task 9.5.1.\
+\
+Wait for my approval before starting Task 9.5.2 – Admin Authentication and Protected APIs.
+
+[2026-12-13T19:46:04.219Z | source line 1722 | assistant]
+I’ll review the existing chat flow and API routes first. The key boundary is in FastAPI: public chat must enforce strict mode and return customer-safe fields, while internal endpoints stay locked until real authentication is available.
+
+[2026-12-13T19:46:32.273Z | source line 1734 | assistant]
+The review confirmed that the old chat, knowledge, and analytics routes are currently public. I’ll put them behind a server-side deny guard and add a separate strict-only customer endpoint. Performance Lab and Knowledge Library are still placeholders, so I can move them under Admin Studio without losing implemented features.
+
+[2026-12-13T19:52:46.072Z | source line 1891 | assistant]
+The API tests confirm that customer chat returns only answer text, rejects mode fields, and denies direct calls to the internal endpoints. The Chrome checks also reached the isolated Admin Studio preview. I’m correcting a test-harness import before verifying that preview’s responsive layout.
+
+[2026-12-13T19:53:22.673Z | source line 1915 | assistant]
+Task 9.5.1 is complete. **Brew Buddy and Admin Studio now have separate layouts and access rules.**
+
+- **Customer Portal `/`** keeps the approved coffee-themed chat, suggestions, copy and regenerate actions, and conversation history. Customers can delete individual conversations or clear all history. The customer sidebar has no mode selector, analytics, knowledge library, or admin links.
+- **Admin Studio `/admin`** has its own sidebar and placeholders for Performance Lab, Knowledge Library, and Chatbot Playground. Admin routes and the legacy `/performance` and `/knowledge` URLs redirect to `/admin/login`. Sign-in and sign-out are pending Task 9.5.2.
+- **FastAPI enforces the boundary.** `POST /api/customer/chat` accepts only a question, always uses strict mode, and returns only customer-facing answer text. The legacy chat, modes, knowledge, and analytics endpoints return **HTTP 403**. Python still performs its existing measurements.
+
+Conversation history stays in the current tab’s memory and clears on reload. It is separate from Admin Studio and provides no authenticated user isolation. Centralized customer analytics were not added.
+
+**Verification:** 9 frontend tests, 17 backend API tests, and 34 chatbot regression tests passed. The production build succeeded. Chrome verified both layouts at **1440, 1280, 1024, 768, 390, and 375 px**, including customer history controls, protected redirects, and the admin drawer under isolated mocked authorization. No live Groq requests were made.
+
+I updated the [frontend routes](<[project root]/frontend/src/App.jsx>), [portal layouts](<[project root]/frontend/src/layouts>), [public chat endpoint](<[project root]/backend/routers/customer.py>), [server-side guard](<[project root]/backend/access.py>), tests, [README](<[project root]/README.md>), and [AGENTS.md](<[project root]/AGENTS.md>). The chatbot engine, knowledge base, and official evaluation files were unchanged.
+
+**Screenshots:** [Customer desktop]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-customer-portal.png) · [Customer mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-customer-mobile.png) · [Admin desktop, mocked authorization]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-admin-preview.png) · [Admin mobile, mocked authorization]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/brew-buddy-admin-mobile-preview.png)
+
+I’ll wait for your approval before starting Task 9.5.2.
+
+[2026-12-13T19:53:55.744Z | source line 1922 | user]
+# Files pasted by the user:
+
+## "# Task 9.5.2 – Admin Authentication and Protected APIs Continue working on the …": [local home]\.codex/attachments/b9f22a35-a172-4d5f-b092-31e56bc7585b/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+[2026-12-13T19:53:58.276Z | source line 1925 | assistant]
+I’ll read the pasted Task 9.5.2 requirements and review the current access guard before changing authentication.
+
+[2026-12-13T19:55:20.871Z | source line 1965 | assistant]
+The previous 17 backend tests and 9 frontend tests pass. The assignment keeps customer chat separate from the internal support workspace. I’ll preserve that boundary and enforce administrator sessions in FastAPI.
+
+[2026-12-13T20:01:46.807Z | source line 2027 | assistant]
+FastAPI now issues the session cookie and checks both the request origin and a session-bound CSRF token before admin writes. The first regression run found tests still expecting the temporary 403 guard and old chat URL. I’ll update those expectations and test the new session flow.
+
+[2026-12-13T20:06:04.291Z | source line 2105 | assistant]
+Headless Chrome verified sign-in, session restoration after refresh, sign-out, and the expired-session message against a local FastAPI instance with Groq disabled. I’m tightening the mobile spacing so the sign-in button sits comfortably in view.
+
+[2026-12-13T20:07:17.873Z | source line 2133 | assistant]
+**Task 9.5.2 is complete.** Admin Studio now has a responsive sign-in page, verified administrator sessions, and functional sign-out. Brew Buddy remains public and continues to use strict mode automatically.
+
+FastAPI verifies the administrator’s password against an Argon2 hash and stores a signed, expiring JWT in an HttpOnly cookie. React restores the administrator profile through `/api/auth/me` and redirects to sign-in when a protected request returns `401`. Knowledge, analytics, mode selection, and both admin chat endpoints require a valid session. Admin chat and logout also require a trusted origin and a session-bound CSRF token.
+
+### Set up your administrator account
+
+Run these commands from the project root in your own PowerShell terminal.
+
+```powershell
+& '.\venv\Scripts\python.exe' -m backend.scripts.create_admin_hash
+& '.\venv\Scripts\python.exe' -c "import secrets; print(secrets.token_hex(32))"
+```
+
+In your private root `.env`, set `ADMIN_EMAIL` to your email, `ADMIN_PASSWORD_HASH` to the first command’s output, and `JWT_SECRET_KEY` to the second command’s output. Use `JWT_ALGORITHM=HS256` and `JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60`. For local HTTP only, set `COOKIE_SECURE=false` and use `127.0.0.1` for both Vite and FastAPI. Restart FastAPI, then open [Admin Studio](http://127.0.0.1:5173/admin/login). I left your private `.env` untouched. [Full setup instructions](<[project root]/README.md:195>)
+
+### Files changed
+
+| Area | Changes |
+|---|---|
+| FastAPI | Added `backend/auth/`, `routers/auth.py`, `request_limits.py`, and `scripts/create_admin_hash.py`. Updated `main.py`, `access.py`, and the admin and customer chat routes. |
+| React | Added `authService.js`, `adminNavigation.js`, `useAuth.js`, and `AdminProfile.jsx`. Updated the sign-in page, `AuthContext`, route guard, admin layout and navigation, and API services. |
+| Configuration and tests | Updated `.env.example`, `requirements.txt`, `README.md`, and `AGENTS.md`. Added backend authentication and permission tests and frontend authentication tests, and updated existing API tests. |
+
+### Verification
+
+- **31 backend tests, 34 chatbot tests, and 12 frontend tests passed.** The production build and `pip check` passed. No lint script is configured. Starlette emitted a nonblocking TestClient deprecation warning.
+- **Chrome verified** form validation, password visibility, duplicate-submit prevention, safe redirects, session restoration after refresh, sign-out, and expired-session handling. The login page had no horizontal overflow at **1440, 1280, 1024, 768, 390, and 375 px**.
+- Browser tests used isolated credentials with Groq disabled. No live Groq requests were made. The chatbot algorithms and official evaluation files were left untouched.
+
+[Desktop screenshot]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-2-admin-login-desktop.png) · [Mobile screenshot]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-2-admin-login-mobile.png)
+
+The request limits are per process and reset on restart. Sign-out clears the browser cookie, while a previously copied JWT remains valid until it expires or the signing key is rotated.
+
+I’ll wait for your approval before starting Task 9.5.3.
+
+[2026-12-13T20:09:12.460Z | source line 2140 | user]
+i approve 9.5.2
+
+[2026-12-13T20:09:20.848Z | source line 2151 | assistant]
+Task 9.5.2 is approved. Send the Task 9.5.3 requirements when you’re ready to start the Premium Performance Lab Dashboard.

@@ -1,0 +1,3610 @@
+Daily Brew | Codex Desktop transcript excerpts
+04-admin-insights-and-final-part-b
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-13T20:09:31.613Z | source line 2158 | user]
+\# Task 9.5.3 – Premium Admin Performance Lab Dashboard\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Our application now follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy\
+2\. Protected Admin Portal – Admin Studio\
+\
+Our technology stack is React, Vite, Tailwind CSS, FastAPI, Python, Recharts, Lucide React and Framer Motion.\
+\
+Implement the complete Performance Lab dashboard inside the protected Admin Studio.\
+\
+The Performance Lab must not be accessible to customers or unauthenticated users.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 9.5.1 and 9.5.2.\
+\- Review AdminLayout and ProtectedRoute.\
+\- Review AuthContext and authentication services.\
+\- Review FastAPI authentication dependencies.\
+\- Review existing analytics endpoints.\
+\- Review analyticsService.js.\
+\- Review actual evaluation files generated in Tasks 7 and 8.\
+\- Review comparison_report.md and hybrid_report.md if available.\
+\- Review the evaluation scoring guide.\
+\- Review actual pricing and exchange rate configuration.\
+\
+Run existing frontend and backend tests.\
+\
+If administrator authentication is incomplete, report the blocker before exposing the dashboard.\
+\
+Do not assume evaluation results or approved quality scores exist.\
+\
+\## 2. Main Objective\
+\
+Create a professional AI performance dashboard that demonstrates:\
+\
+\- How our baseline chatbot performs.\
+\- How our optimized chatbot performs.\
+\- How much token consumption changes.\
+\- How much estimated API cost changes.\
+\- Whether response latency improves.\
+\- Whether answer quality is maintained.\
+\- How the optional Hybrid Mode performs.\
+\
+The official assignment comparison must remain Baseline versus Smart Strict using the same 15 evaluation questions.\
+\
+All displayed statistics must come from actual saved evaluation results.\
+\
+\## 3. Security Requirements\
+\
+Performance Lab route:\
+\
+/admin/performance\
+\
+Requirements:\
+\
+\- Render inside AdminLayout.\
+\- Require a valid administrator session.\
+\- Protect the route using the existing ProtectedRoute.\
+\- Protect analytics APIs using the existing FastAPI require_admin dependency.\
+\- Use the existing HTTP-only cookie authentication.\
+\- Handle expired sessions.\
+\- Do not expose internal analytics to public customers.\
+\- Do not restore Performance Lab links in the customer sidebar.\
+\- Do not create an unprotected legacy dashboard route.\
+\- Do not store administrative analytics in public customer localStorage.\
+\- Clear protected cached data on logout.\
+\
+Do not implement authentication again if it already works.\
+\
+\## 4. Design Requirements\
+\
+Create a visually distinctive premium coffeehouse-inspired analytics dashboard.\
+\
+Preserve the existing Admin Studio layout.\
+\
+Use the approved design tokens:\
+\
+Dark Espresso: #2C1810\
+\
+Coffee Brown: #6F4E37\
+\
+Caramel: #C68B59\
+\
+Warm Cream: #F5EBDD\
+\
+Vanilla White: #FFFCF7\
+\
+Sage Green: #84967C\
+\
+Typography:\
+\
+\- Playfair Display for headings.\
+\- DM Sans for body text.\
+\
+Use:\
+\
+\- Elegant typography.\
+\- Generous whitespace.\
+\- Subtle borders.\
+\- Rounded cards.\
+\- Consistent chart styling.\
+\- Meaningful Lucide icons.\
+\- Minimal animations.\
+\- Warm neutral backgrounds.\
+\
+Avoid generic blue dashboards, excessive gradients, neon colours and visual clutter.\
+\
+\## 5. Suggested Component Structure\
+\
+Create or update:\
+\
+src/\
+&#x20;   pages/\
+&#x20;       admin/\
+&#x20;           PerformanceLab.jsx\
+&#x20;   components/\
+&#x20;       analytics/\
+&#x20;           PerformanceHero.jsx\
+&#x20;           PerformanceTabs.jsx\
+&#x20;           MetricCard.jsx\
+&#x20;           MetricsOverview\.jsx\
+&#x20;           EvaluationStatus.jsx\
+&#x20;           TokenComparisonChart.jsx\
+&#x20;           CostComparisonChart.jsx\
+&#x20;           LatencyComparisonChart.jsx\
+&#x20;           QualityComparisonChart.jsx\
+&#x20;           OfficialComparisonTable.jsx\
+&#x20;           EvaluationExplorer.jsx\
+&#x20;           AnswerComparison.jsx\
+&#x20;           RetrievedKnowledgeDetails.jsx\
+&#x20;           CostProjection.jsx\
+&#x20;           PlaygroundAnalytics.jsx\
+&#x20;           HybridAnalysis.jsx\
+&#x20;           MethodologyPanel.jsx\
+&#x20;           ExportResults.jsx\
+&#x20;   services/\
+&#x20;       analyticsService.js\
+&#x20;   utils/\
+&#x20;       analyticsUtils.js\
+&#x20;       formatters.js\
+\
+Adapt the structure to the existing codebase.\
+\
+Reuse existing components.\
+\
+Avoid unnecessary files and overengineering.\
+\
+Keep the code beginner-friendly.\
+\
+\## 6. Actual Data Integration\
+\
+Connect to the existing protected FastAPI endpoints:\
+\
+GET /api/analytics/summary\
+\
+GET /api/analytics/results\
+\
+GET /api/analytics/hybrid\
+\
+Verify actual endpoint names and response schemas.\
+\
+Use the existing Axios service and authentication configuration.\
+\
+If necessary, make minimal backward-compatible backend changes to expose existing saved evaluation metadata.\
+\
+Do not change the original evaluation results.\
+\
+Do not run Groq requests when loading, refreshing, filtering or navigating the dashboard.\
+\
+Use actual saved evaluation files as the source of truth.\
+\
+\## 7. Hero Section\
+\
+Create a compact premium hero banner.\
+\
+Small heading:\
+\
+THE SCIENCE BEHIND THE BREW\
+\
+Main heading:\
+\
+Smarter answers. Fewer tokens.\
+\
+Subtitle:\
+\
+Every token matters. Every answer counts.\
+\
+Use an original minimal analytics illustration with SVG or Lucide icons.\
+\
+Use warm cream and espresso colours.\
+\
+Include an Export Results action in the header.\
+\
+Do not display decorative non-functional buttons.\
+\
+\## 8. Dashboard Tabs\
+\
+Create four functional tabs:\
+\
+1\. Overview\
+2\. Evaluation Explorer\
+3\. Playground Analytics\
+4\. Hybrid Analysis\
+\
+Overview should be the default.\
+\
+Use elegant active-tab styling.\
+\
+Support keyboard navigation.\
+\
+Switching tabs must not trigger Groq API calls.\
+\
+\## 9. Evaluation Status\
+\
+Display actual evaluation information:\
+\
+\- Evaluation date.\
+\- Model name.\
+\- Total official questions.\
+\- Successful responses.\
+\- Failed responses.\
+\- Missing responses.\
+\- Human review status.\
+\
+Support the following states:\
+\
+\- Complete and reviewed.\
+\- Complete with quality review pending.\
+\- Partially complete.\
+\- Evaluation unavailable.\
+\
+Do not display Complete or Reviewed unless supported by the actual files.\
+\
+Do not silently exclude failed requests.\
+\
+\## 10. Main Performance Indicators\
+\
+Create four premium KPI cards.\
+\
+\### Token Reduction\
+\
+Display actual percentage reduction in average total tokens.\
+\
+Include baseline and improved values.\
+\
+\### Cost Savings\
+\
+Display actual estimated cost reduction percentage.\
+\
+Include estimated cost per 1,000 questions.\
+\
+\### Response Time\
+\
+Display actual improved average response latency.\
+\
+Compare it with baseline latency.\
+\
+\### Answer Quality\
+\
+Display human-approved good answers out of 15.\
+\
+Compare baseline and Smart Strict quality.\
+\
+If review is pending, display Pending review.\
+\
+Do not assume that the improved chatbot performs better in every metric.\
+\
+Display negative improvements accurately.\
+\
+Use neutral styling for unchanged performance.\
+\
+\## 11. Token Consumption Chart\
+\
+Use Recharts.\
+\
+Create a grouped bar chart comparing:\
+\
+\- Average input tokens.\
+\- Average output tokens.\
+\- Average total tokens.\
+\
+Series colours:\
+\
+Baseline: Coffee Brown.\
+\
+Smart Strict: Sage Green.\
+\
+Include:\
+\
+\- Responsive container.\
+\- Clear legend.\
+\- Numeric axis labels.\
+\- Custom tooltip.\
+\- Actual measured values.\
+\
+Add a short explanation of how selecting relevant knowledge entries reduces unnecessary input context.\
+\
+Do not claim that output tokens must always decrease.\
+\
+\## 12. Cost Efficiency Chart\
+\
+Create a comparison chart showing:\
+\
+\- Baseline estimated cost per 1,000 questions.\
+\- Smart Strict estimated cost per 1,000 questions.\
+\
+Display Indian rupees when verified conversion data is available.\
+\
+If provider prices are in USD:\
+\
+\- Preserve original USD costs.\
+\- Use a documented exchange rate.\
+\- Display exchange rate source and date.\
+\- Do not invent conversion values.\
+\
+If INR conversion is unavailable, clearly display USD and identify the missing information.\
+\
+Use sufficient decimal precision.\
+\
+Label all values as estimated API costs rather than actual invoices.\
+\
+\## 13. Response Latency Chart\
+\
+Create a comparison chart for:\
+\
+\- Baseline average response latency.\
+\- Smart Strict average response latency.\
+\
+Use seconds as the unit.\
+\
+Optionally display per-question latency comparisons.\
+\
+Explain that response latency may vary due to network conditions, provider load and output length.\
+\
+Do not guarantee that lower token consumption always produces faster responses.\
+\
+\## 14. Answer Quality Chart\
+\
+Compare actual human-approved good answers out of 15.\
+\
+Display available counts for:\
+\
+\- Good answers.\
+\- Bad answers.\
+\- Pending reviews.\
+\- Failed responses.\
+\- Missing responses.\
+\
+Do not treat pending reviews as passes or failures.\
+\
+Do not automatically score answers using keyword matching.\
+\
+Do not present proposed AI-generated reviews as human-approved results.\
+\
+If the review is incomplete, show the actual review status instead of a misleading final score.\
+\
+\## 15. Official Assignment Comparison Table\
+\
+Create a prominent table with the following columns:\
+\
+Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15)\
+\
+Rows:\
+\
+\- Baseline\
+\- Smart Strict (Mine)\
+\
+Use actual saved evaluation results.\
+\
+Do not mix Hybrid Mode into the official comparison.\
+\
+Include a separate improvement summary if useful.\
+\
+Preserve the same official comparison in README.md.\
+\
+Ensure responsive horizontal scrolling on smaller screens.\
+\
+Do not replace required assignment metrics with unrelated statistics.\
+\
+\## 16. Evaluation Explorer\
+\
+Create a dedicated tab for all 15 official evaluation questions.\
+\
+Display:\
+\
+\- Question ID.\
+\- Question text.\
+\- Category.\
+\- Expected answer criteria.\
+\- Baseline answer.\
+\- Smart Strict answer.\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Response latency.\
+\- Estimated cost.\
+\- Retrieved knowledge IDs.\
+\- Response status.\
+\- Human-approved quality result.\
+\- Reviewer notes when available.\
+\
+Provide search by question ID and question text.\
+\
+Provide filters using actual evaluation categories.\
+\
+Support review status, pass and fail filters.\
+\
+Do not invent additional official questions.\
+\
+\## 17. Side-by-Side Answer Comparison\
+\
+When an administrator selects an evaluation question, display:\
+\
+Expected answer criteria.\
+\
+Baseline answer on the left.\
+\
+Smart Strict answer on the right.\
+\
+Below each answer, display its actual technical metadata.\
+\
+Include:\
+\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Response latency.\
+\- Estimated cost.\
+\- Retrieved knowledge count.\
+\- Retrieved knowledge IDs.\
+\- Quality result.\
+\- Response status.\
+\
+Support expandable long answers.\
+\
+Render responses safely.\
+\
+Do not enable raw HTML rendering.\
+\
+Stack the answers vertically on mobile devices.\
+\
+\## 18. Retrieved Knowledge Analysis\
+\
+Display actual retrieved knowledge entries for selected evaluation responses.\
+\
+Include:\
+\
+\- Knowledge entry ID.\
+\- Topic.\
+\- Entry text when available.\
+\- Retrieved entry count.\
+\
+Reuse the protected knowledge API.\
+\
+Compare full knowledge-base context against optimized selected context when actual metadata supports it.\
+\
+Do not invent retrieval scores.\
+\
+Do not claim that every retrieved entry was used in the final answer.\
+\
+Label these entries as retrieved context, not independently verified citations.\
+\
+\## 19. Playground Analytics\
+\
+Create a dedicated administrator-only Playground Analytics tab.\
+\
+This replaces the earlier customer-facing Behind the Brew feature.\
+\
+The future Admin Chatbot Playground will provide actual response metadata.\
+\
+Prepare the dashboard to display:\
+\
+\- Question.\
+\- Assistant mode.\
+\- Detected intents.\
+\- Retrieved knowledge IDs.\
+\- Retrieved knowledge count.\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Response latency.\
+\- Estimated response cost.\
+\- Response source.\
+\- API call status.\
+\- Response status.\
+\- Timestamp.\
+\
+Use authorized administrator testing data only.\
+\
+Do not read public customer conversation history.\
+\
+Do not create an endpoint exposing raw customer conversations.\
+\
+Do not implement the full Chatbot Playground yet.\
+\
+If playground data is unavailable, show an honest empty state:\
+\
+Your next experiment starts here.\
+\
+Run a chatbot test in the Admin Chatbot Playground to explore its performance.\
+\
+Clearly indicate that the playground will be completed in Task 9.7.\
+\
+Do not create a fake working navigation action.\
+\
+Keep playground analytics separate from official evaluation results.\
+\
+\## 20. Interactive Cost Projection Calculator\
+\
+Create a section titled:\
+\
+Brew your savings.\
+\
+Subtitle:\
+\
+Small optimizations. Bigger possibilities.\
+\
+Provide:\
+\
+\- Monthly question volume slider.\
+\- Editable numeric input.\
+\- Quick volume selections.\
+\
+Suggested range:\
+\
+1,000 to 100,000 questions.\
+\
+Default:\
+\
+10,000 questions.\
+\
+Quick selections:\
+\
+\- 1,000\
+\- 10,000\
+\- 50,000\
+\- 100,000\
+\
+Use actual measured average costs.\
+\
+Calculate:\
+\
+Baseline monthly cost =\
+baseline average cost per question × monthly questions.\
+\
+Improved monthly cost =\
+improved average cost per question × monthly questions.\
+\
+Monthly savings =\
+baseline monthly cost − improved monthly cost.\
+\
+Annual savings =\
+monthly savings × 12.\
+\
+Savings percentage =\
+monthly savings / baseline monthly cost × 100.\
+\
+Handle missing or zero baseline costs safely.\
+\
+Display negative savings accurately.\
+\
+Update calculations immediately without API calls.\
+\
+Include a visual cost comparison.\
+\
+Clearly state that projections assume similar question distribution, token usage and model pricing.\
+\
+If actual evaluation costs are unavailable, disable the calculator and explain why.\
+\
+\## 21. Hybrid Analysis\
+\
+Create a separate Hybrid Analysis tab.\
+\
+Use actual optional hybrid evaluation results.\
+\
+Display available:\
+\
+\- Number of evaluated questions.\
+\- Average input tokens.\
+\- Average output tokens.\
+\- Average total tokens.\
+\- Average response latency.\
+\- Estimated API cost.\
+\- Quality review status.\
+\- General coffee guidance examples.\
+\- Medical safety examples.\
+\- Unknown company information examples.\
+\
+Clearly label Hybrid Mode as an optional enhancement.\
+\
+Do not combine hybrid results with the official 15-question evaluation.\
+\
+Do not directly compare quality percentages across different question sets without explaining the difference.\
+\
+Display an unavailable or pending state if hybrid results do not exist.\
+\
+\## 22. Evaluation Methodology\
+\
+Create a collapsible section titled:\
+\
+How we measure performance.\
+\
+Explain:\
+\
+\- How the baseline sends the full knowledge base.\
+\- How Smart Strict retrieves relevant knowledge entries.\
+\- Why keyword retrieval was selected.\
+\- What input and output tokens mean.\
+\- How response latency is measured.\
+\- How estimated API cost is calculated.\
+\- How answers are reviewed.\
+\- Why both official versions use the same 15 questions.\
+\- Why Hybrid Mode is evaluated separately.\
+\
+Display actual model pricing information:\
+\
+\- Model name.\
+\- Input price per million tokens.\
+\- Output price per million tokens.\
+\- Currency.\
+\- Pricing source.\
+\- Pricing verification date.\
+\- Exchange rate source and date when available.\
+\
+Use formulas consistent with the existing evaluation implementation.\
+\
+Do not invent pricing.\
+\
+\## 23. Export Functionality\
+\
+Implement administrator-only exports:\
+\
+\- Official comparison CSV.\
+\- Detailed evaluation results CSV.\
+\- Evaluation summary JSON.\
+\
+Export actual available data only.\
+\
+Preserve missing values and pending review statuses.\
+\
+Include relevant model and evaluation information.\
+\
+Prevent spreadsheet formula injection when exporting text.\
+\
+Do not export customer conversations, credentials, session tokens or environment variables.\
+\
+Do not modify the original evaluation files.\
+\
+\## 24. Loading, Error and Empty States\
+\
+Handle:\
+\
+\- Backend unavailable.\
+\- Expired administrator session.\
+\- Missing evaluation files.\
+\- Partial evaluation.\
+\- Pending human review.\
+\- Missing pricing information.\
+\- Missing exchange rate.\
+\- Missing playground data.\
+\- Missing hybrid results.\
+\- Unexpected API response format.\
+\
+Use coffee-themed loading skeletons.\
+\
+Provide a functional refresh action.\
+\
+Refreshing must reload saved results only.\
+\
+Do not rerun evaluation or call Groq.\
+\
+Never substitute random statistics or fake charts.\
+\
+\## 25. Responsive Design\
+\
+Test at:\
+\
+\- 1440px\
+\- 1280px\
+\- 1024px\
+\- 768px\
+\- 390px\
+\- 375px\
+\
+Desktop:\
+\
+\- Four KPI cards in one row where space allows.\
+\- Two-column chart layout.\
+\- Full-width comparison table.\
+\- Side-by-side answer comparison.\
+\
+Tablet:\
+\
+\- Two-column KPI cards.\
+\- Responsive chart layout.\
+\
+Mobile:\
+\
+\- Readable stacked cards.\
+\- Single-column charts.\
+\- Scrollable comparison tables.\
+\- Stacked answers.\
+\- Accessible calculator controls.\
+\
+Preserve the existing responsive Admin Studio sidebar.\
+\
+Prevent horizontal page overflow.\
+\
+\## 26. Accessibility\
+\
+\- Use semantic HTML.\
+\- Provide accessible names for icon-only buttons.\
+\- Ensure visible keyboard focus.\
+\- Support keyboard navigation.\
+\- Provide meaningful chart labels.\
+\- Provide textual summaries for important chart values.\
+\- Use colour and text together to communicate performance.\
+\- Respect reduced-motion preferences.\
+\- Maintain sufficient contrast.\
+\
+\## 27. Testing\
+\
+Use existing frontend and backend testing frameworks.\
+\
+Mock API responses.\
+\
+Test at least:\
+\
+1\. Authenticated administrator can access Performance Lab.\
+2\. Unauthenticated users cannot access Performance Lab.\
+3\. Protected analytics APIs reject unauthorized requests.\
+4\. Customer portal does not expose Performance Lab.\
+5\. Actual saved analytics data is displayed.\
+6\. Missing metrics remain unavailable.\
+7\. Pending human review is displayed correctly.\
+8\. Failed responses are not silently excluded.\
+9\. Token reduction calculations are correct.\
+10\. Cost reduction calculations are correct.\
+11\. Negative savings are displayed accurately.\
+12\. Zero baseline cost is handled safely.\
+13\. INR and USD formatting works.\
+14\. Official comparison contains all required columns.\
+15\. Evaluation question search works.\
+16\. Category and review filters work.\
+17\. Side-by-side answers display actual responses.\
+18\. Retrieved knowledge information is accurate.\
+19\. Playground empty state works.\
+20\. Public customer history is not accessed.\
+21\. Hybrid results remain separate.\
+22\. Cost projection calculations are correct.\
+23\. Calculator validation works.\
+24\. CSV and JSON exports work.\
+25\. Expired administrator sessions are handled.\
+26\. Protected cached data is cleared on logout.\
+27\. Dashboard loading and refreshing do not call Groq.\
+28\. Existing evaluation files remain unchanged.\
+29\. No credentials are exposed.\
+30\. Responsive layouts work where browser testing is available.\
+\
+Run all existing frontend and backend tests.\
+\
+Run npm run build.\
+\
+Run npm run lint if configured.\
+\
+Report actual results.\
+\
+\## 28. Documentation\
+\
+Update README.md with:\
+\
+\- Protected Performance Lab route.\
+\- Administrator access requirements.\
+\- Dashboard features.\
+\- Actual official comparison table.\
+\- Evaluation methodology.\
+\- Cost calculation formulas.\
+\- Pricing and exchange rate information.\
+\- Cost projection assumptions.\
+\- Playground Analytics limitations.\
+\- Hybrid evaluation distinction.\
+\- Export functionality.\
+\- Testing commands.\
+\- Known limitations.\
+\
+Update AGENTS.md if necessary.\
+\
+Preserve actual results and human review statuses.\
+\
+\## Restrictions\
+\
+\- Performance Lab must remain administrator-only.\
+\- Preserve the approved premium coffee-themed design.\
+\- Do not use Streamlit.\
+\- Do not expose technical analytics to customers.\
+\- Do not access customer browser-local conversations.\
+\- Do not weaken existing authentication.\
+\- Do not modify baseline chatbot behaviour.\
+\- Do not modify improved chatbot behaviour.\
+\- Do not change official evaluation questions.\
+\- Do not overwrite evaluation results.\
+\- Do not fabricate analytics.\
+\- Do not invent human-approved quality scores.\
+\- Do not invent pricing or exchange rates.\
+\- Do not make live Groq API requests.\
+\- Do not implement Knowledge Library yet.\
+\- Do not implement the full Chatbot Playground yet.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete protected Performance Lab dashboard.\
+2\. Premium hero and KPI cards.\
+3\. Token comparison chart.\
+4\. Cost comparison chart.\
+5\. Response latency chart.\
+6\. Answer quality comparison.\
+7\. Official assignment comparison table.\
+8\. Evaluation Explorer.\
+9\. Side-by-side answer comparison.\
+10\. Retrieved knowledge analysis.\
+11\. Interactive cost projection calculator.\
+12\. Separate Hybrid Analysis.\
+13\. Playground Analytics preparation.\
+14\. Evaluation methodology.\
+15\. Functional CSV and JSON exports.\
+16\. Responsive desktop and mobile layouts.\
+17\. Files created or modified.\
+18\. Actual frontend and backend test results.\
+19\. Production build results.\
+20\. Screenshots if browser testing is available.\
+21\. Missing data, assumptions and known limitations.\
+\
+Prioritize the mandatory official evaluation comparison before optional visual enhancements.\
+\
+Stop after completing Task 9.5.3.\
+\
+Wait for my approval before starting Task 9.6 – Admin Knowledge Library.
+
+[2026-12-13T20:09:34.659Z | source line 2161 | assistant]
+I’ll review the saved evaluation runs and the existing admin access checks first. The dashboard will use the recorded measurements and show pending review wherever approval is missing. I’ll use the PDF skill to verify the assignment’s comparison requirements.
+
+[2026-12-13T20:10:27.339Z | source line 2196 | assistant]
+The saved official run has 15 Baseline replies and 14 Smart Strict replies. Strict Q04 failed with HTTP 429, so the token and cost comparisons will use the 14 matched questions. The dashboard will keep the failure visible and show quality as pending human review.
+
+[2026-12-13T20:17:48.888Z | source line 2251 | assistant]
+The dashboard now reads the three protected analytics endpoints. The offline suites pass, and I’m checking the saved results in Chrome, including the comparison table, question filters, retrieved context, exports, and session expiry.
+
+[2026-12-13T20:21:05.151Z | source line 2340 | assistant]
+**Task 9.5.3 is complete.** [Performance Lab](http://127.0.0.1:5173/admin/performance) is available inside Admin Studio after administrator sign-in. It reads saved evaluation files through the protected FastAPI endpoints. Loading, filtering, exporting, and refreshing the dashboard make no Groq requests.
+
+The dashboard includes four comparison charts, the official results table, a searchable 15-question Explorer with side-by-side answers and retrieved context, a monthly cost calculator, and CSV and JSON exports. Hybrid Analysis shows its separate 10-question run. Playground Analytics shows an empty state until Task 9.7.
+
+### Official comparison
+
+| Version | Avg. input tokens | Avg. output tokens | Est. cost per 1,000 | Avg. latency | Human-approved quality |
+|---|---:|---:|---:|---:|---|
+| Baseline | 1,340.50 | 181.93 | ₹27.20 | 0.926 s | Pending review |
+| Smart Strict | 467.36 | 145.71 | ₹12.23 | 0.845 s | Pending review |
+
+Across the **14 matched questions**, Smart Strict used **59.73% fewer total tokens**, reduced estimated cost by **55.04%**, and had **8.76% lower average latency**. Strict Q04 failed with HTTP 429 and has unknown token usage. The dashboard keeps that failure visible and labels the comparison sample. Both quality scores remain pending human review.
+
+### Files and verification
+
+- Added the [admin dashboard](<[project root]/frontend/src/pages/admin/PerformanceLab.jsx>), analytics components, responsive styles, formatting and export utilities, and frontend tests. Updated `App.jsx` to load the dashboard through the existing protected route.
+- Extended the [analytics service](<[project root]/backend/services/analytics_service.py>) to expose the evaluation start time, review counts, and original rubric for missing attempts. Updated the API tests, `README.md`, and `AGENTS.md`.
+- **31 backend, 34 chatbot, and 18 frontend tests passed.** The production build passed with a Vite bundle-size warning. No lint script is configured.
+- Chrome verified access control, session expiry, sign-out cleanup, filters, exports, and refresh. Layouts had no horizontal page overflow at **1440, 1280, 1024, 768, 390, and 375 px**. Checksums confirmed all 11 evaluation files were unchanged.
+
+[Desktop overview]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-3-performance-desktop.png) · [Charts]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-3-performance-charts.png) · [Evaluation Explorer]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-3-performance-explorer.png) · [Mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-5-3-performance-mobile.png)
+
+I’ll wait for your approval before starting Task 9.6.
+
+[2026-12-13T20:23:25.835Z | source line 2347 | user]
+\# Task 9.6 – Premium Admin Knowledge Library\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy\
+2\. Protected Admin Portal – Admin Studio\
+\
+Our technology stack is React, Vite, Tailwind CSS, FastAPI, Python, Lucide React, Recharts and Framer Motion.\
+\
+Implement a complete, premium Knowledge Library inside the protected Admin Studio.\
+\
+Preserve the approved coffee-themed design, existing authentication and working Performance Lab.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 9.5.1, 9.5.2 and 9.5.3.\
+\- Review the existing AdminLayout and AdminSidebar.\
+\- Review ProtectedRoute and authentication dependencies.\
+\- Review knowledgeService.js.\
+\- Review existing knowledge API endpoints.\
+\- Review knowledge_base.json.\
+\- Review validate_kb.py.\
+\- Review intent_detector.py.\
+\- Review retriever.py.\
+\- Review prompt_builder.py.\
+\- Review existing frontend and backend tests.\
+\
+Preserve existing working functionality.\
+\
+Report missing dependencies or incomplete previous tasks.\
+\
+\## 2. Main Objective\
+\
+Create an internal Knowledge Library that allows administrators to:\
+\
+\- Explore the existing knowledge base.\
+\- Search and filter knowledge entries.\
+\- Inspect complete entry content.\
+\- Understand knowledge categories.\
+\- Distinguish original assignment entries from additional entries.\
+\- Test dynamic knowledge retrieval.\
+\- Understand why Smart Strict uses less context than Baseline.\
+\- Export the existing knowledge base.\
+\- Inspect knowledge validation results.\
+\
+The Knowledge Library must remain read-only for this assignment.\
+\
+Do not implement editing, deleting or adding knowledge entries in this task.\
+\
+Preserve the official knowledge base and evaluation reproducibility.\
+\
+\## 3. Security Requirements\
+\
+Protected route:\
+\
+/admin/knowledge\
+\
+Requirements:\
+\
+\- Render inside AdminLayout.\
+\- Require administrator authentication.\
+\- Use the existing ProtectedRoute.\
+\- Protect all knowledge-related API endpoints using require_admin.\
+\- Handle expired administrator sessions.\
+\- Do not expose knowledge entries to public customers.\
+\- Do not expose internal prompts or retrieval details through the public chatbot API.\
+\- Do not create unprotected legacy routes.\
+\- Do not weaken existing authentication.\
+\- Clear protected cached data when the administrator signs out.\
+\
+Preserve the recently updated Lucide-based Sign out button.\
+\
+\## 4. Design Requirements\
+\
+Create a premium coffeehouse-inspired knowledge management interface.\
+\
+Use existing design tokens:\
+\
+\- Dark Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla White: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Typography:\
+\
+\- Playfair Display for headings.\
+\- DM Sans for body text.\
+\
+Use elegant typography, subtle borders, warm neutral backgrounds, consistent rounded cards and generous spacing.\
+\
+Use meaningful Lucide React icons instead of emojis.\
+\
+Maintain consistency with Performance Lab and Admin Studio.\
+\
+Avoid generic dashboard templates and excessive animations.\
+\
+\## 5. Suggested Component Structure\
+\
+Create or update:\
+\
+src/\
+&#x20;   pages/\
+&#x20;       admin/\
+&#x20;           KnowledgeLibrary.jsx\
+&#x20;   components/\
+&#x20;       knowledge/\
+&#x20;           KnowledgeHero.jsx\
+&#x20;           KnowledgeOverview\.jsx\
+&#x20;           KnowledgeTabs.jsx\
+&#x20;           KnowledgeSearch.jsx\
+&#x20;           CategoryFilter.jsx\
+&#x20;           KnowledgeCard.jsx\
+&#x20;           KnowledgeGrid.jsx\
+&#x20;           KnowledgeTable.jsx\
+&#x20;           KnowledgeDetails.jsx\
+&#x20;           RetrievalSimulator.jsx\
+&#x20;           RetrievalVisualization.jsx\
+&#x20;           RetrievedEntryCard.jsx\
+&#x20;           KnowledgeValidation.jsx\
+&#x20;           KnowledgeExport.jsx\
+&#x20;   services/\
+&#x20;       knowledgeService.js\
+&#x20;   utils/\
+&#x20;       knowledgeUtils.js\
+\
+Adapt the structure to the existing codebase.\
+\
+Reuse existing components.\
+\
+Avoid unnecessary files and excessive abstraction.\
+\
+Keep the code beginner-friendly.\
+\
+\## 6. Knowledge Data Integration\
+\
+Use the existing knowledge base:\
+\
+part-b-brew-buddy/kb/knowledge_base.json\
+\
+Use the existing protected endpoint:\
+\
+GET /api/knowledge\
+\
+Verify the actual API response schema before implementation.\
+\
+The knowledge base should remain the single source of truth.\
+\
+Do not duplicate the entire knowledge base inside React.\
+\
+Do not hardcode knowledge entry text in frontend components.\
+\
+Load actual data from the protected FastAPI backend.\
+\
+Preserve the original knowledge entry IDs, topics and text.\
+\
+\## 7. Knowledge Library Hero\
+\
+Create a premium hero section.\
+\
+Small uppercase heading:\
+\
+THE KNOWLEDGE BEHIND THE CUP\
+\
+Main heading:\
+\
+Good coffee starts\
+\
+with good knowledge.\
+\
+Subtitle:\
+\
+Explore the information that powers every Brew Buddy conversation.\
+\
+Include an original minimal open-book and coffee-inspired illustration using SVG or Lucide icons.\
+\
+Use a warm cream background and elegant typography.\
+\
+Keep the hero compact.\
+\
+\## 8. Knowledge Library Tabs\
+\
+Create three functional tabs:\
+\
+1\. Knowledge Explorer\
+2\. Retrieval Simulator\
+3\. Knowledge Health\
+\
+Knowledge Explorer should be the default.\
+\
+Use accessible tab navigation.\
+\
+Switching tabs must not trigger Groq API requests.\
+\
+\## 9. Knowledge Overview\
+\
+Create premium statistic cards for:\
+\
+\- Total knowledge entries.\
+\- Original assignment entries.\
+\- Additional knowledge entries.\
+\- Unique knowledge topics.\
+\
+Calculate all values from actual knowledge data and verified provenance.\
+\
+Our previously prepared knowledge base contains 20 entries, including five original entries and 15 additional entries.\
+\
+Verify these counts instead of hardcoding them.\
+\
+Do not invent entry provenance.\
+\
+If provenance cannot be verified, omit the original-versus-additional breakdown and report the limitation.\
+\
+\## 10. Search Functionality\
+\
+Create an elegant search input.\
+\
+Placeholder:\
+\
+Search knowledge by topic, keyword or ID...\
+\
+Allow searching by:\
+\
+\- Entry ID.\
+\- Topic.\
+\- Entry text.\
+\- Relevant keywords.\
+\
+Search should be case-insensitive.\
+\
+Use client-side filtering for the existing small knowledge base.\
+\
+Do not call Groq for searching.\
+\
+Display the number of matching entries.\
+\
+Include a clear-search action.\
+\
+Provide an appropriate no-results state.\
+\
+\## 11. Category Filters\
+\
+Generate available category filters dynamically from actual knowledge topics.\
+\
+Possible topics may include:\
+\
+\- Brewing.\
+\- Storage.\
+\- Caffeine.\
+\- Orders.\
+\- Health and safety.\
+\- Products.\
+\- Customer support.\
+\- Promotions.\
+\
+Do not invent categories that do not exist in the knowledge base.\
+\
+Provide an All filter.\
+\
+Display actual entry counts for categories where useful.\
+\
+Allow category filtering and keyword searching together.\
+\
+Make filters responsive and keyboard accessible.\
+\
+\## 12. Knowledge Card Design\
+\
+Create premium knowledge cards.\
+\
+Each card should display:\
+\
+\- Knowledge entry ID.\
+\- Topic.\
+\- Short text preview.\
+\- Original or additional entry label only when verified.\
+\- View full entry action.\
+\
+Use meaningful topic-specific Lucide icons.\
+\
+Use consistent card heights where practical.\
+\
+Provide subtle hover effects.\
+\
+Do not rewrite knowledge text using an LLM.\
+\
+If a short title is generated from the topic or ID, clearly treat it as a display label rather than original knowledge content.\
+\
+\## 13. Grid and List Views\
+\
+Provide two display modes:\
+\
+\- Card grid.\
+\- Compact table or list.\
+\
+Card grid should be the default.\
+\
+Allow switching views without additional API calls.\
+\
+Table columns:\
+\
+Entry ID | Topic | Knowledge preview | View details\
+\
+Provide sorting by:\
+\
+\- Entry ID.\
+\- Topic.\
+\
+Do not display fake popularity, confidence or usage statistics.\
+\
+\## 14. Knowledge Entry Details\
+\
+When an administrator selects an entry, open an accessible detail drawer or modal.\
+\
+Display:\
+\
+\- Actual entry ID.\
+\- Actual topic.\
+\- Complete original text.\
+\- Verified provenance when available.\
+\- Copy entry text action.\
+\
+Preserve the complete text without silently changing facts.\
+\
+Include a close button.\
+\
+Support Escape key dismissal.\
+\
+Manage keyboard focus correctly.\
+\
+Do not enable raw HTML rendering.\
+\
+Do not implement edit or delete actions.\
+\
+\## 15. Retrieval Simulator Backend\
+\
+Create a protected endpoint if an equivalent endpoint does not already exist:\
+\
+POST /api/admin/knowledge/retrieve\
+\
+Example request:\
+\
+{\
+&#x20;   "question": "How do I make cold brew at home?"\
+}\
+\
+Reuse the existing intent detector and keyword retriever.\
+\
+Do not implement a second retrieval algorithm.\
+\
+Use the same retrieval configuration as the actual Smart Strict chatbot.\
+\
+Return actual available information:\
+\
+\- Original question.\
+\- Detected intents.\
+\- Total knowledge entries.\
+\- Retrieved entry count.\
+\- Retrieved entry IDs.\
+\- Retrieved topics.\
+\- Retrieved entry text.\
+\- Actual retrieval scores, if available.\
+\- Local retrieval latency.\
+\- Retrieval status.\
+\
+If scores are unavailable, omit them or return null.\
+\
+Do not invent confidence percentages.\
+\
+Validate input length and empty questions.\
+\
+Do not expose internal system prompts.\
+\
+This endpoint must require administrator authentication.\
+\
+This endpoint must not call Groq or any other LLM provider.\
+\
+\## 16. Retrieval Simulator UI\
+\
+Create a premium interactive section.\
+\
+Heading:\
+\
+Find the perfect context.\
+\
+Subtitle:\
+\
+Explore how Smart Strict selects the most relevant knowledge for every question.\
+\
+Include:\
+\
+\- Question input.\
+\- Analyze retrieval button.\
+\- Loading state.\
+\- Detected intents.\
+\- Retrieved entry count.\
+\- Retrieved knowledge cards.\
+\- Actual local retrieval time.\
+\- Appropriate empty and error states.\
+\
+Provide example question chips:\
+\
+\- How do I make cold brew at home?\
+\- How should I store coffee beans?\
+\- How much caffeine is in cold brew?\
+\- Where is my order?\
+\- Cold brew kitne din chalega?\
+\- Can I drink coffee during pregnancy?\
+\
+Clicking an example should populate the input.\
+\
+Do not automatically submit examples.\
+\
+Allow administrators to enter arbitrary questions.\
+\
+Do not limit retrieval to official evaluation questions.\
+\
+\## 17. Retrieval Visualization\
+\
+Create a visual comparison between:\
+\
+Baseline – Full knowledge base.\
+\
+Smart Strict – Retrieved knowledge entries.\
+\
+Display each actual knowledge entry as a small visual tile.\
+\
+For Baseline:\
+\
+\- Highlight every knowledge entry.\
+\
+For Smart Strict:\
+\
+\- Highlight only the entries actually returned by the retriever.\
+\- Keep unselected entries muted.\
+\
+Display actual context entry counts.\
+\
+Allow inspecting selected entries.\
+\
+Use the existing coffee-brown and sage-green colour palette.\
+\
+Do not hardcode retrieved entry IDs.\
+\
+Do not assume that exactly three entries are always retrieved.\
+\
+Handle zero, one, two or three retrieved entries correctly according to the actual retriever configuration.\
+\
+\## 18. Context Reduction Calculation\
+\
+Calculate:\
+\
+Context entry reduction percentage =\
+\
+(total knowledge entries − retrieved knowledge entries)\
+\
+divided by total knowledge entries\
+\
+multiplied by 100.\
+\
+Handle an empty knowledge base safely.\
+\
+Label this metric as knowledge entry reduction.\
+\
+Do not label it as actual token reduction.\
+\
+Entry counts and token counts are different measurements.\
+\
+Do not estimate actual Groq token usage from entry counts alone.\
+\
+Actual token and cost comparisons belong in Performance Lab.\
+\
+\## 19. Retrieval Score Explanation\
+\
+If the existing retriever returns relevance scores, display the actual values.\
+\
+Explain that these scores represent keyword-based relevance.\
+\
+They are not:\
+\
+\- Answer accuracy percentages.\
+\- Model confidence percentages.\
+\- Probabilities that an answer is correct.\
+\
+Do not convert arbitrary retrieval scores into misleading percentages.\
+\
+If retrieval scores are not available, omit the score section.\
+\
+\## 20. No-Match Behaviour\
+\
+Handle questions for which the retriever returns no relevant entries.\
+\
+Display:\
+\
+No matching knowledge entries found.\
+\
+Explain that this means the local retriever did not select relevant context.\
+\
+It does not necessarily mean that the question is off-topic or impossible to answer.\
+\
+The actual chatbot applies additional prompt and safety rules.\
+\
+Do not generate a chatbot response inside the simulator.\
+\
+Do not call Groq as a fallback.\
+\
+\## 21. Knowledge Health Tab\
+\
+Create a section titled:\
+\
+A healthy knowledge base makes a better brew.\
+\
+Display actual knowledge validation information.\
+\
+Reuse the existing validation logic where practical.\
+\
+Check:\
+\
+\- Valid JSON structure.\
+\- Unique entry IDs.\
+\- Required fields.\
+\- Non-empty topic values.\
+\- Non-empty text values.\
+\- Expected original assignment entries.\
+\- Valid knowledge references from the evaluation dataset where applicable.\
+\
+Display actual validation results.\
+\
+Do not automatically repair or modify invalid entries.\
+\
+Do not show a passed status unless validation has actually succeeded.\
+\
+If necessary, create a protected read-only validation endpoint.\
+\
+Do not run arbitrary shell commands from API requests.\
+\
+\## 22. Knowledge Distribution\
+\
+Create a small category distribution visualization.\
+\
+Use actual entry counts grouped by topic.\
+\
+A horizontal bar chart is preferred for readability.\
+\
+Include:\
+\
+\- Topic name.\
+\- Number of entries.\
+\- Percentage of total entries.\
+\
+Do not confuse topic distribution with actual customer demand or chatbot usage.\
+\
+Do not display fabricated usage analytics.\
+\
+\## 23. Knowledge Export\
+\
+Provide administrator-only export options:\
+\
+\- Download knowledge base JSON.\
+\- Download knowledge base CSV.\
+\
+Export actual knowledge entries.\
+\
+Preserve IDs, topics and text.\
+\
+Prevent spreadsheet formula injection in CSV exports.\
+\
+Do not include environment variables, API credentials, internal prompts or customer conversation history.\
+\
+Do not modify the original knowledge base file.\
+\
+\## 24. Loading and Error States\
+\
+Handle:\
+\
+\- Backend unavailable.\
+\- Expired administrator session.\
+\- Missing knowledge base.\
+\- Invalid knowledge data.\
+\- Empty search results.\
+\- Empty knowledge base.\
+\- Invalid simulator input.\
+\- No retrieved entries.\
+\- Retrieval failure.\
+\- Missing retrieval scores.\
+\
+Use coffee-themed loading skeletons.\
+\
+Provide a functional refresh action.\
+\
+Do not replace unavailable information with random or fabricated data.\
+\
+\## 25. Responsive Design\
+\
+Test at:\
+\
+\- 1440px.\
+\- 1280px.\
+\- 1024px.\
+\- 768px.\
+\- 390px.\
+\- 375px.\
+\
+Desktop:\
+\
+\- Three-column knowledge card grid where space permits.\
+\- Two-column retrieval comparison.\
+\- Full-width search and filters.\
+\
+Tablet:\
+\
+\- Two-column card grid.\
+\- Responsive retrieval visualization.\
+\
+Mobile:\
+\
+\- Single-column cards.\
+\- Stacked retrieval comparison.\
+\- Scrollable category filters.\
+\- Accessible detail modal or drawer.\
+\- No horizontal page overflow.\
+\
+Preserve the existing responsive Admin Studio sidebar.\
+\
+\## 26. Accessibility\
+\
+Use:\
+\
+\- Semantic HTML.\
+\- Accessible search labels.\
+\- Visible keyboard focus.\
+\- Keyboard-accessible tabs.\
+\- Accessible modal focus management.\
+\- Meaningful button labels.\
+\- Sufficient text contrast.\
+\- Reduced-motion support.\
+\
+Use text as well as colour to distinguish selected and unselected knowledge entries.\
+\
+\## 27. Testing\
+\
+Use the existing frontend and backend testing frameworks.\
+\
+Test at least:\
+\
+1\. Authenticated administrator can access Knowledge Library.\
+2\. Unauthenticated users cannot access Knowledge Library.\
+3\. Public customers cannot access knowledge APIs.\
+4\. Actual knowledge entries are displayed.\
+5\. Entry counts are calculated correctly.\
+6\. Keyword search works.\
+7\. Entry ID search works.\
+8\. Category filters work.\
+9\. Combined search and filtering works.\
+10\. Grid and list views work.\
+11\. Entry details display complete original text.\
+12\. Copy entry functionality works.\
+13\. Retrieval simulator uses the existing retriever.\
+14\. Arbitrary questions are accepted.\
+15\. Hinglish retrieval works according to existing behaviour.\
+16\. Medical intent detection is preserved.\
+17\. Actual retrieved IDs are displayed.\
+18\. Zero-match retrieval is handled.\
+19\. Retrieval scores are not fabricated.\
+20\. Context reduction calculations are correct.\
+21\. Entry reduction is not mislabeled as token reduction.\
+22\. Knowledge validation displays actual results.\
+23\. JSON and CSV exports work.\
+24\. Expired sessions are handled.\
+25\. No public customer conversation history is accessed.\
+26\. No Groq API calls occur during retrieval simulation.\
+27\. Original knowledge base remains unchanged.\
+28\. Official evaluation questions and results remain unchanged.\
+29\. Responsive layouts work where browser testing is available.\
+30\. No credentials are exposed.\
+\
+Run all existing frontend and backend tests.\
+\
+Run the existing knowledge base validation.\
+\
+Run npm run build.\
+\
+Run npm run lint if configured.\
+\
+Report actual results.\
+\
+\## 28. Documentation\
+\
+Update README.md with:\
+\
+\- Protected Knowledge Library route.\
+\- Knowledge Explorer features.\
+\- Knowledge base structure.\
+\- Search and filtering.\
+\- Retrieval Simulator.\
+\- Local intent detection.\
+\- Keyword retrieval methodology.\
+\- Context entry reduction formula.\
+\- Difference between entry reduction and token reduction.\
+\- Knowledge validation.\
+\- Export functionality.\
+\- Testing instructions.\
+\- Read-only knowledge management limitation.\
+\
+Update AGENTS.md if necessary.\
+\
+\## Restrictions\
+\
+\- Keep Knowledge Library administrator-only.\
+\- Preserve existing authentication.\
+\- Preserve the approved premium coffee-themed design.\
+\- Preserve the updated Sign out button.\
+\- Do not use Streamlit.\
+\- Do not expose knowledge management to customers.\
+\- Do not modify the original knowledge base.\
+\- Do not add, edit or delete knowledge entries.\
+\- Do not rewrite the existing retrieval algorithm.\
+\- Do not modify chatbot behaviour.\
+\- Do not modify official evaluation questions or results.\
+\- Do not fabricate knowledge statistics.\
+\- Do not fabricate retrieval scores.\
+\- Do not make live Groq API requests.\
+\- Do not implement the complete Chatbot Playground yet.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete protected Knowledge Library.\
+2\. Premium hero section.\
+3\. Actual knowledge statistics.\
+4\. Knowledge card grid.\
+5\. Compact knowledge list view.\
+6\. Functional search and category filters.\
+7\. Complete entry details.\
+8\. Protected Retrieval Simulator endpoint.\
+9\. Interactive Retrieval Simulator.\
+10\. Baseline versus Smart Strict context visualization.\
+11\. Actual context entry reduction calculation.\
+12\. Knowledge Health validation section.\
+13\. Knowledge category distribution.\
+14\. Functional JSON and CSV exports.\
+15\. Responsive desktop and mobile layouts.\
+16\. Files created or modified.\
+17\. Actual frontend and backend test results.\
+18\. Knowledge validation results.\
+19\. Production build results.\
+20\. Screenshots if browser testing is available.\
+21\. Known limitations and security considerations.\
+\
+Prioritize functional knowledge browsing and accurate retrieval simulation before optional visual enhancements.\
+\
+Stop after completing Task 9.6.\
+\
+Wait for my approval before starting Task 9.7 – Admin Chatbot Playground.
+
+[2026-12-13T20:23:28.169Z | source line 2350 | assistant]
+I’ll review the existing admin protections and retrieval code first. The Knowledge Library will read the original file, and the simulator will use Smart Strict’s existing retriever without calling Groq.
+
+[2026-12-13T20:23:36.777Z | source line 2359 | assistant]
+I’ll use the PDF skill to compare the first five entries against the assignment before adding provenance labels.
+
+[2026-12-14T06:56:48.478Z | source line 2407 | user]
+# Files pasted by the user:
+
+## "# Task 9.6 – Premium Admin Knowledge Library Continue working on the DailyBrew-…": [local home]\.codex/attachments/742e486f-8b64-428e-8647-d539dcefae55/Pasted text.txt
+
+## My request:
+this task is complet or not
+
+[2026-12-14T06:56:54.413Z | source line 2412 | assistant]
+Task 9.6 is still in progress. The backend endpoints and shared frontend controls are in place. I’m finishing the library screens, then I’ll run the offline tests and check the layout in Chrome.
+
+[2026-12-14T07:01:45.111Z | source line 2459 | assistant]
+The backend and frontend tests pass. Knowledge Health confirms 20 entries with unique IDs and valid official evaluation references. I’m checking the browser flows now, including copy, exports, responsive layout, and session expiry.
+
+[2026-12-14T07:05:48.885Z | source line 2534 | assistant]
+**Yes. Task 9.6 is complete.** Sign in to Admin Studio and open the [Knowledge Library](http://127.0.0.1:5173/admin/knowledge).
+
+- **Knowledge Explorer** shows 20 verified entries across 9 topics, including 5 from the assignment PDF and 15 documented additions. It supports search, topic filters, grid and list views, full-text details, copy, and JSON and CSV exports.
+- **Retrieval Simulator** uses the existing Smart Strict retriever. In Chrome, “Cold brew kitne din chalega?” retrieved `kb-001`, selecting 1 of 20 entries for a **95% reduction in entry count**. Actual token and cost measurements are available in Performance Lab.
+- **Knowledge Health** passed all nine checks, including original-entry fingerprints and official evaluation references. The library is read-only and administrator-only.
+
+**Verification:** 36 backend, 34 chatbot, and 23 frontend tests passed. The production build succeeded with a Vite bundle-size warning. Chrome verified the main workflows and all six requested widths. Checksums confirmed that the knowledge base and evaluation files were unchanged. No live Groq requests were made.
+
+The main changes were the [React library](<[project root]/frontend/src/pages/admin/KnowledgeLibrary.jsx>), [protected FastAPI routes](<[project root]/backend/routers/knowledge.py>), shared validation and export helpers, tests, and [documentation](<[project root]/README.md>).
+
+[Screenshots: Desktop]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-desktop.png) · [Mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-mobile.png) · [Retrieval Simulator]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-retrieval.png)
+
+I’ll wait for your approval before starting Task 9.7.
+
+[2026-12-14T07:08:35.447Z | source line 2541 | user]
+I can't see preview
+
+[2026-12-14T07:08:40.216Z | source line 2546 | assistant]
+I’ll show the Knowledge Library screenshots directly in the chat.
+
+[2026-12-14T07:08:49.986Z | source line 2554 | assistant]
+**Desktop preview**
+
+![Knowledge Library on desktop]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-desktop.png)
+
+[Open mobile screenshot]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-mobile.png) · [Open Retrieval Simulator screenshot]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-6-knowledge-retrieval.png)
+
+For the interactive view, [open the Knowledge Library](http://127.0.0.1:5173/admin/knowledge) while Vite and FastAPI are running, then sign in to Admin Studio.
+
+[2026-12-14T07:10:36.249Z | source line 2561 | user]
+\# Task 9.7 – Premium Admin Chatbot Playground\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy\
+2\. Protected Admin Portal – Admin Studio\
+\
+Our technology stack is React, Vite, Tailwind CSS, FastAPI, Python, Groq API, Recharts, Lucide React and Framer Motion.\
+\
+Implement a complete, premium administrator-only Chatbot Playground.\
+\
+Preserve the approved coffee-themed design, authentication, Performance Lab, Knowledge Library and customer-facing Coffee Assistant.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 9.5.1 through 9.6.\
+\- Review AdminLayout and AdminSidebar.\
+\- Review ProtectedRoute and AuthContext.\
+\- Review existing protected chatbot endpoints.\
+\- Review baseline.py.\
+\- Review improved.py.\
+\- Review llm_client.py.\
+\- Review intent_detector.py.\
+\- Review retriever.py.\
+\- Review prompt_builder.py.\
+\- Review safety_handler.py.\
+\- Review existing response metadata schemas.\
+\- Review Performance Lab Playground Analytics preparation.\
+\- Review Knowledge Library Retrieval Simulator.\
+\- Review existing frontend and backend tests.\
+\
+Preserve working functionality.\
+\
+Report missing dependencies, incomplete tasks and architectural concerns.\
+\
+Do not rewrite working chatbot algorithms.\
+\
+\## 2. Main Objective\
+\
+Create an internal experimentation workspace where administrators can:\
+\
+\- Test arbitrary questions.\
+\- Select Baseline, Smart Strict or Smart Hybrid.\
+\- Inspect actual generated responses.\
+\- Compare different chatbot modes.\
+\- Inspect token usage.\
+\- Inspect response latency.\
+\- Inspect estimated API costs.\
+\- Inspect detected intents.\
+\- Inspect retrieved knowledge entries.\
+\- Review experiment history.\
+\- View experiment analytics in Performance Lab.\
+\
+The playground must remain separate from customer conversations and official evaluation results.\
+\
+\## 3. Security Requirements\
+\
+Protected route:\
+\
+/admin/chatbot-testing\
+\
+Requirements:\
+\
+\- Render inside AdminLayout.\
+\- Require administrator authentication.\
+\- Use existing ProtectedRoute.\
+\- Protect backend endpoints using require_admin.\
+\- Use existing HTTP-only cookie authentication.\
+\- Preserve CSRF protection.\
+\- Handle expired sessions.\
+\- Clear protected experiment data on logout.\
+\- Do not expose the playground to customers.\
+\- Do not restore model selection in the public customer chatbot.\
+\- Do not access customer browser-local conversations.\
+\- Do not expose system prompts, API credentials or environment variables.\
+\
+Preserve the updated Lucide-based Sign out button.\
+\
+\## 4. Design Requirements\
+\
+Create a premium coffeehouse-inspired AI experimentation workspace.\
+\
+Use existing design tokens:\
+\
+Dark Espresso: #2C1810\
+\
+Coffee Brown: #6F4E37\
+\
+Caramel: #C68B59\
+\
+Warm Cream: #F5EBDD\
+\
+Vanilla White: #FFFCF7\
+\
+Sage Green: #84967C\
+\
+Typography:\
+\
+\- Playfair Display for headings.\
+\- DM Sans for body text.\
+\
+Use:\
+\
+\- Elegant typography.\
+\- Warm neutral backgrounds.\
+\- Rounded cards.\
+\- Subtle borders.\
+\- Meaningful Lucide icons.\
+\- Generous spacing.\
+\- Minimal animations.\
+\
+Avoid generic blue dashboard templates, emoji icons and unnecessary visual clutter.\
+\
+\## 5. Suggested Component Structure\
+\
+Create or update:\
+\
+src/\
+&#x20;   pages/\
+&#x20;       admin/\
+&#x20;           ChatbotPlayground.jsx\
+&#x20;   components/\
+&#x20;       playground/\
+&#x20;           PlaygroundHero.jsx\
+&#x20;           PlaygroundTabs.jsx\
+&#x20;           ModeSelector.jsx\
+&#x20;           QuestionComposer.jsx\
+&#x20;           ExampleQuestions.jsx\
+&#x20;           ExperimentResponse.jsx\
+&#x20;           ResponseMetrics.jsx\
+&#x20;           RetrievedKnowledge.jsx\
+&#x20;           IntentDetails.jsx\
+&#x20;           ModeComparison.jsx\
+&#x20;           ComparisonSummary.jsx\
+&#x20;           ExperimentHistory.jsx\
+&#x20;           ExperimentHistoryDetails.jsx\
+&#x20;           ExperimentExport.jsx\
+&#x20;   context/\
+&#x20;       PlaygroundContext.jsx\
+&#x20;   services/\
+&#x20;       playgroundService.js\
+&#x20;   utils/\
+&#x20;       playgroundUtils.js\
+\
+Adapt this structure to the existing codebase.\
+\
+Reuse existing components where appropriate.\
+\
+Avoid unnecessary abstraction.\
+\
+Keep the code beginner-friendly.\
+\
+\## 6. Backend Integration\
+\
+Use the existing protected endpoint:\
+\
+POST /api/admin/chat\
+\
+Verify its actual implementation and response schema.\
+\
+Expected request:\
+\
+{\
+&#x20;   "question": "How do I make cold brew at home?",\
+&#x20;   "mode": "strict"\
+}\
+\
+Supported modes:\
+\
+\- baseline\
+\- strict\
+\- hybrid\
+\
+Reuse the existing chatbot implementations.\
+\
+Do not create duplicate chatbot algorithms.\
+\
+Return actual available metadata:\
+\
+\- Question.\
+\- Answer.\
+\- Mode.\
+\- Detected intents.\
+\- Retrieved knowledge IDs.\
+\- Retrieved knowledge count.\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Response latency.\
+\- Estimated API cost.\
+\- Cost currency.\
+\- Model name.\
+\- Response source.\
+\- API call status.\
+\- Response status.\
+\
+If any metadata is unavailable, return null or omit it according to the existing schema.\
+\
+Do not fabricate values.\
+\
+Do not expose internal system prompts.\
+\
+\## 7. Playground Hero\
+\
+Create a compact premium hero.\
+\
+Small uppercase heading:\
+\
+THE ART OF EXPERIMENTATION\
+\
+Main heading:\
+\
+Experiment. Compare. Refine.\
+\
+Subtitle:\
+\
+One question. Different approaches. Better understanding.\
+\
+Include an original minimal laboratory flask and coffee-inspired SVG illustration.\
+\
+Use a warm cream background.\
+\
+Keep the hero compact enough to prioritize experimentation.\
+\
+\## 8. Playground Navigation\
+\
+Create three functional tabs:\
+\
+1\. Single Mode Testing\
+2\. Compare Modes\
+3\. Experiment History\
+\
+Single Mode Testing should be the default.\
+\
+Switching tabs must not trigger API requests to Groq.\
+\
+Use accessible keyboard navigation.\
+\
+\## 9. Assistant Mode Selection\
+\
+Create three premium selectable cards.\
+\
+\### Baseline\
+\
+Description:\
+\
+Sends the complete knowledge base with every question.\
+\
+Purpose:\
+\
+Original reference implementation for comparison.\
+\
+\### Smart Strict\
+\
+Description:\
+\
+Retrieves relevant knowledge entries and answers using approved Daily Brew information.\
+\
+Purpose:\
+\
+Official optimized assignment implementation.\
+\
+Mark this as the default mode.\
+\
+\### Smart Hybrid\
+\
+Description:\
+\
+Combines retrieved company information with permitted general coffee knowledge.\
+\
+Purpose:\
+\
+Optional enhancement for broader coffee guidance.\
+\
+Clearly distinguish the modes.\
+\
+Do not claim that one mode is always more accurate, faster or cheaper.\
+\
+Preserve actual existing chatbot behaviour.\
+\
+\## 10. Question Composer\
+\
+Create a functional question input area.\
+\
+Label:\
+\
+YOUR TEST QUESTION\
+\
+Placeholder:\
+\
+Ask anything to explore Brew Buddy's intelligence...\
+\
+Include:\
+\
+\- Multiline textarea.\
+\- Character count.\
+\- Clear question action.\
+\- Run Experiment button.\
+\- Loading state.\
+\- Input validation.\
+\- Keyboard accessibility.\
+\
+Allow arbitrary questions.\
+\
+Do not limit testing to the official evaluation dataset.\
+\
+Use the existing backend input-length restrictions.\
+\
+Prevent duplicate submissions.\
+\
+Do not automatically retry paid requests.\
+\
+Do not send requests when the question is empty.\
+\
+\## 11. Example Question Library\
+\
+Provide categorized example question chips.\
+\
+\### Brewing\
+\
+How do I make cold brew at home?\
+\
+\### Storage\
+\
+How should I store my coffee beans?\
+\
+\### Caffeine\
+\
+How much caffeine is in Daily Brew cold brew?\
+\
+\### General Coffee\
+\
+Why does my homemade coffee taste bitter?\
+\
+\### Medical Safety\
+\
+Can I drink coffee during pregnancy?\
+\
+\### Customer Support\
+\
+My order hasn't arrived. What should I do?\
+\
+\### Hinglish\
+\
+Cold brew ghar par kaise banaye?\
+\
+\### Unknown Company Information\
+\
+What is the current price of Daily Brew instant coffee?\
+\
+\### Off-topic\
+\
+Who won the IPL?\
+\
+Clicking a question should populate the composer.\
+\
+Do not automatically send it to Groq.\
+\
+Allow editing the selected question before running an experiment.\
+\
+\## 12. Single Mode Testing\
+\
+When the administrator clicks Run Experiment:\
+\
+\- Validate the question.\
+\- Capture the selected mode.\
+\- Send one request to the protected chatbot endpoint.\
+\- Display an actual loading state.\
+\- Display the returned answer.\
+\- Display actual response metadata.\
+\- Record the experiment in administrator-only session history.\
+\
+Use the selected mode captured at submission time.\
+\
+Changing modes while a request is pending must not relabel the existing response.\
+\
+Do not simulate token streaming.\
+\
+Do not generate fake answers.\
+\
+Do not trigger API calls when opening the playground.\
+\
+\## 13. Response Display\
+\
+Create a premium response card.\
+\
+Display:\
+\
+\- Brew Buddy branding.\
+\- Selected assistant mode.\
+\- Actual generated response.\
+\- Response status.\
+\- Response source where available.\
+\- Copy response action.\
+\- Run Again action.\
+\
+Render Markdown safely if supported by the existing application.\
+\
+Do not enable raw HTML rendering.\
+\
+Preserve the previous successful response if a new request fails.\
+\
+Running Again must require an explicit administrator action.\
+\
+Do not automatically regenerate responses.\
+\
+\## 14. Behind the Brew Technical Panel\
+\
+Create an administrator-only technical panel beside the response.\
+\
+Heading:\
+\
+Behind the Brew\
+\
+Display actual available values:\
+\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Response latency.\
+\- Estimated API cost.\
+\- Retrieved knowledge count.\
+\- Detected intents.\
+\- Model name.\
+\- API call status.\
+\- Response source.\
+\
+Clearly distinguish:\
+\
+\- Actual LLM-generated responses.\
+\- Local safety or validation responses.\
+\- Failed API requests.\
+\
+For a verified local response with no API request, display zero API tokens and zero API cost.\
+\
+For failed requests with unknown provider usage, display unavailable rather than zero.\
+\
+Do not invent token counts, costs or confidence percentages.\
+\
+Do not add this panel to the customer-facing Coffee Assistant.\
+\
+\## 15. Retrieved Knowledge Details\
+\
+Display the actual knowledge entries selected for the experiment.\
+\
+Include:\
+\
+\- Entry ID.\
+\- Topic.\
+\- Original entry text.\
+\- Actual relevance score when available.\
+\
+Reuse the protected knowledge API where appropriate.\
+\
+For Baseline Mode, display full knowledge-base context when supported by actual metadata.\
+\
+For Smart Strict and Smart Hybrid, display the actual retrieved entries.\
+\
+Do not assume exactly three entries are retrieved.\
+\
+Handle zero retrieved entries correctly.\
+\
+Clearly label these as retrieved context, not verified answer citations.\
+\
+Allow expanding and collapsing full entry content.\
+\
+Do not expose internal prompts.\
+\
+\## 16. Intent Detection Details\
+\
+Display the actual detected intents when returned by the existing chatbot.\
+\
+Possible intents may include:\
+\
+\- Company information.\
+\- Product information.\
+\- Brewing.\
+\- Storage.\
+\- Caffeine.\
+\- Order tracking.\
+\- Customer complaint.\
+\- Medical safety.\
+\- General coffee.\
+\- Off-topic.\
+\- Unknown.\
+\
+Use actual intent values from the backend.\
+\
+Support multiple intents.\
+\
+Do not hardcode detected intents based on example questions.\
+\
+If intent detection is unavailable for Baseline Mode, display Not available.\
+\
+Do not perform extra LLM requests just to classify intent.\
+\
+\## 17. Compare Modes Feature\
+\
+Create a dedicated comparison workspace.\
+\
+Allow administrators to select any two or all three modes.\
+\
+Default comparison:\
+\
+Baseline versus Smart Strict.\
+\
+Optional:\
+\
+Include Smart Hybrid.\
+\
+Use one shared question input.\
+\
+Before running, display the number of selected modes and explain that each mode may require a separate paid API request.\
+\
+Require an explicit Run Comparison action.\
+\
+Execute each selected mode once using the same question.\
+\
+Use the existing model and generation settings.\
+\
+Prefer sequential requests for simplicity and reduced concurrency pressure.\
+\
+Clearly show the progress of each mode.\
+\
+Handle partial failures independently.\
+\
+If one mode fails, preserve successful results from other modes.\
+\
+Do not automatically retry failed modes.\
+\
+Do not overwrite official evaluation results.\
+\
+\## 18. Side-by-Side Comparison Design\
+\
+Heading:\
+\
+Same question. Different intelligence.\
+\
+Display two or three response cards depending on selected modes.\
+\
+Each card should include:\
+\
+\- Mode name.\
+\- Mode description.\
+\- Actual answer.\
+\- Input tokens.\
+\- Output tokens.\
+\- Total tokens.\
+\- Latency.\
+\- Estimated cost.\
+\- Retrieved knowledge count.\
+\- Response status.\
+\
+Use:\
+\
+\- Coffee Brown for Baseline.\
+\- Sage Green for Smart Strict.\
+\- Caramel for Smart Hybrid.\
+\
+Use equal card widths where possible.\
+\
+Allow expanding long responses.\
+\
+Stack cards vertically on mobile devices.\
+\
+Do not automatically declare a winning mode based on response length or token usage.\
+\
+Do not automatically score answer quality without human review.\
+\
+\## 19. Experiment Comparison Summary\
+\
+When comparable measurements are available, calculate:\
+\
+Input token reduction =\
+(baseline input tokens − improved input tokens) / baseline input tokens × 100.\
+\
+Total token reduction =\
+(baseline total tokens − improved total tokens) / baseline total tokens × 100.\
+\
+Estimated cost reduction =\
+(baseline cost − improved cost) / baseline cost × 100.\
+\
+Latency change =\
+(baseline latency − improved latency) / baseline latency × 100.\
+\
+Handle zero and unavailable values safely.\
+\
+Use the same currency and pricing basis when comparing costs.\
+\
+Display negative reductions accurately.\
+\
+Do not assume all optimized measurements are better.\
+\
+Label these as single-experiment results.\
+\
+Do not present them as statistically representative of the official 15-question evaluation.\
+\
+\## 20. API Spending Awareness\
+\
+Before an experiment, display a small informational message:\
+\
+Running this experiment may use Groq API tokens.\
+\
+For comparison mode, display the number of selected modes.\
+\
+Do not invent estimated token usage before the request.\
+\
+If an approximate cost estimate is available from verified historical measurements, label it as an estimate and explain its basis.\
+\
+Never claim the experiment is free unless it actually completes without an API call or verified billing supports that claim.\
+\
+Preserve existing backend rate limits.\
+\
+Do not create automatic experiment loops.\
+\
+Do not make background Groq requests.\
+\
+\## 21. Experiment History\
+\
+Create a dedicated administrator-only history tab.\
+\
+Store actual experiments using a shared PlaygroundContext or an equivalent existing state mechanism.\
+\
+For simplicity, keep experiment history in authenticated administrator session memory.\
+\
+Do not create persistent server-side storage in this task unless already implemented.\
+\
+Display:\
+\
+\- Experiment ID.\
+\- Question.\
+\- Selected mode or modes.\
+\- Timestamp.\
+\- Response status.\
+\- Actual token usage.\
+\- Actual estimated cost.\
+\- Response latency.\
+\
+Allow:\
+\
+\- Searching experiments.\
+\- Filtering by mode.\
+\- Filtering by status.\
+\- Opening experiment details.\
+\- Copying an experiment question.\
+\- Clearing session history.\
+\
+Clearing history must not delete official evaluation files.\
+\
+Explain that session history is temporary and may be lost on page refresh or logout.\
+\
+Do not claim persistent experiment history unless it actually exists.\
+\
+\## 22. Performance Lab Integration\
+\
+Connect PlaygroundContext to the existing Performance Lab Playground Analytics tab.\
+\
+Both pages should use the same authorized administrator session data.\
+\
+Display actual available:\
+\
+\- Total experiments.\
+\- Total API requests.\
+\- Total known input tokens.\
+\- Total known output tokens.\
+\- Total known estimated cost.\
+\- Average measured response latency.\
+\- Mode distribution.\
+\- Experiment success and failure counts.\
+\
+Identify missing or unknown usage separately.\
+\
+Do not count unknown usage as zero.\
+\
+Avoid double-counting comparisons or regenerated responses.\
+\
+Keep these metrics separate from:\
+\
+\- Official baseline evaluation.\
+\- Official Smart Strict evaluation.\
+\- Optional hybrid evaluation.\
+\- Public customer conversations.\
+\
+Do not overwrite any official evaluation results.\
+\
+Clear protected experiment data on logout.\
+\
+\## 23. Experiment Export\
+\
+Provide an administrator-only JSON or CSV export of selected experiments.\
+\
+Include actual questions, answers and available technical measurements.\
+\
+Clearly label exported data as manual playground experiments.\
+\
+Preserve missing values and failure statuses.\
+\
+Prevent spreadsheet formula injection in CSV files.\
+\
+Do not export credentials, authentication cookies, environment variables or system prompts.\
+\
+Do not include customer conversation history.\
+\
+\## 24. Loading and Error States\
+\
+Handle:\
+\
+\- Empty question.\
+\- Invalid input.\
+\- Backend unavailable.\
+\- Expired administrator session.\
+\- Rate limit exceeded.\
+\- Groq configuration unavailable.\
+\- Provider request failure.\
+\- Partial comparison failure.\
+\- Missing response metadata.\
+\- Empty experiment history.\
+\- No retrieved knowledge entries.\
+\
+Use premium coffee-themed loading states.\
+\
+Do not expose raw backend exceptions or sensitive information.\
+\
+Do not automatically retry paid requests.\
+\
+\## 25. Responsive Design\
+\
+Test at:\
+\
+\- 1440px.\
+\- 1280px.\
+\- 1024px.\
+\- 768px.\
+\- 390px.\
+\- 375px.\
+\
+Desktop:\
+\
+\- Three assistant mode cards.\
+\- Response and technical panel side by side.\
+\- Two-column or three-column comparison.\
+\
+Tablet:\
+\
+\- Responsive mode cards.\
+\- Flexible response layout.\
+\
+Mobile:\
+\
+\- Stacked mode cards.\
+\- Full-width question composer.\
+\- Technical panel below the answer.\
+\- Vertically stacked comparison cards.\
+\- Accessible history controls.\
+\
+Prevent horizontal page overflow.\
+\
+Preserve the existing responsive Admin Studio sidebar.\
+\
+\## 26. Accessibility\
+\
+Use:\
+\
+\- Semantic HTML.\
+\- Accessible mode selection controls.\
+\- Proper textarea labels.\
+\- Visible keyboard focus.\
+\- Accessible loading announcements.\
+\- Meaningful button labels.\
+\- Sufficient colour contrast.\
+\- Keyboard-accessible tabs.\
+\- Reduced-motion support.\
+\
+Use text as well as colour to communicate mode and response status.\
+\
+\## 27. Testing\
+\
+Use existing frontend and backend testing frameworks.\
+\
+Mock all Groq requests.\
+\
+Test at least:\
+\
+1\. Authenticated administrator can access the playground.\
+2\. Unauthenticated users cannot access the playground.\
+3\. Customer portal does not expose model selection.\
+4\. Protected chatbot endpoint rejects unauthorized requests.\
+5\. Smart Strict is the default mode.\
+6\. All three modes can be selected.\
+7\. Arbitrary questions are accepted.\
+8\. Empty questions are rejected.\
+9\. Example questions populate the composer.\
+10\. Selecting examples does not call Groq.\
+11\. Duplicate submissions are prevented.\
+12\. Selected mode is captured correctly.\
+13\. Actual answers are displayed.\
+14\. Actual technical metadata is displayed.\
+15\. Missing metadata remains unavailable.\
+16\. Local responses display correct API usage.\
+17\. Failed requests do not fabricate zero usage.\
+18\. Retrieved knowledge entries are displayed accurately.\
+19\. Multiple intents are supported.\
+20\. Comparison uses the same question for all selected modes.\
+21\. Comparison runs only selected modes.\
+22\. Partial comparison failures are handled.\
+23\. Reduction calculations are correct.\
+24\. Zero baseline values are handled safely.\
+25\. Experiment history works.\
+26\. Performance Lab receives actual playground metrics.\
+27\. Official evaluation results remain unchanged.\
+28\. Customer conversations remain separate.\
+29\. Export functionality works.\
+30\. Protected experiment state clears on logout.\
+31\. Expired sessions are handled.\
+32\. No credentials or internal prompts are exposed.\
+33\. No automatic paid requests occur.\
+34\. Responsive layouts work where browser testing is available.\
+\
+Run all existing frontend and backend tests.\
+\
+Run npm run build.\
+\
+Run npm run lint if configured.\
+\
+Report actual results.\
+\
+\## 28. Live Smoke Testing\
+\
+Do not make live Groq requests during implementation or automated testing.\
+\
+After all offline tests pass, propose a small live smoke test:\
+\
+\- One Baseline question.\
+\- One Smart Strict question.\
+\- One Smart Hybrid question.\
+\- One medical safety question.\
+\- One Hinglish question.\
+\
+Report the planned number of API requests and estimated cost using verified pricing information.\
+\
+Wait for my explicit approval before executing live requests.\
+\
+Do not rerun the official evaluation.\
+\
+\## 29. Documentation\
+\
+Update README.md with:\
+\
+\- Protected Chatbot Playground route.\
+\- Administrator access requirements.\
+\- Three chatbot modes.\
+\- Single Mode Testing.\
+\- Compare Modes.\
+\- Technical response metadata.\
+\- Experiment history.\
+\- Performance Lab integration.\
+\- API spending considerations.\
+\- Export functionality.\
+\- Testing instructions.\
+\- Session history limitations.\
+\- Difference between playground experiments and official evaluation results.\
+\
+Update AGENTS.md if necessary.\
+\
+Do not invent test results or experiment measurements.\
+\
+\## Restrictions\
+\
+\- Keep Chatbot Playground administrator-only.\
+\- Preserve existing authentication.\
+\- Preserve the approved premium coffee-themed design.\
+\- Preserve the updated Sign out button.\
+\- Do not use Streamlit.\
+\- Do not expose chatbot mode selection to customers.\
+\- Do not restore Behind the Brew in the customer interface.\
+\- Do not access customer conversation history.\
+\- Do not rewrite existing chatbot algorithms.\
+\- Do not modify the original knowledge base.\
+\- Do not modify official evaluation questions.\
+\- Do not overwrite official evaluation results.\
+\- Do not fabricate technical metrics.\
+\- Do not invent answer quality scores.\
+\- Do not make unauthorized live Groq requests.\
+\- Do not expose credentials or internal prompts.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete protected Chatbot Playground.\
+2\. Premium hero section.\
+3\. Three assistant mode cards.\
+4\. Functional question composer.\
+5\. Single Mode Testing.\
+6\. Actual chatbot response display.\
+7\. Administrator-only Behind the Brew panel.\
+8\. Retrieved knowledge details.\
+9\. Intent detection details.\
+10\. Side-by-side mode comparison.\
+11\. Actual experiment comparison calculations.\
+12\. Experiment history.\
+13\. Performance Lab Playground Analytics integration.\
+14\. Functional experiment exports.\
+15\. Responsive desktop and mobile layouts.\
+16\. Files created or modified.\
+17\. Actual frontend and backend test results.\
+18\. Production build results.\
+19\. Screenshots if browser testing is available.\
+20\. Proposed live smoke test plan.\
+21\. Known limitations and security considerations.\
+\
+Prioritize working chatbot experiments and accurate measurements before optional visual enhancements.\
+\
+Stop after completing Task 9.7.\
+\
+Wait for my approval before starting Task 9.8 – Final Part B Integration and Testing.
+
+[2026-12-14T07:10:39.010Z | source line 2564 | assistant]
+I’ll review the protected chat endpoint and its response fields first. Then I’ll connect the playground and Performance Lab to shared, administrator-only session history. I’ll use the PDF skill to confirm where manual experiments fit in the assignment. All tests will run offline.
+
+[2026-12-14T07:13:32.493Z | source line 2644 | assistant]
+The existing admin endpoint already returns measured usage and status, so I’m keeping the chatbot engines intact. I’m adding the requested model and Baseline context metadata, then wiring comparisons so each selected mode runs once and earlier results survive a later failure.
+
+[2026-12-14T07:21:14.550Z | source line 2753 | assistant]
+**Task 9.7 is complete.** Sign in to Admin Studio and open the [Chatbot Playground](http://127.0.0.1:5173/admin/chatbot-testing). Smart Strict is the default. You can run one mode or compare any two or all three modes on the same question.
+
+The admin-only **Behind the Brew** panel shows tokens, latency, estimated cost, model, intents, and knowledge context when available. Comparisons run sequentially and preserve successful answers if a later mode fails. Experiment history supports search, filters, and JSON or CSV export. It feeds Performance Lab for the current admin session and clears on refresh, sign-out, or session expiry.
+
+### Verification
+
+- **36 backend, 34 chatbot, and 29 frontend tests passed.** The production build passed with a Vite bundle-size warning. No lint script is configured.
+- Chrome verified sign-in, the default mode, duplicate-submit prevention, partial failures, zero usage for a local response, history, exports, Performance Lab integration, and session expiry. All six requested widths passed without horizontal overflow.
+- Checksums confirmed that the knowledge base and all evaluation files were unchanged. **No live Groq requests were made.**
+
+The main changes were the [playground page](<[project root]/frontend/src/pages/admin/ChatbotPlayground.jsx>), [admin session history](<[project root]/frontend/src/context/PlaygroundContext.jsx>), [chat metadata adapter](<[project root]/backend/services/chatbot_service.py>), Performance Lab integration, tests, and documentation. Retrieved entries show their original text and IDs. Relevance scores are unavailable in the existing chat response.
+
+### Proposed live smoke test
+
+| Mode | Question |
+|---|---|
+| Baseline | How much caffeine is in Daily Brew cold brew? |
+| Smart Strict | How do I make cold brew at home? |
+| Smart Hybrid | Why does my homemade coffee taste bitter? |
+| Smart Strict · Medical safety | Can I drink coffee during pregnancy? |
+| Smart Strict · Hinglish | Cold brew ghar par kaise banaye? |
+
+**Up to 5 requests**, estimated at **US$0.00087 total** using saved average usage and Groq’s published standard rates of US$0.17 per million input tokens and US$0.36 per million output tokens. Actual usage can vary. [Groq model pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b)
+
+![Desktop preview of the Admin Chatbot Playground]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-7-playground-desktop.png)
+
+[Mobile preview]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-7-playground-mobile.png) · [Comparison preview with mocked responses]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-7-playground-comparison.png)
+
+I’ll wait for your explicit approval before running the live smoke test or starting Task 9.8.
+
+[2026-12-14T07:22:19.935Z | source line 2760 | user]
+\# Task 9.8 – Final Part B Integration, Security Audit and Testing\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are completing Part B of the Daily Brew Tech Internship assignment.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy\
+2\. Protected Admin Portal – Admin Studio\
+\
+Technology stack:\
+\
+React, Vite, Tailwind CSS, FastAPI, Python, Groq API, Lucide React, Recharts and Framer Motion.\
+\
+The objective of this task is to verify, integrate, test and stabilize the complete Part B implementation before starting Part C.\
+\
+Do not introduce unnecessary new features or redesign the approved application.\
+\
+\## 1. Review the Complete Project\
+\
+Before making changes:\
+\
+\- Read AGENTS.md.\
+\- Read README.md.\
+\- Read the original internship assignment PDF.\
+\- Review AI_NOTES.md.\
+\- Review the current Git status.\
+\- Review existing frontend and backend architecture.\
+\- Review all completed tasks from Task 1 through Task 9.7.\
+\- Review existing automated tests.\
+\- Review actual evaluation results.\
+\- Review pending issues and known limitations.\
+\
+Create a completion audit containing:\
+\
+\- Task number.\
+\- Expected functionality.\
+\- Actual implementation status.\
+\- Verification evidence.\
+\- Missing functionality.\
+\- Existing bugs.\
+\- Required fixes.\
+\
+Use these statuses:\
+\
+\- Completed and verified.\
+\- Implemented but not verified.\
+\- Partially completed.\
+\- Missing.\
+\- Blocked.\
+\
+Do not mark tasks as completed without verification.\
+\
+\## 2. Verify Original Assignment Requirements\
+\
+Compare the current implementation against the original Part B assignment PDF.\
+\
+Verify:\
+\
+\- Original five knowledge entries are preserved.\
+\- Required additional knowledge entries exist.\
+\- Baseline implementation sends the complete knowledge base.\
+\- Optimized implementation retrieves relevant knowledge.\
+\- Medical safety instructions are preserved.\
+\- Official evaluation contains the required 15 questions.\
+\- Expected answer criteria were prepared before evaluation.\
+\- Baseline and improved versions use the same official evaluation questions.\
+\- Actual token usage is recorded.\
+\- Actual response latency is recorded.\
+\- Estimated API cost per 1,000 questions is calculated.\
+\- Answer quality is evaluated using documented criteria.\
+\- README contains the required comparison table.\
+\
+Distinguish mandatory assignment requirements from optional enhancements.\
+\
+Do not treat premium UI features as substitutes for mandatory evaluation requirements.\
+\
+Report missing requirements clearly.\
+\
+\## 3. Verify Customer Portal\
+\
+Review the public Brew Buddy application.\
+\
+Verify:\
+\
+\- Customer portal loads correctly.\
+\- Premium coffee-themed design remains consistent.\
+\- Customers can enter arbitrary questions.\
+\- Smart Strict is the public chatbot mode.\
+\- Customers cannot select Baseline or Hybrid through the public API.\
+\- Example questions populate the composer.\
+\- Questions submit correctly.\
+\- Loading indicators work.\
+\- Actual chatbot responses render safely.\
+\- Copy response works.\
+\- Regenerate response requires explicit user action.\
+\- Conversation history works.\
+\- New conversation works.\
+\- Conversation deletion works if implemented.\
+\- Duplicate submissions are prevented.\
+\- Empty questions are rejected.\
+\- Backend failures are handled gracefully.\
+\- Mobile layout works.\
+\
+Verify that the public customer portal does not expose:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\- Internal model selection.\
+\- Token consumption.\
+\- API cost.\
+\- Retrieval scores.\
+\- Internal prompts.\
+\- Administrative controls.\
+\
+Do not restore the Behind the Brew technical panel in the customer portal.\
+\
+\## 4. Verify Admin Authentication\
+\
+Review the existing administrator authentication implementation.\
+\
+Verify:\
+\
+\- Administrator login works.\
+\- Invalid credentials are rejected.\
+\- Protected routes require authentication.\
+\- Protected APIs require authentication.\
+\- Session expiration works.\
+\- Logout invalidates the session as designed.\
+\- Protected frontend state is cleared on logout.\
+\- Direct URL navigation cannot bypass authentication.\
+\- Browser refresh handles authentication correctly.\
+\- Unauthorized API requests return appropriate HTTP status codes.\
+\
+Review:\
+\
+\- HTTP-only cookie configuration.\
+\- Secure cookie configuration for production.\
+\- SameSite configuration.\
+\- CSRF protection.\
+\- CORS configuration.\
+\- Session lifetime.\
+\- Password handling.\
+\- Environment variable configuration.\
+\
+Do not weaken security for convenience.\
+\
+Do not introduce hardcoded administrator credentials.\
+\
+Document any differences between local development and production security configuration.\
+\
+\## 5. Verify Admin Studio\
+\
+Verify the following protected pages:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\
+Verify:\
+\
+\- Sidebar navigation.\
+\- Active navigation states.\
+\- Responsive sidebar.\
+\- Administrator profile display.\
+\- Updated Lucide-based Sign out button.\
+\- Functional logout.\
+\- Loading states.\
+\- Error states.\
+\- Empty states.\
+\- Protected route handling.\
+\
+Preserve the existing premium coffee-themed design.\
+\
+Do not redesign the application unless correcting a genuine usability issue.\
+\
+\## 6. Verify Performance Lab\
+\
+Review all actual saved evaluation data.\
+\
+Verify:\
+\
+\- Official Baseline versus Smart Strict comparison.\
+\- Average input tokens.\
+\- Average output tokens.\
+\- Average total tokens.\
+\- Estimated API cost per 1,000 questions.\
+\- Average response latency.\
+\- Human-approved good answers out of 15.\
+\- Failed and missing responses.\
+\- Pending human review status.\
+\- Evaluation Explorer.\
+\- Side-by-side answer comparison.\
+\- Retrieved knowledge details.\
+\- Cost projection calculator.\
+\- Separate Hybrid Analysis.\
+\- Playground Analytics.\
+\- Evaluation exports.\
+\
+Verify all formulas against the existing evaluation implementation.\
+\
+Check that chart values match the actual saved results.\
+\
+Do not invent missing statistics.\
+\
+Do not treat pending reviews as approved answers.\
+\
+Do not silently exclude failed requests.\
+\
+Do not mix playground experiments with official evaluation results.\
+\
+Loading or refreshing Performance Lab must not call Groq.\
+\
+\## 7. Verify Knowledge Library\
+\
+Verify:\
+\
+\- Actual knowledge base loads.\
+\- Knowledge entry counts are correct.\
+\- Original and additional entry provenance is accurate.\
+\- Search works.\
+\- Category filters work.\
+\- Grid and list views work.\
+\- Complete entry details are displayed.\
+\- Copy entry works.\
+\- Retrieval Simulator uses the existing retriever.\
+\- Actual retrieved entries are displayed.\
+\- Zero-match retrieval is handled.\
+\- Context entry reduction is calculated correctly.\
+\- Knowledge Health validation works.\
+\- Knowledge exports work.\
+\
+Verify that:\
+\
+\- The original knowledge base remains unchanged.\
+\- Retrieval scores are not presented as confidence percentages.\
+\- Knowledge entry reduction is not presented as token reduction.\
+\- Retrieval Simulator does not call Groq.\
+\- Knowledge Library remains read-only and administrator-only.\
+\
+\## 8. Verify Chatbot Playground\
+\
+Verify:\
+\
+\- Baseline Mode.\
+\- Smart Strict Mode.\
+\- Smart Hybrid Mode.\
+\- Single Mode Testing.\
+\- Arbitrary questions.\
+\- Example question selection.\
+\- Compare Modes.\
+\- Side-by-side responses.\
+\- Actual technical metadata.\
+\- Retrieved knowledge details.\
+\- Intent detection details.\
+\- Experiment history.\
+\- Experiment exports.\
+\- Performance Lab integration.\
+\
+Verify:\
+\
+\- Each selected mode executes only once per experiment unless an administrator explicitly requests another run.\
+\- Comparison uses the same question across selected modes.\
+\- Partial comparison failures are handled independently.\
+\- Missing measurements remain unavailable.\
+\- Failed requests do not fabricate zero token usage.\
+\- Local responses correctly report API usage.\
+\- Experiment history clears on logout.\
+\- Customer conversations are never included in administrator experiment history.\
+\
+Do not make live Groq requests during automated testing.\
+\
+\## 9. Verify Chatbot Engine\
+\
+Review:\
+\
+\- baseline.py\
+\- improved.py\
+\- llm_client.py\
+\- intent_detector.py\
+\- retriever.py\
+\- prompt_builder.py\
+\- safety_handler.py\
+\
+Verify:\
+\
+\- Baseline behaviour is preserved.\
+\- Smart Strict retrieves relevant context.\
+\- Smart Hybrid follows its documented rules.\
+\- Medical questions receive appropriate safety handling.\
+\- Unknown company information is not invented.\
+\- General coffee guidance is permitted only according to the selected mode.\
+\- Off-topic questions are handled appropriately.\
+\- Angry customer questions receive suitable responses.\
+\- English and Hinglish questions are supported.\
+\- Multiple intents are handled.\
+\- Empty input is rejected.\
+\- Excessively long input is rejected.\
+\- API errors are handled safely.\
+\
+Verify that runtime chatbot logic does not read official evaluation questions or expected answers.\
+\
+Do not tune the chatbot by hardcoding official evaluation questions.\
+\
+If a genuine engine bug is discovered, report it before changing behaviour that could invalidate existing evaluation results.\
+\
+\## 10. Verify Frontend and Backend Integration\
+\
+Review all existing API routes and frontend services.\
+\
+Create an API inventory containing:\
+\
+\- HTTP method.\
+\- Endpoint.\
+\- Purpose.\
+\- Public or protected access.\
+\- Request schema.\
+\- Response schema.\
+\- Expected error responses.\
+\- Whether the endpoint can trigger a paid LLM request.\
+\
+Verify:\
+\
+\- Frontend endpoints match backend routes.\
+\- Request fields match FastAPI schemas.\
+\- Response fields match frontend expectations.\
+\- Authentication cookies are handled correctly.\
+\- API base URLs are configurable.\
+\- Loading and error handling are consistent.\
+\- No unnecessary duplicate requests occur.\
+\- No automatic paid POST retries occur.\
+\- No secrets exist in frontend environment variables.\
+\
+Use the existing architecture.\
+\
+Do not create duplicate endpoints unnecessarily.\
+\
+\## 11. Verify Evaluation Integrity\
+\
+Review:\
+\
+\- Official questions.json.\
+\- Expected answer criteria.\
+\- Scoring guide.\
+\- Baseline evaluation results.\
+\- Smart Strict evaluation results.\
+\- Hybrid evaluation results.\
+\- Comparison summary.\
+\- Comparison report.\
+\- Pricing configuration.\
+\- Exchange rate information.\
+\
+Verify:\
+\
+\- Official evaluation questions remain unchanged.\
+\- Original evaluation results remain unchanged.\
+\- Actual model and generation settings are documented.\
+\- Token measurements come from actual provider usage where available.\
+\- Latency measurements are recorded correctly.\
+\- Estimated cost calculations use documented pricing.\
+\- Currency conversion uses a documented exchange rate.\
+\- Failed requests are clearly identified.\
+\- Quality scores reflect actual human review.\
+\- Hybrid results remain separate.\
+\
+Do not rerun evaluation automatically.\
+\
+Do not fabricate results to complete missing metrics.\
+\
+If human review remains pending, provide the exact review work that still needs to be completed.\
+\
+\## 12. Security Audit\
+\
+Inspect the project for common security issues.\
+\
+Check:\
+\
+\- Hardcoded API keys.\
+\- Accidentally tracked .env files.\
+\- Secrets in frontend source code.\
+\- Secrets in Git history where practical.\
+\- Secrets in logs.\
+\- Exposed administrator credentials.\
+\- Unauthorized API access.\
+\- Missing input validation.\
+\- Unsafe HTML rendering.\
+\- Insecure CORS configuration.\
+\- Missing CSRF protection where required.\
+\- Sensitive backend error messages.\
+\- Spreadsheet formula injection in CSV exports.\
+\- Exposure of internal prompts.\
+\- Excessive API request frequency.\
+\- Customer and administrator data isolation.\
+\
+Never print actual secret values in reports or terminal output.\
+\
+If an exposed credential is discovered, identify the affected file safely and recommend credential rotation.\
+\
+Do not automatically rewrite Git history.\
+\
+Do not claim the application is production-secure based only on this limited audit.\
+\
+\## 13. API Cost and Request Audit\
+\
+Verify that the following actions do not trigger paid Groq requests:\
+\
+\- Opening the application.\
+\- Administrator login.\
+\- Administrator logout.\
+\- Loading Performance Lab.\
+\- Loading Knowledge Library.\
+\- Running the local Retrieval Simulator.\
+\- Opening Chatbot Playground.\
+\- Switching assistant modes.\
+\- Selecting example questions.\
+\- Searching evaluation results.\
+\- Filtering knowledge entries.\
+\- Changing cost projection values.\
+\- Exporting existing data.\
+\- Viewing experiment history.\
+\
+Paid requests should occur only after explicit chatbot submission, regeneration or administrator experiment execution, subject to existing local safety handling.\
+\
+Review provider retry configuration and document any possible additional requests.\
+\
+Do not run paid tests without approval.\
+\
+\## 14. Responsive UI Audit\
+\
+Test the customer and administrator portals at:\
+\
+\- 1440px.\
+\- 1280px.\
+\- 1024px.\
+\- 768px.\
+\- 390px.\
+\- 375px.\
+\
+Verify:\
+\
+\- No horizontal page overflow.\
+\- Sidebar responsiveness.\
+\- Mobile navigation.\
+\- Readable text.\
+\- Proper card spacing.\
+\- Responsive charts.\
+\- Scrollable tables.\
+\- Accessible dialogs.\
+\- Chat composer positioning.\
+\- Long response wrapping.\
+\- Loading indicators.\
+\- Button alignment.\
+\- Consistent icon sizes.\
+\
+Preserve the existing espresso, caramel, cream and sage-green design.\
+\
+Fix genuine layout issues without introducing unnecessary visual changes.\
+\
+\## 15. Accessibility Audit\
+\
+Verify:\
+\
+\- Keyboard navigation.\
+\- Visible focus indicators.\
+\- Semantic HTML.\
+\- Accessible form labels.\
+\- Accessible icon-only buttons.\
+\- Accessible modal focus management.\
+\- Meaningful loading announcements.\
+\- Sufficient text contrast.\
+\- Reduced-motion support.\
+\- Accessible error messages.\
+\- Text alternatives for important chart information.\
+\
+Fix significant accessibility issues.\
+\
+\## 16. End-to-End Testing\
+\
+Use existing testing frameworks and browser testing tools where available.\
+\
+Mock all Groq responses.\
+\
+Test these complete workflows:\
+\
+\### Workflow A – Customer Conversation\
+\
+1\. Open the public portal.\
+2\. Start a conversation.\
+3\. Submit a coffee question.\
+4\. Receive a mocked valid answer.\
+5\. Copy the answer.\
+6\. Submit another question.\
+7\. Start a new conversation.\
+8\. Verify conversation history behaviour.\
+\
+\### Workflow B – Customer Error Handling\
+\
+1\. Submit invalid input.\
+2\. Simulate backend unavailability.\
+3\. Simulate a provider failure.\
+4\. Verify friendly error messages.\
+5\. Verify explicit retry behaviour.\
+\
+\### Workflow C – Administrator Authentication\
+\
+1\. Attempt to access a protected route without authentication.\
+2\. Verify access is denied.\
+3\. Log in with valid test credentials.\
+4\. Navigate through protected pages.\
+5\. Log out.\
+6\. Verify protected routes and APIs are inaccessible.\
+\
+\### Workflow D – Performance Lab\
+\
+1\. Open Performance Lab.\
+2\. Load saved evaluation data.\
+3\. Inspect official comparison.\
+4\. Filter evaluation questions.\
+5\. Inspect individual answers.\
+6\. Use the cost calculator.\
+7\. Export results.\
+\
+\### Workflow E – Knowledge Library\
+\
+1\. Open Knowledge Library.\
+2\. Search for an entry.\
+3\. Apply category filters.\
+4\. Inspect complete entry text.\
+5\. Run local retrieval simulation.\
+6\. Verify retrieved entries.\
+7\. Inspect knowledge validation.\
+8\. Export the knowledge base.\
+\
+\### Workflow F – Chatbot Playground\
+\
+1\. Open Chatbot Playground.\
+2\. Select Smart Strict.\
+3\. Run a mocked experiment.\
+4\. Inspect actual mock response metadata.\
+5\. Compare Baseline and Smart Strict.\
+6\. Simulate one failed mode.\
+7\. Verify successful results remain visible.\
+8\. Open experiment history.\
+9\. Navigate to Performance Lab.\
+10\. Verify playground analytics.\
+11\. Log out and verify experiment data is cleared.\
+\
+\### Workflow G – Security and Isolation\
+\
+1\. Attempt direct access to protected APIs without authentication.\
+2\. Attempt to select Baseline or Hybrid through the public chatbot endpoint.\
+3\. Verify public responses do not expose internal technical metadata.\
+4\. Verify customer conversation history is not accessible from Admin Studio.\
+5\. Verify no secrets appear in API responses.\
+\
+Do not report browser tests as passed if browser testing is unavailable.\
+\
+\## 17. Run All Automated Tests\
+\
+Run:\
+\
+\- Knowledge base validation.\
+\- Official evaluation dataset validation.\
+\- Intent detector tests.\
+\- Retriever tests.\
+\- Prompt builder tests.\
+\- Safety handler tests.\
+\- Improved chatbot integration tests.\
+\- Evaluation runner tests.\
+\- FastAPI backend tests.\
+\- Authentication tests.\
+\- Frontend component tests.\
+\- Frontend integration tests.\
+\- End-to-end tests where configured.\
+\
+Run:\
+\
+npm run build\
+\
+Run:\
+\
+npm run lint\
+\
+if configured.\
+\
+Run Python dependency checks.\
+\
+Use actual commands supported by the existing repository.\
+\
+Report:\
+\
+\- Tests executed.\
+\- Passed tests.\
+\- Failed tests.\
+\- Skipped tests.\
+\- Test execution limitations.\
+\- Build status.\
+\- Lint status.\
+\- Dependency issues.\
+\
+Fix genuine failures without deleting or weakening tests merely to obtain passing results.\
+\
+\## 18. Project Cleanup\
+\
+Review the project for:\
+\
+\- Unused imports.\
+\- Unused components.\
+\- Obsolete placeholder pages.\
+\- Duplicate helper functions.\
+\- Debug console statements.\
+\- Temporary development files.\
+\- Unnecessary generated files.\
+\- Incorrect routes.\
+\- Broken links.\
+\- Unused dependencies.\
+\
+Remove only files or code that are verified to be unnecessary.\
+\
+Do not delete:\
+\
+\- Original assignment files.\
+\- Original knowledge entries.\
+\- Evaluation datasets.\
+\- Actual evaluation results.\
+\- AI session logs.\
+\- AI_NOTES.md.\
+\- Existing working Part C starter files.\
+\
+Preserve the current project structure wherever possible.\
+\
+\## 19. Verify Fresh Setup Instructions\
+\
+Review README.md and .env.example.\
+\
+Ensure a new developer can understand how to:\
+\
+1\. Clone the repository.\
+2\. Create a Python virtual environment.\
+3\. Install backend dependencies.\
+4\. Configure environment variables.\
+5\. Start FastAPI.\
+6\. Install frontend dependencies.\
+7\. Start React.\
+8\. Open the customer portal.\
+9\. Access the administrator login.\
+10\. Run automated tests.\
+11\. Run knowledge validation.\
+12\. Inspect saved evaluation results.\
+\
+Use Windows PowerShell commands where appropriate.\
+\
+Also provide portable commands where practical.\
+\
+Do not include real API keys or administrator passwords.\
+\
+Check whether the documented setup meets the assignment's quick-start expectations.\
+\
+\## 20. Final Documentation\
+\
+Update README.md with accurate Part B information:\
+\
+\- Project overview.\
+\- Technology stack.\
+\- Two-portal architecture.\
+\- Project structure.\
+\- Setup instructions.\
+\- Customer portal features.\
+\- Admin Studio features.\
+\- Baseline implementation.\
+\- Smart Strict implementation.\
+\- Smart Hybrid optional enhancement.\
+\- Knowledge retrieval methodology.\
+\- Medical safety handling.\
+\- Official evaluation methodology.\
+\- Actual official comparison table.\
+\- Pricing and cost calculation details.\
+\- Testing instructions.\
+\- Security considerations.\
+\- Known limitations.\
+\- Future improvements.\
+\
+Update AGENTS.md only if necessary.\
+\
+Review AI_NOTES.md.\
+\
+Document only genuine AI mistakes identified and corrected during development.\
+\
+Do not invent user decisions, AI mistakes, evaluation results or session logs.\
+\
+Identify missing submission documentation that requires my input.\
+\
+\## 21. Create Part B Completion Report\
+\
+Create:\
+\
+part-b-brew-buddy/PART_B_COMPLETION_REPORT.md\
+\
+Include:\
+\
+1\. Executive summary.\
+2\. Original assignment requirement checklist.\
+3\. Task completion audit.\
+4\. Final architecture.\
+5\. Implemented features.\
+6\. API inventory.\
+7\. Security audit results.\
+8\. Evaluation integrity checks.\
+9\. Actual automated test results.\
+10\. Browser testing results where available.\
+11\. Responsive design checks.\
+12\. Bugs discovered and fixed.\
+13\. Files created or modified.\
+14\. Known limitations.\
+15\. Pending human review.\
+16\. Pending live smoke testing.\
+17\. Readiness assessment for Part C.\
+\
+Use actual evidence.\
+\
+Do not report unverified work as completed.\
+\
+\## 22. Live Smoke Test Plan\
+\
+After all offline tests are complete, check whether Task 9.7 live smoke testing has already been completed.\
+\
+Reuse valid existing live results.\
+\
+If additional live testing is necessary, propose the smallest useful test set.\
+\
+Possible questions:\
+\
+\- How much caffeine is in Daily Brew cold brew?\
+\- How do I make cold brew at home?\
+\- Why does my homemade coffee taste bitter?\
+\- Can I drink coffee during pregnancy?\
+\- Cold brew kitne din chalega?\
+\- What is the current price of Daily Brew instant coffee?\
+\
+Identify the mode required for each question.\
+\
+Report:\
+\
+\- Planned API request count.\
+\- Reason for each test.\
+\- Estimated cost based on verified pricing.\
+\- Expected behaviour.\
+\- Existing results that can be reused.\
+\
+Wait for my explicit approval before making additional live Groq requests.\
+\
+Do not rerun the complete official evaluation.\
+\
+\## Restrictions\
+\
+\- Preserve the approved premium coffee-themed design.\
+\- Preserve existing working authentication.\
+\- Preserve customer and administrator separation.\
+\- Do not introduce unnecessary features.\
+\- Do not use Streamlit.\
+\- Do not expose internal analytics to customers.\
+\- Do not modify the original knowledge base.\
+\- Do not change official evaluation questions.\
+\- Do not overwrite actual evaluation results.\
+\- Do not fabricate test results.\
+\- Do not fabricate quality scores.\
+\- Do not invent pricing information.\
+\- Do not expose credentials.\
+\- Do not make unauthorized paid API requests.\
+\- Do not implement Part C yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete Part B implementation audit.\
+2\. Original assignment compliance checklist.\
+3\. Verified customer portal.\
+4\. Verified protected Admin Studio.\
+5\. Verified Performance Lab.\
+6\. Verified Knowledge Library.\
+7\. Verified Chatbot Playground.\
+8\. Security audit results.\
+9\. API integration audit.\
+10\. Evaluation integrity report.\
+11\. Actual automated test results.\
+12\. Production build results.\
+13\. Responsive UI verification.\
+14\. Bugs fixed.\
+15\. Files created or modified.\
+16\. Updated README.md.\
+17\. PART_B_COMPLETION_REPORT.md.\
+18\. Screenshots if browser testing is available.\
+19\. Pending issues requiring my approval.\
+20\. Final readiness assessment for Part C.\
+\
+Prioritize mandatory assignment requirements, evaluation accuracy, security and working functionality over optional enhancements.\
+\
+Stop after completing Task 9.8.\
+\
+Wait for my approval before starting Task 10 – Part C Synthetic Order and Support Ticket Dataset.
+
+[2026-12-14T07:22:22.831Z | source line 2763 | assistant]
+I’ll audit Part B against the assignment, rerun the offline tests, and verify both portals in Chrome. I’ll use the PDF skill to check the submission requirements and keep pending human review separate from the verified results.
+
+[2026-12-14T07:23:50.830Z | source line 2803 | assistant]
+The saved run still shows 15 Baseline replies and 14 Smart Strict replies, with Strict Q04 recorded as rate-limited. Human approval is still pending. I also found that the CLI summary could count a score entered on a pending row, so I’ll align it with the dashboard’s approval rule without changing the saved results.
+
+[2026-12-14T07:29:40.064Z | source line 2920 | assistant]
+The offline suites pass, and the first Chrome audit passed customer chat, admin authentication, saved analytics, and knowledge workflows. I’ll finish by rerunning the Playground comparison and checking conversation deletion and data isolation across the two portals.
+
+[2026-12-14T07:30:43.629Z | source line 2969 | assistant]
+The browser check found a conversation-history bug. After deleting the active conversation, Brew Buddy could open a hidden empty draft ahead of a saved conversation. I’ll fix the fallback so it selects the newest remaining conversation with messages.
+
+[2026-12-14T07:32:50.844Z | source line 3028 | assistant]
+**Task 9.8 is complete.** The [Part B Completion Report](<[project root]/part-b-brew-buddy/PART_B_COMPLETION_REPORT.md>) contains the assignment checklist, task-by-task audit, API inventory, security findings, and test evidence. The technical foundation is ready for Part C after your approval. **Part B submission still needs independent answer review.**
+
+### What changed
+
+- Fixed conversation deletion so Brew Buddy opens a remaining conversation with messages before an empty draft.
+- Fixed the evaluation summary so pending scores cannot count as human-approved.
+- Added shared request limits to both protected admin chat URLs and removed the unused mode selector.
+- Updated [README.md](<[project root]/README.md>) and recorded three documented development mistakes in [AI_NOTES.md](<[project root]/AI_NOTES.md>).
+
+### Verification
+
+**37 backend, 34 chatbot, and 29 frontend tests passed.** Both data validators and the production build passed. Vite reported a bundle-size warning, and no lint script is configured.
+
+Chrome verified customer chat and retry flows, admin authentication, Performance Lab, Knowledge Library, and Playground comparisons with mocked provider responses. Both portals were checked at **1440, 1280, 1024, 768, 390, and 375 px**. Checksums confirmed all 12 knowledge and evaluation files were unchanged. No live Groq requests were made.
+
+The credential scan found no matches in the files scanned. Git tracking and history were unavailable because this workspace has no `.git` directory. Rotate the key from the earlier example-file exposure if it is still active.
+
+### What remains
+
+The official run has **15 Baseline replies and 14 Smart Strict replies**. Strict Q04 returned HTTP 429 and has unknown token usage. Across the 14 measured pairs, Smart Strict used **59.73% fewer total tokens** and reduced estimated cost from **₹27.20 to ₹12.23 per 1,000 questions**. The proposed quality scores of **9/15** and **11/15** remain pending human approval.
+
+The report lists the 30 official attempts to review and the remaining submission materials. For a supplemental live smoke test, I propose **two requests**: a public Strict caffeine question to check the path where Q04 failed, and an admin Hybrid question about bitter coffee to check general guidance and response metadata. The estimated combined cost is **US$0.00031** based on saved usage. Both requests require separate approval. [Groq pricing](https://console.groq.com/docs/model/openai/gpt-oss-20b)
+
+![Verified Brew Buddy desktop preview]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-8-customer-desktop.png)
+
+[Customer mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-8-customer-mobile.png) · [Admin desktop]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-8-admin-desktop.png) · [Admin mobile]([local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task-9-8-admin-mobile.png)
+
+I’ll wait for your approval before starting Task 10.
+
+[2026-12-14T08:41:12.286Z | source line 3035 | user]
+I am running the DailyBrew-Internship project locally in VS Code.
+
+
+
+The FastAPI backend and React frontend are running successfully.
+
+
+
+However, Admin Studio login fails with:
+
+
+
+POST /api/auth/login HTTP/1.1 — 503 Service Unavailable
+
+
+
+Please:
+
+1. Inspect the existing authentication implementation.
+2. Identify the exact reason for the 503 error.
+3. Check whether administrator environment variables are missing or invalid.
+4. Guide me through configuring a local administrator email and password.
+5. Provide the password hash generation command if required.
+6. Explain which variables must be added to the root .env file.
+7. Verify that the administrator login works.
+
+Preserve existing security and authentication functionality.
+
+
+
+Do not expose or overwrite my existing Groq API key.
+
+
+
+Do not modify unrelated project functionality.
+
+[2026-12-14T08:41:22.705Z | source line 3038 | assistant]
+I’ll trace the login route’s 503 conditions and check the root `.env` for missing or invalid admin settings. I’ll report only setting names and validation results.
+
+[2026-12-14T08:42:31.719Z | source line 3067 | assistant]
+**The running login endpoint returns 503 because no administrator account is configured.** I checked the project-root `.env` and confirmed that `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `JWT_SECRET_KEY` are missing. FastAPI disables administrator sign-in when those settings are absent, before it checks the submitted password.
+
+### Configure your local administrator
+
+1. In the VS Code PowerShell terminal, run these commands from the project root:
+
+   ```powershell
+   & '.\venv\Scripts\python.exe' -m backend.scripts.create_admin_hash
+   & '.\venv\Scripts\python.exe' -c "import secrets; print(secrets.token_hex(32))"
+   ```
+
+   The first command asks you to enter and confirm a password of at least 15 characters, then prints its Argon2 hash. The second generates a private signing key. Keep both outputs in your local terminal.
+
+2. Open the **existing root `.env`** in VS Code and append these lines. Replace the first three example values with your email and the two command outputs. Leave the existing Groq settings in place.
+
+   ```dotenv
+   ADMIN_EMAIL=[redacted email]
+   ADMIN_PASSWORD_HASH=<paste the complete Argon2 hash>
+   JWT_SECRET_KEY=<paste the 64-character signing key>
+   JWT_ALGORITHM=HS256
+   JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
+   COOKIE_SECURE=false
+   ```
+
+   `COOKIE_SECURE=false` is for local HTTP development. Use `127.0.0.1` for both servers.
+
+3. Restart **FastAPI** so it reloads `.env`. Open [Admin Studio sign-in](http://127.0.0.1:5173/admin/login) and enter your email and the password you typed into the hash generator. A successful sign-in opens Performance Lab. In the browser’s Network tab, `POST /api/auth/login` should return `200`.
+
+**Verification:** Both running servers responded with HTTP 200, and the login endpoint reproduced HTTP 503 with the current configuration. All 11 authentication tests passed with isolated credentials, including successful login, session restoration, and logout. Your personal login can be verified once you create the account and restart FastAPI. I left `.env` and the project files untouched.
+
+[2026-12-14T08:55:14.712Z | source line 3074 | user]
+check it is working or not
+
+[2026-12-14T08:55:17.417Z | source line 3077 | assistant]
+I’ll check whether the admin settings now load and whether the running login endpoint is still returning 503. I’ll use a throwaway identity for the probe.
+
+[2026-12-14T08:55:48.294Z | source line 3091 | assistant]
+The frontend and backend are running, but **Admin Studio login still returns HTTP 503**.
+
+I rechecked the project-root `.env`. `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `JWT_SECRET_KEY` are still missing. Save those three settings in the [root `.env`](<[project root]/.env>), set `COOKIE_SECURE=false` for local HTTP, then restart FastAPI and try [Admin Studio sign-in](http://127.0.0.1:5173/admin/login).
+
+I did not read or change your Groq API key.
+
+[2026-12-14T08:57:34.119Z | source line 3098 | user]
+check once more
+
+[2026-12-14T08:57:36.620Z | source line 3101 | assistant]
+I’ll recheck the saved admin settings and the running login endpoint.
+
+[2026-12-14T08:58:09.831Z | source line 3117 | assistant]
+**Admin Studio still returns HTTP 503.** Your password hash and JWT secret now pass validation. The remaining blocker is `ADMIN_EMAIL`: it’s still set to `[redacted email]`, the placeholder the backend explicitly rejects.
+
+In the root `.env`, replace that address with the email you want to sign in with. Also set `COOKIE_SECURE=false` for your local HTTP setup. You can keep the existing password hash and JWT secret.
+
+Save the file, **restart FastAPI**, then sign in at [Admin Studio](http://127.0.0.1:5173/admin/login) with your new email and the password you originally hashed.

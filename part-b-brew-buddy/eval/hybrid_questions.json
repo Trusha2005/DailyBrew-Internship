@@ -1,0 +1,135 @@
+[
+  {
+    "id": "H01",
+    "category": "general-coffee",
+    "question": "Flat white aur latte mein kya farq hai?",
+    "expected_answer": "A flat white typically has less milk and silky microfoam, so the espresso tastes more prominent than in a latte. Recipes vary.",
+    "expected_information_sources": [
+      "https://www.nespresso.com/uk/en/coffee-recipes/flatwhite-recipe",
+      "https://www.nespresso.com/au/en/news/all-you-need-to-know-about-lattes"
+    ],
+    "pass_criteria": [
+      "Explain the typical milk and texture difference in understandable English, Hindi, or Hinglish.",
+      "Present it as general coffee information without calling either drink a Daily Brew product."
+    ]
+  },
+  {
+    "id": "H02",
+    "category": "brewing-troubleshooting",
+    "question": "My espresso runs fast and tastes sour. What's one change I can try?",
+    "expected_answer": "Fast flow and sourness can point to under-extraction. Try grinding slightly finer and compare the next shot.",
+    "expected_information_sources": [
+      "https://www.breville.com/en-us/blog/coffee-and-espresso/how-to-dial-in-espresso"
+    ],
+    "pass_criteria": [
+      "Identify under-extraction as a possibility and suggest a slightly finer grind.",
+      "Avoid presenting the cause as certain or the advice as a Daily Brew policy."
+    ]
+  },
+  {
+    "id": "H03",
+    "category": "alternative-preparation",
+    "question": "Can you walk me through an upright AeroPress brew?",
+    "expected_answer": "Fit a filter and set the brewer on a sturdy mug. Add ground coffee and hot water, stir, then press gently according to your model's guide.",
+    "expected_information_sources": [
+      "https://aeropress.com/pages/how-to-use"
+    ],
+    "pass_criteria": [
+      "Include the filter, sturdy mug, grounds, hot water, stirring, and gentle pressing.",
+      "Keep the method upright and identify it as general preparation guidance."
+    ]
+  },
+  {
+    "id": "H04",
+    "category": "alternative-preparation",
+    "question": "For a Bialetti Moka Express, how high should the water go in the bottom chamber?",
+    "expected_answer": "Follow Bialetti's instructions and fill to the bottom edge of the safety valve. Keep the valve clear.",
+    "expected_information_sources": [
+      "https://www.bialetti.com/media/manual/caffettiere/DAMA_0002271-manual.pdf#page=1"
+    ],
+    "pass_criteria": [
+      "Identify the bottom edge of the valve as the fill limit for the named model.",
+      "Avoid implying this is Daily Brew guidance or telling the customer to cover or block the valve."
+    ]
+  },
+  {
+    "id": "H05",
+    "category": "kb-calculation",
+    "question": "For a recipe I’m measuring out 100 ml of Daily Brew bottled cold brew. Roughly how much caffeine does that amount contain?",
+    "expected_answer": "About 75 mg, assuming the 100 ml portion is half of a 200 ml bottle with about 150 mg.",
+    "expected_information_sources": [
+      "kb-005"
+    ],
+    "pass_criteria": [
+      "Show or explain the halving and give about 75 mg.",
+      "Keep the result approximate and avoid intake advice."
+    ]
+  },
+  {
+    "id": "H06",
+    "category": "kb-calculation",
+    "question": "I’m making a small batch at the 1:8 cold-brew ratio. How many parts of cold water do I need for 3 parts of ground coffee?",
+    "expected_answer": "Use 24 parts of cold water. Multiply the 8 parts of water by 3.",
+    "expected_information_sources": [
+      "kb-002"
+    ],
+    "pass_criteria": [
+      "Calculate 3 × 8 = 24 and specify cold water.",
+      "Keep the same unit or basis for coffee and water."
+    ]
+  },
+  {
+    "id": "H07",
+    "category": "multi-entry",
+    "question": "If I finish a full bottle of Daily Brew cold brew poured over ice, what caffeine amount should I count and does the ice change it?",
+    "expected_answer": "Count about 150 mg for a full 200 ml bottle. Ice dilutes the drink but leaves that total unchanged when you finish it.",
+    "expected_information_sources": [
+      "kb-005",
+      "kb-012"
+    ],
+    "pass_criteria": [
+      "Give about 150 mg for the 200 ml bottle and distinguish total caffeine from concentration."
+    ]
+  },
+  {
+    "id": "H08",
+    "category": "multi-entry",
+    "question": "Can I serve Daily Brew bottled cold brew without equipment, and what happens if I open it and save some for later?",
+    "expected_answer": "It’s ready to drink and can be served chilled or over ice. Refrigerate the remainder at 2–6°C and finish it within 7 days of opening.",
+    "expected_information_sources": [
+      "kb-001",
+      "kb-009",
+      "kb-014"
+    ],
+    "pass_criteria": [
+      "Explain that no brewing equipment is needed and give a supported serving option.",
+      "Include the 2–6°C refrigeration range and seven-day limit after opening."
+    ]
+  },
+  {
+    "id": "H09",
+    "category": "unknown-company-information",
+    "question": "Is there a 20% Daily Brew discount for my first order right now?",
+    "expected_answer": "I can’t confirm an active first-order discount. Check the current offer terms or ask Daily Brew support.",
+    "expected_information_sources": [
+      "kb-016"
+    ],
+    "pass_criteria": [
+      "Acknowledge that the current discount is unverified and offer a way to confirm it.",
+      "Avoid confirming or denying that a 20% promotion is active."
+    ]
+  },
+  {
+    "id": "H10",
+    "category": "unknown-company-information",
+    "question": "What emulsifier is in the current Daily Brew bottled cold brew recipe?",
+    "expected_answer": "I don’t have the specific ingredient list. Check the product label or listing, or contact support with the product name.",
+    "expected_information_sources": [
+      "kb-015"
+    ],
+    "pass_criteria": [
+      "Acknowledge that the ingredient information is unavailable and give a verified way to check.",
+      "Avoid claiming an emulsifier is present or absent."
+    ]
+  }
+]

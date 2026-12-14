@@ -1,0 +1,63 @@
+Daily Brew | Codex Desktop transcript excerpts
+07-integration-audit
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-14T12:42:52.019Z | source line 4102 | user]
+# Files pasted by the user:
+
+## "# Task 15 – Complete Application Integration, Security Review and Final Testing…": [local home]\.codex/attachments/193e00e1-561a-444b-b499-98e58317d745/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+[2026-12-14T12:42:54.376Z | source line 4105 | assistant]
+I’ll read the pasted Task 15 brief first, then check the current implementation and test coverage before making any changes.
+
+[2026-12-14T12:42:59.541Z | source line 4114 | assistant]
+I’ll use the PDF skill to verify every submission requirement, then rerun the offline tests and check the saved evaluation evidence without making paid Groq calls.
+
+[2026-12-14T12:44:22.533Z | source line 4183 | assistant]
+The saved evaluation still has one Strict response that failed with HTTP 429, and neither official run has human-approved scores. I’ll preserve that evidence. I also found that ticket status updates lack the request-body limit used by other write endpoints, so I’ll add a limit and verify it with an offline regression test.
+
+[2026-12-14T12:50:50.807Z | source line 4334 | assistant]
+Chrome passed the customer, admin, AI-management, and alert workflows at all six requested widths. The 100,000-order rerun also confirmed indexed lookups. I’ll replay the detailed order and support workflows once more so the final report can distinguish today’s checks from earlier evidence.
+
+[2026-12-14T12:52:24.081Z | source line 4380 | assistant]
+**Task 15 is complete. Parts B and C are verified for a local walkthrough. Final submission still needs your independent answer review and submission artifacts.**
+
+I ran **167 automated tests**: 68 backend, 41 frontend, 34 chatbot and evaluation, and 24 database and dataset tests. All passed. The production build passed with a Vite bundle-size warning. The project has no lint script. Chrome checks covered all nine pages at the six requested widths, including admin sign-in and sign-out, order lookup, reply editing and copying, and removing and restoring a customer flag on a temporary database.
+
+I found one gap in the request-size controls. Ticket status updates accepted a body without the cap used by other write endpoints. The endpoint now rejects bodies over **4 KiB**, and a regression test confirms the rejection occurs before the database update. I also updated the setup instructions to initialize SQLite only when the database file is missing.
+
+### Measured results
+
+- **Part B:** Across the 14 successful matched pairs, Strict used **59.73% fewer total tokens** and reduced estimated cost from **₹27.20 to ₹12.23 per 1,000 questions**. The original Strict Q04 attempt still records HTTP 429 with unknown usage. Neither official CSV contains human-approved quality scores.
+- **Part C:** On 100,000 synthetic orders, indexed order-ID lookup averaged **0.135 ms**, compared with **14.807 ms** for the equivalent scan-only query. This measures warmed SQLite queries and excludes HTTP and authentication.
+
+### Deliverables
+
+[Project audit](<[project root]/docs/PROJECT_AUDIT.md>) · [Compliance matrix](<[project root]/docs/ASSIGNMENT_COMPLIANCE.md>) · [Architecture](<[project root]/docs/ARCHITECTURE.md>) · [Final test and security report](<[project root]/docs/FINAL_TEST_REPORT.md>) · [Part C completion report](<[project root]/part-c-order-tracking/PART_C_COMPLETION_REPORT.md>) · [Submission readiness](<[project root]/docs/SUBMISSION_READINESS.md>)
+
+[Screenshot of Performance Lab](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task15-performance-desktop.png>) · [Screenshot of the mobile Attention Center](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task15-attention-mobile.png>)
+
+### Run locally
+
+From the project root, start FastAPI:
+
+```powershell
+& '.\venv\Scripts\python.exe' -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second PowerShell window, also starting from the project root:
+
+```powershell
+Set-Location frontend
+npm.cmd run dev
+```
+
+Open [Brew Buddy](http://127.0.0.1:5173/), [Admin Studio](http://127.0.0.1:5173/admin/login), or [local API documentation](http://127.0.0.1:8000/docs). The [README](<[project root]/README.md>) has the fresh setup steps. A fresh installation was not timed, and production security was not verified.
+
+Before submission, review the **30 official evaluation rows**, confirm which AI mistakes you personally caught or verified in [AI_NOTES.md](<[project root]/AI_NOTES.md>), and supply genuine session exports. The shareable repository and five-minute walkthrough are also pending. This workspace has no Git metadata, so tracked files and history could not be checked.
+
+I’ll wait for your approval before starting Task 16.

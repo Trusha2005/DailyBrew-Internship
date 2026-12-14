@@ -1,0 +1,201 @@
+ticket_id,customer_phone,created_at,channel,message,status
+SYN-T0000120,0000000216,2026-12-14T11:53:23,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000157,0000000177,2026-12-14T11:42:12,whatsapp,Tracking number mil sakta hai?,closed
+SYN-T0000131,0000000053,2026-12-14T11:05:27,email,My order is still showing packed. When will it ship?,open
+SYN-T0000019,0000000086,2026-12-14T11:01:30,whatsapp,Mera order abhi tak nahi aaya.,open
+SYN-T0000172,0000000248,2026-12-14T10:55:25,whatsapp,Order kab deliver hoga?,open
+SYN-T0000039,0000000105,2026-12-14T10:54:47,whatsapp,Mera order abhi tak nahi aaya.,closed
+SYN-T0000108,0000000006,2026-12-14T10:44:29,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000101,0000000055,2026-12-14T10:38:23,email,My order is still showing packed. When will it ship?,open
+SYN-T0000174,0000000159,2026-12-14T10:36:59,email,Tracking number mil sakta hai?,open
+SYN-T0000031,0000000109,2026-12-14T10:36:52,whatsapp,Order abhi packed hai. Kab ship hoga?,closed
+SYN-T0000100,0000000019,2026-12-14T10:30:06,whatsapp,Could you share my tracking number?,open
+SYN-T0000045,0000000109,2026-12-14T10:17:25,email,My order is still showing packed. When will it ship?,open
+SYN-T0000093,0000000195,2026-12-14T10:17:15,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000133,0000000074,2026-12-14T10:02:29,whatsapp,"Parcel mil gaya, par ek item missing hai.",closed
+SYN-T0000182,0000000027,2026-12-14T09:57:57,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000005,0000000272,2026-12-14T09:56:17,whatsapp,Tracking number mil sakta hai?,open
+SYN-T0000099,0000000291,2026-12-14T09:54:11,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000029,0000000234,2026-12-14T09:40:56,email,Why is my delivery taking so long?,closed
+SYN-T0000141,0000000074,2026-12-14T09:38:14,email,My order shows delivered but I haven't received it.,open
+SYN-T0000195,0000000015,2026-12-14T09:35:17,whatsapp,Where is my order?,open
+SYN-T0000118,0000000124,2026-12-14T09:10:28,email,My coffee hasn't arrived yet.,open
+SYN-T0000115,0000000198,2026-12-14T09:09:27,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000106,0000000025,2026-12-14T09:06:51,email,Mera order abhi tak nahi aaya.,open
+SYN-T0000159,0000000019,2026-12-14T08:50:47,whatsapp,My coffee hasn't arrived yet.,open
+SYN-T0000127,0000000025,2026-12-14T08:27:02,email,Could you share my tracking number?,closed
+SYN-T0000080,0000000110,2026-12-14T08:24:39,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000144,0000000072,2026-12-14T08:20:20,whatsapp,My coffee hasn't arrived yet.,open
+SYN-T0000050,0000000025,2026-12-14T08:16:02,email,Tracking number mil sakta hai?,closed
+SYN-T0000044,0000000154,2026-12-14T07:39:36,email,Order abhi packed hai. Kab ship hoga?,closed
+SYN-T0000047,0000000086,2026-12-14T07:09:00,whatsapp,Why is my delivery taking so long?,closed
+SYN-T0000008,0000000015,2026-12-14T07:08:06,email,Could you share my tracking number?,open
+SYN-T0000116,0000000018,2026-12-14T07:07:29,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000014,0000000290,2026-12-14T06:41:48,email,I received the wrong product. Could you help?,open
+SYN-T0000105,0000000052,2026-12-14T06:27:35,whatsapp,My order shows delivered but I haven't received it.,closed
+SYN-T0000147,0000000016,2026-12-14T06:24:33,email,Order kab deliver hoga?,open
+SYN-T0000150,0000000146,2026-12-14T06:10:18,email,Order kab deliver hoga?,closed
+SYN-T0000175,0000000092,2026-12-14T06:03:43,email,My package arrived damaged.,closed
+SYN-T0000013,0000000017,2026-12-14T06:00:37,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000028,0000000271,2026-12-14T05:54:44,whatsapp,Could you share my tracking number?,closed
+SYN-T0000058,0000000046,2026-12-14T05:47:11,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000020,0000000122,2026-12-14T05:32:11,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000188,0000000130,2026-12-14T05:13:06,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000003,0000000017,2026-12-14T05:11:48,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000138,0000000020,2026-12-14T05:07:40,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000049,0000000116,2026-12-14T04:49:24,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000139,0000000173,2026-12-14T04:42:39,email,My order is still showing packed. When will it ship?,open
+SYN-T0000024,0000000039,2026-12-14T04:36:17,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000042,0000000072,2026-12-14T04:33:15,email,Order kab deliver hoga?,open
+SYN-T0000015,0000000063,2026-12-14T04:11:13,whatsapp,Tracking number mil sakta hai?,open
+SYN-T0000009,0000000079,2026-12-14T03:49:19,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000056,0000000006,2026-12-14T03:26:48,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000145,0000000205,2026-12-14T03:13:47,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000190,0000000216,2026-12-14T03:06:53,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000184,0000000016,2026-12-14T03:05:39,whatsapp,Order kab deliver hoga?,open
+SYN-T0000010,0000000088,2026-12-14T02:57:46,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000189,0000000201,2026-12-14T02:42:01,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000021,0000000018,2026-12-14T02:32:45,email,My order is still showing packed. When will it ship?,open
+SYN-T0000167,0000000077,2026-12-14T01:34:24,email,Mera order abhi tak nahi aaya.,closed
+SYN-T0000168,0000000074,2026-12-14T01:10:05,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000088,0000000067,2026-12-14T00:44:25,whatsapp,Mera order abhi tak nahi aaya.,closed
+SYN-T0000140,0000000245,2026-12-14T00:40:29,email,My coffee hasn't arrived yet.,closed
+SYN-T0000002,0000000215,2026-12-14T00:32:18,whatsapp,Where is my order?,open
+SYN-T0000192,0000000014,2026-12-14T00:28:52,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000065,0000000266,2026-12-14T00:13:39,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000073,0000000069,2026-12-13T23:41:15,email,My coffee hasn't arrived yet.,closed
+SYN-T0000151,0000000004,2026-12-13T23:34:54,email,My package arrived damaged.,open
+SYN-T0000179,0000000155,2026-12-13T23:19:21,whatsapp,My package arrived damaged.,open
+SYN-T0000089,0000000013,2026-12-13T23:05:41,email,Where is my order?,open
+SYN-T0000119,0000000005,2026-12-13T22:39:41,email,My order is still showing packed. When will it ship?,open
+SYN-T0000149,0000000037,2026-12-13T22:19:37,whatsapp,Why is my delivery taking so long?,closed
+SYN-T0000004,0000000005,2026-12-13T22:14:23,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000090,0000000009,2026-12-13T21:58:04,email,My order is still showing packed. When will it ship?,open
+SYN-T0000114,0000000164,2026-12-13T21:15:14,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000086,0000000219,2026-12-13T21:08:15,email,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000143,0000000256,2026-12-13T21:04:24,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000122,0000000022,2026-12-13T20:54:32,email,Tracking number mil sakta hai?,closed
+SYN-T0000181,0000000142,2026-12-13T20:19:12,whatsapp,Mera order abhi tak nahi aaya.,closed
+SYN-T0000104,0000000277,2026-12-13T20:12:16,whatsapp,Order kab deliver hoga?,closed
+SYN-T0000165,0000000014,2026-12-13T19:41:12,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000155,0000000184,2026-12-13T18:57:46,whatsapp,Could you share my tracking number?,open
+SYN-T0000011,0000000078,2026-12-13T18:53:20,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000173,0000000159,2026-12-13T18:38:41,whatsapp,Where is my order?,open
+SYN-T0000187,0000000198,2026-12-13T17:35:36,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000130,0000000020,2026-12-13T17:29:19,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000109,0000000227,2026-12-13T17:23:03,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000076,0000000289,2026-12-13T16:58:59,email,My order is still showing packed. When will it ship?,open
+SYN-T0000075,0000000251,2026-12-13T16:11:46,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000022,0000000274,2026-12-13T16:04:39,email,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000046,0000000121,2026-12-13T16:00:03,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000186,0000000250,2026-12-13T15:34:22,whatsapp,Order abhi packed hai. Kab ship hoga?,closed
+SYN-T0000166,0000000058,2026-12-13T15:09:02,whatsapp,Could you share my tracking number?,open
+SYN-T0000153,0000000253,2026-12-13T14:27:54,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000048,0000000190,2026-12-13T14:19:42,email,Where is my order?,closed
+SYN-T0000027,0000000198,2026-12-13T14:11:49,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000124,0000000170,2026-12-13T14:01:33,email,Where is my order?,open
+SYN-T0000162,0000000068,2026-12-13T13:53:05,whatsapp,My coffee hasn't arrived yet.,closed
+SYN-T0000123,0000000078,2026-12-13T13:51:07,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000097,0000000010,2026-12-13T13:29:24,email,Tracking number mil sakta hai?,open
+SYN-T0000135,0000000007,2026-12-13T13:28:30,email,My package arrived damaged.,open
+SYN-T0000063,0000000085,2026-12-13T13:15:55,email,Tracking number mil sakta hai?,closed
+SYN-T0000152,0000000266,2026-12-13T12:39:26,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000059,0000000216,2026-12-13T11:48:54,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000012,0000000281,2026-12-13T11:21:52,email,My coffee hasn't arrived yet.,closed
+SYN-T0000095,0000000009,2026-12-13T10:52:01,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000111,0000000271,2026-12-13T09:04:58,email,Order kab deliver hoga?,open
+SYN-T0000081,0000000038,2026-12-13T08:48:58,whatsapp,Where is my order?,open
+SYN-T0000082,0000000211,2026-12-13T08:44:25,email,My coffee hasn't arrived yet.,closed
+SYN-T0000185,0000000267,2026-12-13T07:11:56,whatsapp,Could you share my tracking number?,open
+SYN-T0000038,0000000110,2026-12-13T06:23:53,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000129,0000000003,2026-12-13T06:17:24,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000067,0000000010,2026-12-13T04:28:12,email,Order kab deliver hoga?,open
+SYN-T0000083,0000000271,2026-12-13T03:05:07,whatsapp,Why is my delivery taking so long?,open
+SYN-T0000040,0000000012,2026-12-13T02:48:44,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000041,0000000193,2026-12-13T01:44:15,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000007,0000000147,2026-12-13T01:41:48,whatsapp,Where is my order?,closed
+SYN-T0000198,0000000236,2026-12-13T01:37:08,whatsapp,Tracking number mil sakta hai?,open
+SYN-T0000034,0000000246,2026-12-13T00:17:09,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000146,0000000280,2026-12-12T23:36:04,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000183,0000000232,2026-12-12T22:37:48,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000018,0000000227,2026-12-12T21:40:16,whatsapp,Order abhi packed hai. Kab ship hoga?,closed
+SYN-T0000158,0000000125,2026-12-12T20:46:42,email,Tracking number mil sakta hai?,open
+SYN-T0000092,0000000243,2026-12-12T19:36:00,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000032,0000000007,2026-12-12T19:00:33,email,My order shows delivered but I haven't received it.,open
+SYN-T0000060,0000000214,2026-12-12T18:44:49,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000161,0000000145,2026-12-12T18:40:03,email,Mera order abhi tak nahi aaya.,open
+SYN-T0000102,0000000003,2026-12-12T14:59:25,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000054,0000000160,2026-12-12T13:26:46,whatsapp,Could you share my tracking number?,open
+SYN-T0000113,0000000012,2026-12-12T12:01:24,email,My order is still showing packed. When will it ship?,open
+SYN-T0000006,0000000116,2026-12-12T11:44:20,whatsapp,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000128,0000000294,2026-12-12T11:14:35,email,My coffee hasn't arrived yet.,closed
+SYN-T0000036,0000000266,2026-12-12T11:07:56,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000148,0000000094,2026-12-12T10:25:05,whatsapp,Where is my order?,closed
+SYN-T0000094,0000000173,2026-12-12T09:48:13,email,My order is still showing packed. When will it ship?,closed
+SYN-T0000087,0000000013,2026-12-12T09:47:35,email,Why is my delivery taking so long?,open
+SYN-T0000121,0000000180,2026-12-12T06:42:37,email,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000171,0000000143,2026-12-12T05:21:55,email,My order is still showing packed. When will it ship?,open
+SYN-T0000197,0000000236,2026-12-12T02:43:03,email,Tracking number mil sakta hai?,open
+SYN-T0000069,0000000031,2026-12-12T01:33:48,email,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000176,0000000286,2026-12-12T01:03:42,email,Order abhi packed hai. Kab ship hoga?,closed
+SYN-T0000091,0000000262,2026-12-12T00:11:07,email,Tracking number mil sakta hai?,closed
+SYN-T0000030,0000000289,2026-12-11T21:53:12,whatsapp,My order is still showing packed. When will it ship?,closed
+SYN-T0000125,0000000066,2026-12-11T20:15:15,email,Tracking number mil sakta hai?,open
+SYN-T0000098,0000000108,2026-12-11T19:42:35,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000061,0000000166,2026-12-11T14:29:53,whatsapp,Why is my delivery taking so long?,closed
+SYN-T0000017,0000000207,2026-12-11T14:23:24,whatsapp,Could you share my tracking number?,open
+SYN-T0000016,0000000113,2026-12-11T13:30:54,whatsapp,My order is still showing packed. When will it ship?,open
+SYN-T0000023,0000000002,2026-12-11T13:24:15,whatsapp,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000068,0000000207,2026-12-11T06:24:57,email,Where is my order?,closed
+SYN-T0000180,0000000001,2026-12-11T05:56:05,email,Tracking shows my order was returned. What happens next?,open
+SYN-T0000160,0000000166,2026-12-11T05:45:04,email,Mera order abhi tak nahi aaya.,closed
+SYN-T0000096,0000000131,2026-12-11T03:28:22,whatsapp,I received the wrong product. Could you help?,open
+SYN-T0000194,0000000118,2026-12-11T03:10:13,whatsapp,My coffee hasn't arrived yet.,open
+SYN-T0000078,0000000011,2026-12-11T00:50:55,email,Could you share my tracking number?,open
+SYN-T0000043,0000000036,2026-12-10T22:44:03,whatsapp,My package arrived damaged.,closed
+SYN-T0000085,0000000001,2026-12-10T20:39:55,email,Tracking shows my order was returned. What happens next?,open
+SYN-T0000112,0000000195,2026-12-10T19:45:03,email,Order abhi packed hai. Kab ship hoga?,open
+SYN-T0000169,0000000150,2026-12-10T19:38:34,whatsapp,I need this soon. Could you check when it will leave the warehouse?,closed
+SYN-T0000064,0000000002,2026-12-10T16:00:44,whatsapp,My order shows delivered but I haven't received it.,open
+SYN-T0000035,0000000212,2026-12-10T15:45:32,email,Where is my order?,open
+SYN-T0000072,0000000131,2026-12-10T15:29:14,email,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000001,0000000054,2026-12-10T14:25:41,whatsapp,My coffee hasn't arrived yet.,open
+SYN-T0000037,0000000220,2026-12-10T11:34:09,whatsapp,My order shows delivered but I haven't received it.,closed
+SYN-T0000137,0000000274,2026-12-10T09:59:22,whatsapp,I need this soon. Could you check when it will leave the warehouse?,open
+SYN-T0000070,0000000118,2026-12-10T06:49:42,email,Where is my order?,open
+SYN-T0000025,0000000242,2026-12-10T05:46:49,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000074,0000000192,2026-12-10T04:19:31,email,My coffee hasn't arrived yet.,closed
+SYN-T0000193,0000000011,2026-12-10T03:16:25,email,Where is my order?,open
+SYN-T0000107,0000000008,2026-12-10T02:35:06,whatsapp,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000057,0000000131,2026-12-10T00:54:56,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000163,0000000001,2026-12-09T22:31:27,whatsapp,Order return dikh raha hai. Aage kya karun?,open
+SYN-T0000177,0000000296,2026-12-09T12:55:01,email,Mera order abhi tak nahi aaya.,closed
+SYN-T0000110,0000000189,2026-12-09T06:09:41,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000117,0000000269,2026-12-09T05:32:36,whatsapp,Why is my delivery taking so long?,closed
+SYN-T0000136,0000000218,2026-12-09T01:29:06,whatsapp,Tracking number mil sakta hai?,closed
+SYN-T0000156,0000000228,2026-12-08T22:14:12,whatsapp,Order kab deliver hoga?,closed
+SYN-T0000079,0000000022,2026-12-08T19:12:49,whatsapp,Could you share my tracking number?,closed
+SYN-T0000066,0000000024,2026-12-08T08:56:15,whatsapp,Tracking shows my order was returned. What happens next?,open
+SYN-T0000077,0000000004,2026-12-07T22:37:04,whatsapp,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000053,0000000242,2026-12-06T14:40:42,email,I received the wrong product. Could you help?,open
+SYN-T0000134,0000000199,2026-12-06T07:50:18,email,Why is my delivery taking so long?,open
+SYN-T0000126,0000000021,2026-12-06T03:02:44,email,My order is still showing packed. When will it ship?,open
+SYN-T0000071,0000000119,2026-12-04T21:45:01,whatsapp,My order shows delivered but I haven't received it.,closed
+SYN-T0000062,0000000265,2026-12-04T03:02:55,whatsapp,Order kab deliver hoga?,open
+SYN-T0000051,0000000254,2026-12-03T17:40:48,whatsapp,"Parcel mil gaya, par ek item missing hai.",closed
+SYN-T0000154,0000000096,2026-12-03T09:06:50,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000170,0000000135,2026-12-02T06:46:19,whatsapp,My package arrived damaged.,closed
+SYN-T0000055,0000000024,2026-12-01T20:48:43,email,Tracking shows my order was returned. What happens next?,open
+SYN-T0000052,0000000226,2026-11-30T13:26:29,email,My package arrived damaged.,open
+SYN-T0000033,0000000082,2026-11-30T08:43:45,whatsapp,My package arrived damaged.,closed
+SYN-T0000191,0000000137,2026-11-29T11:47:11,whatsapp,I received the wrong product. Could you help?,closed
+SYN-T0000178,0000000008,2026-11-29T08:47:20,email,My order shows delivered but I haven't received it.,open
+SYN-T0000164,0000000044,2026-11-29T07:52:55,whatsapp,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000132,0000000024,2026-11-28T22:12:33,email,I need help with an order that went back to the sender.,open
+SYN-T0000142,0000000056,2026-11-26T15:57:44,whatsapp,Tracking number mil sakta hai?,closed
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+SYN-T0000084,0000000096,2026-11-23T16:08:36,email,My order shows delivered but I haven't received it.,open
+SYN-T0000196,0000000091,2026-11-20T12:12:56,whatsapp,"Parcel mil gaya, par ek item missing hai.",open
+SYN-T0000103,0000000187,2026-11-18T22:56:40,whatsapp,My package arrived damaged.,closed
+SYN-T0000026,0000000064,2026-11-16T06:12:21,email,I received the wrong product. Could you help?,closed

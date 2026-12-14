@@ -1,0 +1,1313 @@
+Daily Brew | Codex Desktop transcript excerpts
+05-part-c-data-and-sqlite
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-14T09:05:58.412Z | source line 3124 | user]
+\# Task 10 – Part C: Synthetic Order and Support Ticket Dataset\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Part B has been launched locally in VS Code, and administrator login is working.\
+\
+We are now starting Part C – Order Tracking and Customer Support System.\
+\
+Continue using our existing architecture:\
+\
+\- Public Customer Portal – Brew Buddy.\
+\- Protected Admin Portal – Admin Studio.\
+\- React, Vite and Tailwind CSS frontend.\
+\- FastAPI and Python backend.\
+\- SQLite for the upcoming order management database.\
+\
+Customer login is not required. All order management and customer support functionality must remain administrator-only.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md.\
+\- Read README.md.\
+\- Review the original internship assignment PDF.\
+\- Review PART_B_COMPLETION_REPORT.md if available.\
+\- Inspect the existing part-c-order-tracking directory.\
+\- Check whether original or generated datasets already exist.\
+\- Review current Git status.\
+\- Report any unfinished mandatory Part B requirements.\
+\
+Preserve all existing working Part B functionality, authentication and evaluation results.\
+\
+\## 2. Main Objective\
+\
+Create realistic, reproducible and validated synthetic order and support ticket datasets for Part C.\
+\
+Prepare the data to support:\
+\
+\- Search by customer phone number.\
+\- Search by order ID.\
+\- Search by AWB.\
+\- Complete customer order history.\
+\- Latest customer order.\
+\- Open support tickets.\
+\- Status-based suggested replies.\
+\- Delayed shipment alerts.\
+\- Multiple-open-ticket customer flags.\
+\- Future SQLite database integration.\
+\
+\## 3. Folder Structure\
+\
+Create or update:\
+\
+part-c-order-tracking/\
+&#x20;   data/\
+&#x20;       sample_orders.csv\
+&#x20;       sample_tickets.csv\
+&#x20;       orders.csv\
+&#x20;       tickets.csv\
+&#x20;       dataset_summary.json\
+&#x20;   generate_data.py\
+&#x20;   validate_data.py\
+&#x20;   test_generate_data.py\
+&#x20;   README.md\
+\
+Reuse equivalent existing files.\
+\
+Do not unnecessarily duplicate datasets or scripts.\
+\
+\## 4. Preserve Original Assignment Data\
+\
+Read the original Part C assignment PDF.\
+\
+Preserve all four original order records and both original support tickets exactly.\
+\
+Store unchanged sample records in:\
+\
+\- sample_orders.csv\
+\- sample_tickets.csv\
+\
+Include the original records in the expanded datasets.\
+\
+Do not modify original IDs, customer details, timestamps, statuses, messages or prices.\
+\
+\## 5. Dataset Generation\
+\
+Generate:\
+\
+\- Exactly 1,000 total orders, including original orders.\
+\- Approximately 300 unique fictional customers.\
+\- Exactly 200 total support tickets, including original tickets.\
+\- Multiple orders for many customers.\
+\- Multiple open tickets for selected customers.\
+\- Realistic delayed shipment scenarios.\
+\
+Use a configurable random seed.\
+\
+Default seed: 42.\
+\
+Use deterministic generation so that identical configurations produce identical datasets.\
+\
+Use only synthetic test data.\
+\
+Do not use real customer databases or contact real customers.\
+\
+\## 6. Order Dataset Schema\
+\
+Preserve the original order fields:\
+\
+\- order_id\
+\- customer_phone\
+\- customer_name\
+\- created_at\
+\- status\
+\- courier\
+\- awb\
+\- pincode\
+\- items\
+\- total\
+\
+Add two fields to the expanded dataset:\
+\
+\- shipped_at\
+\- delivered_at\
+\
+These additional fields are required for accurate shipment lifecycle and delay calculations.\
+\
+Keep the original sample CSV schema unchanged.\
+\
+For original orders, leave unknown shipment and delivery timestamps empty.\
+\
+Do not invent missing historical timestamps.\
+\
+\## 7. Customer Generation\
+\
+Generate fictional customer names and deterministic test-only phone identifiers.\
+\
+Requirements:\
+\
+\- Unique customer phone identifiers.\
+\- Consistent customer names for the same phone identifier.\
+\- Six-digit pincodes.\
+\- Repeat customers with multiple orders.\
+\- Preserve original customers.\
+\- Store phone identifiers as strings.\
+\- Clearly document that generated records are synthetic.\
+\
+\## 8. Product Catalogue\
+\
+Use a small synthetic coffee product catalogue.\
+\
+Suggested products:\
+\
+\- Cold Brew 6-pack – ₹540.\
+\- Beans 250g – ₹399.\
+\- Instant Coffee – ₹249.\
+\- Hazelnut Cold Brew 6-pack – ₹570.\
+\- Dark Roast Beans 250g – ₹449.\
+\- Coffee Starter Combo – ₹799.\
+\
+Generate realistic product quantities and combinations.\
+\
+Calculate order totals from quantities and unit prices.\
+\
+Do not generate unrelated random prices.\
+\
+Clearly document additional products and prices as synthetic assumptions.\
+\
+Do not modify the Part B knowledge base.\
+\
+\## 9. Order Status Distribution\
+\
+Use the four original assignment statuses:\
+\
+\- delivered\
+\- shipped\
+\- packed\
+\- returned\
+\
+Target distribution:\
+\
+\- Delivered: approximately 550 orders.\
+\- Shipped: approximately 250 orders.\
+\- Packed: approximately 150 orders.\
+\- Returned: approximately 50 orders.\
+\
+Report actual generated counts.\
+\
+\## 10. Courier and AWB Details\
+\
+Use synthetic shipment records with courier names such as:\
+\
+\- Delhivery.\
+\- BlueDart.\
+\- DTDC.\
+\- XpressBees.\
+\
+Requirements:\
+\
+\- Packed orders have empty courier and AWB values.\
+\- Shipped orders have courier and AWB values.\
+\- Delivered orders have courier and AWB values.\
+\- Returned orders have courier and AWB values.\
+\- Non-empty AWB values must be unique.\
+\- Preserve original AWB values.\
+\- Generated AWBs must be clearly identifiable as synthetic test identifiers.\
+\
+Do not call real courier tracking APIs.\
+\
+\## 11. Order Lifecycle and Dates\
+\
+Use a configurable reference timestamp.\
+\
+Default reference date: 2026-12-14.\
+\
+Document the timezone assumption.\
+\
+Generate realistic order dates before the reference timestamp.\
+\
+Validate:\
+\
+\- created_at must not be in the future.\
+\- shipped_at must not be before created_at.\
+\- delivered_at must not be before shipped_at.\
+\- Packed orders have no shipment timestamps.\
+\- Shipped orders have shipped_at but no delivered_at.\
+\- Delivered orders have both timestamps.\
+\- Returned orders have shipped_at, while delivered_at may be unknown.\
+\- Original missing timestamps remain unknown.\
+\
+Use consistent ISO 8601 timestamp formatting.\
+\
+\## 12. Delayed Shipment Scenarios\
+\
+Generate at least 30 orders that have been shipped for more than seven days and remain undelivered.\
+\
+Include edge cases:\
+\
+\- Shipped exactly seven days ago.\
+\- Shipped seven days and one second ago.\
+\- Shipped six days ago.\
+\- Delivered after a long shipment duration.\
+\- Packed order created more than seven days ago.\
+\- Shipped original order with unknown shipment date.\
+\
+The future alert condition should be:\
+\
+status is shipped AND shipped_at is known AND shipment age is strictly greater than seven days.\
+\
+Do not use created_at as a substitute for shipped_at.\
+\
+Unknown shipment dates must be reported separately.\
+\
+\## 13. Support Ticket Dataset\
+\
+Preserve the original ticket schema:\
+\
+\- ticket_id\
+\- customer_phone\
+\- created_at\
+\- channel\
+\- message\
+\- status\
+\
+Generate 200 total tickets.\
+\
+Requirements:\
+\
+\- Unique ticket IDs.\
+\- Valid customer references.\
+\- WhatsApp and email channels.\
+\- Open and closed statuses.\
+\- Approximately 60 percent open tickets.\
+\- Approximately 40 percent closed tickets.\
+\- Realistic English and Hinglish messages.\
+\- Ticket timestamps consistent with customer order history.\
+\
+Preserve the two original support tickets exactly.\
+\
+\## 14. Support Message Examples\
+\
+Use deterministic message templates such as:\
+\
+\- Where is my order?\
+\- My coffee hasn't arrived yet.\
+\- Can you share my tracking number?\
+\- My order is still showing packed.\
+\- Why is my delivery taking so long?\
+\- I received the wrong product.\
+\- My package arrived damaged.\
+\- My order shows delivered but I haven't received it.\
+\- Mera order abhi tak nahi aaya.\
+\- Tracking number mil sakta hai?\
+\- Order kab deliver hoga?\
+\
+Include polite, urgent, confused and frustrated messages.\
+\
+Keep generated messages reasonably consistent with the customer's latest order at the time of ticket creation.\
+\
+Do not use Groq to generate these messages.\
+\
+\## 15. Multiple Open Ticket Scenarios\
+\
+Generate at least 20 customers with more than one open support ticket.\
+\
+Include:\
+\
+\- Customer with no open tickets.\
+\- Customer with exactly one open ticket.\
+\- Customer with exactly two open tickets.\
+\- Customer with three or more open tickets.\
+\- Customer with multiple closed tickets but only one open ticket.\
+\- Customer with multiple orders and multiple open tickets.\
+\
+Closed tickets must not count toward open-ticket flags.\
+\
+\## 16. Customer Order History Scenarios\
+\
+Ensure the dataset includes:\
+\
+\- Customer with one order.\
+\- Customer with multiple orders.\
+\- Customer with different order statuses.\
+\- Customer whose latest order is packed.\
+\- Customer whose latest order is shipped.\
+\- Customer whose latest order is delivered.\
+\- Customer whose latest order is returned.\
+\- Customer with two identical order creation timestamps.\
+\
+Use deterministic sorting:\
+\
+created_at descending, followed by order_id descending.\
+\
+\## 17. Data Generator\
+\
+Implement generate_data.py using simple Python functions.\
+\
+Use standard library modules where practical:\
+\
+\- csv\
+\- random\
+\- datetime\
+\- pathlib\
+\- json\
+\- argparse\
+\- collections\
+\
+Support configurable:\
+\
+\- Random seed.\
+\- Number of orders.\
+\- Number of customers.\
+\- Number of tickets.\
+\- Reference timestamp.\
+\
+Validate configuration values.\
+\
+Use paths relative to the script location.\
+\
+Use a main guard.\
+\
+Importing the generator must not create files.\
+\
+Prevent accidental dataset overwriting.\
+\
+Provide an explicit --force option for intentional regeneration.\
+\
+Never overwrite original sample files.\
+\
+\## 18. Dataset Validation\
+\
+Implement validate_data.py.\
+\
+Validate:\
+\
+\- Required files and columns.\
+\- Original sample preservation.\
+\- Total order and ticket counts.\
+\- Unique order IDs.\
+\- Unique ticket IDs.\
+\- Unique non-empty AWBs.\
+\- Customer references.\
+\- Consistent customer names.\
+\- Valid order statuses.\
+\- Valid ticket statuses.\
+\- Valid timestamps.\
+\- Correct lifecycle chronology.\
+\- Valid generated order totals.\
+\- Valid pincodes.\
+\- Courier and AWB availability.\
+\- Repeat customers.\
+\- Delayed shipment scenarios.\
+\- Multiple-open-ticket scenarios.\
+\- Unknown original shipment dates.\
+\
+Report validation failures clearly.\
+\
+Return a non-zero exit code on failure.\
+\
+Do not silently repair invalid records.\
+\
+\## 19. Dataset Summary\
+\
+Create dataset_summary.json using actual calculated statistics.\
+\
+Include:\
+\
+\- Random seed.\
+\- Reference timestamp.\
+\- Total orders.\
+\- Original and generated order counts.\
+\- Unique customers.\
+\- Customers with multiple orders.\
+\- Order status distribution.\
+\- Courier distribution.\
+\- Total order value.\
+\- Total support tickets.\
+\- Open and closed ticket counts.\
+\- Ticket channel distribution.\
+\- Customers with multiple open tickets.\
+\- Delayed shipment count.\
+\- Unknown shipment timestamp count.\
+\- Validation status.\
+\
+Do not hardcode expected values as measured statistics.\
+\
+Clearly identify the dataset as synthetic.\
+\
+\## 20. Automated Testing\
+\
+Create automated tests covering:\
+\
+\- Original sample preservation.\
+\- Correct dataset sizes.\
+\- Unique IDs and AWBs.\
+\- Deterministic generation.\
+\- Consistent customer details.\
+\- Valid product totals.\
+\- Valid lifecycle timestamps.\
+\- Customer and ticket relationships.\
+\- Delayed shipment boundary conditions.\
+\- Unknown shipment timestamps.\
+\- Multiple open ticket detection.\
+\- Closed ticket exclusion.\
+\- Dataset summary accuracy.\
+\- Invalid configuration handling.\
+\- Accidental overwrite prevention.\
+\- Validation of deliberately invalid records.\
+\
+Use temporary directories for test outputs.\
+\
+Do not modify generated production datasets during testing.\
+\
+\## 21. Documentation\
+\
+Update part-c-order-tracking/README.md.\
+\
+Explain:\
+\
+\- Part C objective.\
+\- Original assignment requirements.\
+\- Dataset schema.\
+\- Synthetic generation.\
+\- Random seed.\
+\- Product catalogue assumptions.\
+\- Customer relationships.\
+\- Order lifecycle.\
+\- Difference between created_at and shipped_at.\
+\- Delayed shipment calculations.\
+\- Support ticket generation.\
+\- Dataset validation.\
+\- Generation and testing commands.\
+\- Known limitations.\
+\
+Update the root README.md with Part C progress.\
+\
+Preserve existing Part B documentation.\
+\
+\## 22. Generate and Validate\
+\
+Use the existing Python virtual environment.\
+\
+Generate the default dataset.\
+\
+Run the validation script.\
+\
+Run all new automated tests.\
+\
+Report actual commands and results.\
+\
+If datasets already exist, inspect them before attempting regeneration.\
+\
+\## Restrictions\
+\
+\- Keep the implementation beginner-friendly.\
+\- Preserve all existing Part B functionality.\
+\- Preserve administrator authentication.\
+\- Preserve the original assignment sample records.\
+\- Do not modify chatbot evaluation results.\
+\- Do not use real customer data.\
+\- Do not call Groq.\
+\- Do not call real courier APIs.\
+\- Do not install unnecessary dependencies.\
+\- Do not implement SQLite yet.\
+\- Do not implement order search APIs yet.\
+\- Do not implement React order dashboards yet.\
+\- Do not implement suggested replies yet.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Original sample CSV files.\
+2\. Generated orders.csv.\
+3\. Generated tickets.csv.\
+4\. Python data generation script.\
+5\. Dataset validation script.\
+6\. Automated tests.\
+7\. Actual dataset summary.\
+8\. Actual order status distribution.\
+9\. Actual customer count.\
+10\. Actual support ticket distribution.\
+11\. Actual delayed shipment count.\
+12\. Actual multiple-open-ticket customer count.\
+13\. Important edge-case examples.\
+14\. Actual test and validation results.\
+15\. Files created or modified.\
+16\. Updated documentation.\
+17\. Known limitations and assumptions.\
+\
+Explain the important Python functions in simple language.\
+\
+Stop after completing Task 10.\
+\
+Wait for my approval before starting Task 11 – SQLite Database, Indexing and Order Search APIs.
+
+[2026-12-14T09:06:02.309Z | source line 3127 | assistant]
+I’ll use the PDF skill to verify the six assignment records, then build the generator and validator around them. I’ll check that the generated data covers the shipment and support-ticket edge cases before moving on to any database work.
+
+[2026-12-14T09:07:19.978Z | source line 3159 | assistant]
+The Part C data folder is empty, and I verified the four orders and two tickets in the PDF. Part B’s official answer review still awaits human approval. I’ll leave that work untouched and use test-only identifiers for all newly generated customers and shipments.
+
+[2026-12-14T09:12:03.037Z | source line 3204 | assistant]
+The default dataset generated and validated successfully. It contains 1,000 orders, 300 customers, 200 tickets, 30 delayed shipments, and 31 customers with multiple open tickets. I’ll record the exact edge-case IDs and verify that the Part B files still match their original checksums.
+
+[2026-12-14T09:14:11.806Z | source line 3239 | assistant]
+**Task 10 is complete.** I generated and validated the synthetic Part C dataset using seed `42` and a reference timestamp of **December 14, 2026 at noon IST**. All four original orders and both original tickets match the assignment PDF. The original shipment and delivery timestamps remain blank where the PDF supplied no dates.
+
+| Measure | Actual result |
+|---|---:|
+| Orders | 1,000 |
+| Order statuses | 550 delivered · 250 shipped · 150 packed · 50 returned |
+| Customers | 300, including 272 with multiple orders |
+| Support tickets | 200 · 120 open · 80 closed |
+| Ticket channels | 104 WhatsApp · 96 email |
+| Delayed shipments | 30 |
+| Customers with multiple open tickets | 31 |
+| Shipped orders with unknown shipment date | 1 |
+
+**Key fixtures:** `SYN-DB0000004` is exactly seven days in transit and does not flag. `SYN-DB0000229` is seven days and one second in transit and flags. The original shipped order `DB10231` has unknown shipment age. Customer `0000000025` has one open and two closed tickets, so it does not receive a multiple-open-ticket flag.
+
+### Files and verification
+
+- **Data:** [Sample orders](<[project root]/part-c-order-tracking/data/sample_orders.csv>), [sample tickets](<[project root]/part-c-order-tracking/data/sample_tickets.csv>), [generated orders](<[project root]/part-c-order-tracking/data/orders.csv>), [generated tickets](<[project root]/part-c-order-tracking/data/tickets.csv>), and [dataset summary](<[project root]/part-c-order-tracking/data/dataset_summary.json>).
+- **Code:** [Generator](<[project root]/part-c-order-tracking/generate_data.py>), [validator](<[project root]/part-c-order-tracking/validate_data.py>), and [tests](<[project root]/part-c-order-tracking/test_generate_data.py>). `build_dataset()` reserves the edge cases, then fills the remaining rows using the seed. `calculate_total()` adds catalogue prices by quantity. `validate_directory()` rereads the CSVs and checks that their contents match the saved summary.
+- **Documentation:** Created the [Part C dataset guide](<[project root]/part-c-order-tracking/README.md>) and updated the [root README](<[project root]/README.md>).
+
+Generation and validation passed, and **all 16 tests passed**. The tests confirmed byte-for-byte reproducibility and left the saved datasets unchanged. Part B knowledge and evaluation checksums also matched before and after. Git status was unavailable because the workspace has no `.git` directory.
+
+The generated records are test fixtures. Their timestamps use local IST, and phone identifiers must stay as strings to preserve leading zeros. Part B still needs independent approval of the official answer scores and the remaining submission materials recorded in its completion report.
+
+I’ll wait for your approval before starting Task 11.
+
+[2026-12-14T09:17:07.344Z | source line 3246 | user]
+\# Task 11 – SQLite Database, Indexing and Order Search APIs\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are implementing Part C – Order Tracking and Customer Support System.\
+\
+Our existing architecture consists of:\
+\
+\- Public Customer Portal – Brew Buddy.\
+\- Protected Admin Portal – Admin Studio.\
+\- React, Vite and Tailwind CSS frontend.\
+\- FastAPI and Python backend.\
+\- SQLite database for Part C.\
+\
+Preserve all existing Part B functionality, authentication and approved UI design.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Review Task 10 implementation.\
+\- Inspect orders.csv and tickets.csv.\
+\- Inspect sample_orders.csv and sample_tickets.csv.\
+\- Review dataset_summary.json.\
+\- Review generate_data.py and validate_data.py.\
+\- Run existing dataset validation.\
+\- Review existing FastAPI architecture.\
+\- Review existing administrator authentication dependencies.\
+\- Review existing backend tests.\
+\- Check current Git status.\
+\
+Report missing files, invalid datasets or incomplete previous tasks before proceeding.\
+\
+Do not assume Task 10 passed without verification.\
+\
+\## 2. Main Objective\
+\
+Implement a complete SQLite database and protected backend search APIs for Part C.\
+\
+The backend must support:\
+\
+\- Search by customer phone number.\
+\- Search by order ID.\
+\- Search by AWB.\
+\- Customer details.\
+\- Complete customer order history.\
+\- Latest customer order.\
+\- Order details.\
+\- Order status filtering.\
+\- Pagination.\
+\- Basic order management statistics.\
+\- Efficient indexed queries.\
+\
+\## 3. Suggested Folder Structure\
+\
+Create or update:\
+\
+part-c-order-tracking/\
+&#x20;   data/\
+&#x20;       orders.csv\
+&#x20;       tickets.csv\
+&#x20;       dailybrew\.db\
+&#x20;   database.py\
+&#x20;   schema.sql\
+&#x20;   import_data.py\
+&#x20;   validate_db.py\
+&#x20;   test_database.py\
+&#x20;   benchmark_search.py\
+&#x20;   README.md\
+\
+backend/\
+&#x20;   routers/\
+&#x20;       orders.py\
+&#x20;   services/\
+&#x20;       order_service.py\
+&#x20;   tests/\
+&#x20;       test_orders.py\
+\
+Reuse equivalent existing files and follow the current project architecture.\
+\
+Do not unnecessarily restructure the existing backend.\
+\
+\## 4. SQLite Database\
+\
+Use Python's built-in sqlite3 module.\
+\
+Do not introduce SQLAlchemy or another ORM unless already required by the project.\
+\
+Create dailybrew\.db from the validated CSV datasets.\
+\
+Requirements:\
+\
+\- Resolve database paths independently of the working directory.\
+\- Enable foreign key enforcement for every connection.\
+\- Use sqlite3.Row for readable query results.\
+\- Use parameterized SQL queries.\
+\- Use transactions for imports.\
+\- Close database connections properly.\
+\- Handle database errors safely.\
+\- Do not expose internal database paths or SQL errors to users.\
+\- Avoid sharing a single global connection across concurrent requests.\
+\
+Do not automatically regenerate or overwrite the database during FastAPI startup.\
+\
+\## 5. Customers Table\
+\
+Create a customers table containing:\
+\
+\- customer_phone – TEXT, primary key.\
+\- customer_name – TEXT, required.\
+\
+Requirements:\
+\
+\- One record per unique customer phone.\
+\- Preserve leading zeros.\
+\- Maintain consistent customer names.\
+\- Reject conflicting customer identities during import.\
+\
+\## 6. Orders Table\
+\
+Create an orders table containing:\
+\
+\- order_id – TEXT, primary key.\
+\- customer_phone – TEXT, foreign key.\
+\- created_at – TEXT.\
+\- status – TEXT.\
+\- courier – TEXT, nullable.\
+\- awb – TEXT, nullable.\
+\- pincode – TEXT.\
+\- items – TEXT.\
+\- total – non-negative monetary value.\
+\- shipped_at – TEXT, nullable.\
+\- delivered_at – TEXT, nullable.\
+\
+Use an exact monetary representation compatible with the dataset.\
+\
+Add appropriate NOT NULL, CHECK, UNIQUE and FOREIGN KEY constraints.\
+\
+Supported statuses:\
+\
+\- packed\
+\- shipped\
+\- delivered\
+\- returned\
+\
+Convert missing optional CSV values to SQL NULL.\
+\
+Preserve original assignment records.\
+\
+Do not invent missing shipment timestamps.\
+\
+\## 7. Support Tickets Table\
+\
+Create a support_tickets table containing:\
+\
+\- ticket_id – TEXT, primary key.\
+\- customer_phone – TEXT, foreign key.\
+\- created_at – TEXT.\
+\- channel – TEXT.\
+\- message – TEXT.\
+\- status – TEXT.\
+\
+Supported channels:\
+\
+\- whatsapp\
+\- email\
+\
+Supported statuses:\
+\
+\- open\
+\- closed\
+\
+Add appropriate constraints and foreign keys.\
+\
+Prepare the table for future support ticket and alert functionality.\
+\
+Do not implement ticket management APIs in this task.\
+\
+\## 8. Database Relationships\
+\
+Implement:\
+\
+\- One customer to many orders.\
+\- One customer to many support tickets.\
+\
+Prevent orphan orders and support tickets.\
+\
+Do not introduce destructive cascade deletion unless explicitly justified.\
+\
+Preserve the original CSV files as the source datasets.\
+\
+\## 9. Database Import Script\
+\
+Implement import_data.py.\
+\
+The script must:\
+\
+\- Validate source datasets before importing.\
+\- Create the database schema.\
+\- Import unique customers.\
+\- Import orders.\
+\- Import support tickets.\
+\- Preserve original sample records.\
+\- Use transactions.\
+\- Roll back unsuccessful imports.\
+\- Report actual imported row counts.\
+\- Reject invalid or duplicate records.\
+\- Verify database integrity.\
+\
+Prevent accidental database replacement.\
+\
+Support an explicit --force option for intentional rebuilding.\
+\
+If rebuilding, create and validate a temporary database before replacing the existing database.\
+\
+Running the import script must not silently delete existing data.\
+\
+\## 10. Database Indexing\
+\
+Create useful indexes for:\
+\
+\- Customer phone lookup.\
+\- Customer order history sorted by created_at and order_id.\
+\- Unique non-empty AWB lookup.\
+\- Order status and creation date filtering.\
+\- Shipment status and shipped_at.\
+\- Customer support ticket status.\
+\- Support ticket status and creation date.\
+\
+Use suitable composite indexes.\
+\
+Avoid redundant indexes where primary keys already provide indexing.\
+\
+Explain:\
+\
+\- What a database index is.\
+\- Why indexing improves search performance.\
+\- Why composite indexes are useful.\
+\- Which indexes support each query.\
+\- How this design would scale to 100,000 orders.\
+\
+\## 11. Order Search Logic\
+\
+Implement a reusable search service.\
+\
+Support search by:\
+\
+1\. Customer phone number.\
+2\. Order ID.\
+3\. AWB.\
+\
+Support an explicit search type:\
+\
+\- auto\
+\- phone\
+\- order_id\
+\- awb\
+\
+Requirements:\
+\
+\- Trim unnecessary whitespace.\
+\- Preserve phone numbers as strings.\
+\- Support case-insensitive order ID and AWB searches where appropriate.\
+\- Use exact matching for identifiers.\
+\- Do not use unrestricted substring searches for phone numbers.\
+\- Use indexes effectively.\
+\- Reject invalid or empty search inputs.\
+\- Return a clear not-found response.\
+\- Prevent SQL injection.\
+\- Handle ambiguous automatic matches explicitly.\
+\
+When searching by order ID or AWB:\
+\
+\- Find the matched order.\
+\- Identify its customer.\
+\- Return the customer's complete order history.\
+\
+When searching by phone number:\
+\
+\- Find the customer.\
+\- Return all orders belonging to that customer.\
+\
+Sort customer orders by:\
+\
+created_at descending, followed by order_id descending.\
+\
+\## 12. Latest Order Logic\
+\
+Identify the latest order using the same deterministic sorting rules.\
+\
+Return:\
+\
+\- Customer details.\
+\- Matched order, if applicable.\
+\- Latest order.\
+\- Total customer order count.\
+\- Complete customer order history.\
+\
+The matched order and latest order may be different.\
+\
+Do not assume that the searched order is always the customer's latest order.\
+\
+\## 13. Order Response Structure\
+\
+Create suitable Pydantic response models.\
+\
+A successful search response should contain:\
+\
+\- search_query\
+\- search_type\
+\- customer\
+\- matched_order\
+\- latest_order\
+\- total_orders\
+\- orders\
+\
+Customer information:\
+\
+\- customer_phone\
+\- customer_name\
+\
+Order information:\
+\
+\- order_id\
+\- created_at\
+\- status\
+\- courier\
+\- awb\
+\- pincode\
+\- items\
+\- total\
+\- shipped_at\
+\- delivered_at\
+\
+Return null for unavailable optional values.\
+\
+Do not fabricate missing tracking information.\
+\
+\## 14. Protected FastAPI Endpoints\
+\
+Implement the following endpoints or equivalent routes consistent with the existing architecture.\
+\
+GET /api/admin/orders/search\
+\
+Query parameters:\
+\
+\- q\
+\- search_type\
+\
+GET /api/admin/orders\
+\
+Query parameters:\
+\
+\- page\
+\- page_size\
+\- status\
+\- sort_by\
+\- sort_order\
+\
+GET /api/admin/orders/summary\
+\
+Return actual database statistics.\
+\
+GET /api/admin/orders/{order_id}\
+\
+Return individual order details.\
+\
+GET /api/admin/customers/{customer_phone}/orders\
+\
+Return customer information and complete order history.\
+\
+Ensure static routes such as search and summary are registered before dynamic order ID routes.\
+\
+Use the existing administrator authentication dependency for every endpoint.\
+\
+Do not create a separate authentication system.\
+\
+\## 15. Order Listing and Pagination\
+\
+Implement server-side pagination.\
+\
+Default page size: 20.\
+\
+Maximum page size: 100.\
+\
+Support:\
+\
+\- All orders.\
+\- Packed orders.\
+\- Shipped orders.\
+\- Delivered orders.\
+\- Returned orders.\
+\
+Support sorting by:\
+\
+\- Creation date.\
+\- Order ID.\
+\- Total order value.\
+\
+Use an allowlist for sorting columns and directions.\
+\
+Return:\
+\
+\- items\
+\- page\
+\- page_size\
+\- total_items\
+\- total_pages\
+\
+Handle invalid page numbers and page sizes correctly.\
+\
+Use deterministic secondary sorting.\
+\
+\## 16. Order Management Statistics\
+\
+Implement an order summary endpoint returning actual calculated values:\
+\
+\- Total orders.\
+\- Total unique customers.\
+\- Packed orders.\
+\- Shipped orders.\
+\- Delivered orders.\
+\- Returned orders.\
+\- Total order value.\
+\- Average order value.\
+\
+Use INR as the currency.\
+\
+Do not describe total order value as realized revenue because returned and undelivered orders may be included.\
+\
+Do not hardcode dataset statistics.\
+\
+These statistics will be used in the Task 12 dashboard.\
+\
+\## 17. Security Requirements\
+\
+All Part C APIs must be administrator-only.\
+\
+Requirements:\
+\
+\- Reuse existing JWT cookie authentication.\
+\- Reject unauthenticated requests.\
+\- Do not expose customer information through public chatbot endpoints.\
+\- Prevent SQL injection using parameterized queries.\
+\- Validate query parameters.\
+\- Restrict pagination limits.\
+\- Avoid logging full customer phone numbers unnecessarily.\
+\- Never expose secrets or database internals.\
+\- Do not modify working login or logout functionality.\
+\- Preserve existing CORS and authentication protections.\
+\
+Do not add customer registration or customer login.\
+\
+\## 18. Error Handling\
+\
+Provide consistent error responses for:\
+\
+\- Empty search query.\
+\- Invalid search type.\
+\- Invalid pagination.\
+\- Invalid order status.\
+\- Order not found.\
+\- Customer not found.\
+\- Ambiguous search.\
+\- Database unavailable.\
+\- Unauthenticated request.\
+\
+Use appropriate HTTP status codes.\
+\
+Use HTTP 503 for an unavailable database rather than returning fake empty data.\
+\
+Follow the existing backend error response conventions.\
+\
+\## 19. Database Validation\
+\
+Implement validate_db.py.\
+\
+Verify:\
+\
+\- Expected tables exist.\
+\- Expected indexes exist.\
+\- Database integrity check passes.\
+\- Foreign key integrity check passes.\
+\- Customer count matches the validated source dataset.\
+\- Order count matches the source dataset.\
+\- Support ticket count matches the source dataset.\
+\- Original sample records are preserved.\
+\- Unique order IDs and ticket IDs.\
+\- Unique non-empty AWBs.\
+\- No orphan records.\
+\- Valid order and ticket statuses.\
+\- Correct monetary values.\
+\- Unknown shipment dates remain null.\
+\
+Return a non-zero exit code on validation failure.\
+\
+\## 20. Search Performance Benchmark\
+\
+Implement benchmark_search.py.\
+\
+Measure actual performance for:\
+\
+\- Phone number search.\
+\- Order ID search.\
+\- AWB search.\
+\- Customer order history.\
+\
+Use multiple representative queries and repeated measurements.\
+\
+Use time.perf_counter for timing.\
+\
+Report:\
+\
+\- Number of queries.\
+\- Average search time.\
+\- Median search time.\
+\- Minimum and maximum search times.\
+\- P95 search time where appropriate.\
+\- Dataset size.\
+\- Benchmark environment and limitations.\
+\
+Use EXPLAIN QUERY PLAN to verify index usage.\
+\
+Create a separate temporary benchmark database containing approximately 100,000 synthetic orders if practical.\
+\
+Compare indexed and unindexed queries fairly using equivalent datasets and workloads.\
+\
+Do not modify the main application database during benchmarking.\
+\
+Do not fabricate benchmark results or claim production-level performance guarantees.\
+\
+Document the indexing strategy for scaling to 100,000 orders, even if the optional large benchmark cannot be completed.\
+\
+\## 21. Automated Testing\
+\
+Create database and API tests covering:\
+\
+\- Successful database creation.\
+\- Correct CSV import.\
+\- Original record preservation.\
+\- Duplicate ID rejection.\
+\- Foreign key enforcement.\
+\- Transaction rollback.\
+\- Accidental overwrite prevention.\
+\- Phone number search.\
+\- Order ID search.\
+\- AWB search.\
+\- Complete customer order history.\
+\- Correct latest order identification.\
+\- Identical timestamp sorting.\
+\- Case-insensitive identifier search.\
+\- Missing order.\
+\- Missing customer.\
+\- Empty query.\
+\- Invalid search type.\
+\- Ambiguous automatic search.\
+\- SQL injection attempts.\
+\- Order status filtering.\
+\- Pagination.\
+\- Invalid pagination.\
+\- Sorting.\
+\- Summary statistics.\
+\- Unknown shipment dates.\
+\- Unauthorized requests.\
+\- Authorized administrator requests.\
+\- Database unavailable errors.\
+\
+Use temporary databases and isolated test credentials.\
+\
+Do not modify the real application database during tests.\
+\
+Do not call Groq.\
+\
+Rerun existing Part B backend tests to detect regressions.\
+\
+\## 22. Documentation\
+\
+Update part-c-order-tracking/README.md.\
+\
+Explain:\
+\
+\- Database architecture.\
+\- Table schemas.\
+\- Primary and foreign keys.\
+\- Database relationships.\
+\- CSV import process.\
+\- Database initialization commands.\
+\- Database validation commands.\
+\- Indexing strategy.\
+\- Search API endpoints.\
+\- Request and response examples.\
+\- Authentication requirements.\
+\- Pagination and filtering.\
+\- Actual benchmark results.\
+\- Scaling strategy for 100,000 orders.\
+\- Known limitations.\
+\
+Update the root README.md with current Part C progress.\
+\
+Preserve all existing Part B documentation.\
+\
+\## 23. Final Execution\
+\
+Use the existing Python virtual environment.\
+\
+Run:\
+\
+\- Task 10 dataset validation.\
+\- Database import.\
+\- Database validation.\
+\- New database tests.\
+\- New order API tests.\
+\- Existing backend regression tests.\
+\- Search benchmarks.\
+\- Python dependency checks.\
+\
+Report actual commands and results.\
+\
+Provide example API requests using original assignment order IDs and phone numbers.\
+\
+Do not expose administrator credentials.\
+\
+\## Restrictions\
+\
+\- Keep Python code beginner-friendly.\
+\- Preserve all existing Part B functionality.\
+\- Preserve existing administrator authentication.\
+\- Preserve original CSV datasets.\
+\- Use parameterized SQL.\
+\- Do not use real customer information.\
+\- Do not call Groq.\
+\- Do not call real courier APIs.\
+\- Do not implement React Order Management UI yet.\
+\- Do not implement support ticket replies yet.\
+\- Do not implement alert APIs yet.\
+\- Do not introduce unnecessary dependencies.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. SQLite database schema.\
+2\. Database connection module.\
+3\. CSV import script.\
+4\. Generated SQLite database.\
+5\. Database validation script.\
+6\. Customer, order and support ticket tables.\
+7\. Database indexes.\
+8\. Protected order search APIs.\
+9\. Customer order history functionality.\
+10\. Order listing, pagination and filtering.\
+11\. Actual summary statistics.\
+12\. Automated test results.\
+13\. Actual search benchmark results.\
+14\. EXPLAIN QUERY PLAN results.\
+15\. Scaling strategy for 100,000 orders.\
+16\. Files created or modified.\
+17\. Updated documentation.\
+18\. Known limitations and assumptions.\
+\
+Explain important SQL queries and Python functions in simple language.\
+\
+Stop after completing Task 11.\
+\
+Wait for my approval before starting Task 12 – Premium Order Management Dashboard.
+
+[2026-12-14T09:17:10.365Z | source line 3249 | assistant]
+I’ll verify the Task 10 files and existing admin protections first. I’ll use the PDF skill to confirm the search and order-history requirements, then build the SQLite import and protected APIs.
+
+[2026-12-14T09:18:15.283Z | source line 3277 | assistant]
+Task 10 validation and all 16 dataset tests passed. The PDF confirms that an order ID or AWB search should return the matched customer’s full history, newest first. I’ll keep the matched order and latest order separate in the API response. Git status is unavailable because this workspace has no `.git` directory.
+
+[2026-12-14T09:23:36.779Z | source line 3352 | assistant]
+SQLite imported and verified 300 customers, 1,000 orders, and 200 tickets. All 46 backend tests passed, including authorization, case-insensitive search, history ordering, and safe errors when the database is unavailable. The benchmark is comparing the same queries and rows in two temporary databases, one indexed and one scan-only.
+
+[2026-12-14T09:26:41.152Z | source line 3399 | assistant]
+Task 11 is complete. The SQLite database contains **300 customers, 1,000 orders, and 200 support tickets**. The five order APIs use the existing administrator session, and database validation confirmed that the original sample records and unknown shipment dates were preserved.
+
+### Protected order APIs
+
+| Endpoint | What it returns |
+|---|---|
+| `GET /api/admin/orders/search` | Exact search by phone, order ID, or AWB, with the matched order, latest order, and complete customer history |
+| `GET /api/admin/orders` | Paginated orders, with status filtering and sorting by creation date, order ID, or total |
+| `GET /api/admin/orders/summary` | Actual order counts, customer count, total order value, and average order value |
+| `GET /api/admin/orders/{order_id}` | One order, with `null` for unavailable tracking or shipment fields |
+| `GET /api/admin/customers/{customer_phone}/orders` | Customer details and complete history, newest first |
+
+With an active administrator session, try these original assignment samples:
+
+```text
+GET /api/admin/orders/search?q=DB10231&search_type=order_id
+GET /api/admin/orders/search?q=DL883201&search_type=awb
+GET /api/admin/orders/search?q=9876500011&search_type=phone
+```
+
+Searching for `DB10231` returns it as the **matched** order and `DB10233` as the **latest** order. Both are in the customer’s two-order history. Invalid input returns `422`, a missing record returns `404`, an ambiguous automatic match returns `409`, and an unavailable database returns `503`. Unauthenticated requests return `401`.
+
+### Actual database statistics
+
+| Packed | Shipped | Delivered | Returned | Total order value | Average order value |
+|---:|---:|---:|---:|---:|---:|
+| 150 | 250 | 550 | 50 | ₹864,961 | ₹864.96 |
+
+SQLite stores each order total as an exact integer because the source uses whole rupees. The summary includes all orders, including returns. The import validates the CSVs, writes the rows in a transaction, verifies the staged database, and only then publishes it. Replacing an existing database requires `--force`.
+
+### Search benchmark
+
+At **100,000 synthetic orders**, each workload ran 72 times against equivalent indexed and scan-only databases.
+
+| Lookup | Indexed mean | Scan-only mean |
+|---|---:|---:|
+| Customer phone | 0.1893 ms | 1.3138 ms |
+| Order ID | 0.1960 ms | 19.3499 ms |
+| AWB | 0.1753 ms | 18.2436 ms |
+| Customer history | 0.1701 ms | 16.3169 ms |
+
+`EXPLAIN QUERY PLAN` confirmed that phone and order ID use their primary-key indexes, AWB uses its unique index, and history uses the composite customer/date/order ID index. That last index lets SQLite find one customer’s rows and read them in the requested order without a separate sort. The benchmark measures warmed local SQL queries and excludes HTTP, authentication, and connection setup. [SQLite query planner](https://sqlite.org/queryplanner.html)
+
+### Verification and files
+
+- **24 Part C tests passed**, including the 16 existing dataset tests.
+- **46 backend tests passed**, including 9 new order API tests and the existing Part B regression tests.
+- Task 10 dataset validation, database integrity and foreign-key checks, and `pip check` all passed.
+- No Groq or courier requests were made. Git status was unavailable because the workspace has no `.git` directory.
+
+Created the [database](<[project root]/part-c-order-tracking/data/dailybrew.db>), SQLite schema and connection module, import and validation scripts, benchmark, order router, service, response models, and tests. Updated the dataset validator to share its validated CSV rows with the importer, registered the routes in FastAPI, and updated both READMEs. The [Part C README](<[project root]/part-c-order-tracking/README.md>) includes the exact PowerShell commands, API examples, index definitions, and full benchmark measurements.
+
+I’ll wait for your approval before starting Task 12.

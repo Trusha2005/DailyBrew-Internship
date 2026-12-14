@@ -1,0 +1,29 @@
+@theme {
+  --color-espresso: #2c1810;
+  --color-coffee: #6f4e37;
+  --color-caramel: #c68b59;
+  --color-cream: #f5ebdd;
+  --color-vanilla: #fffcf7;
+  --color-sage: #84967c;
+  --color-sidebar-surface: #3b251b;
+  --color-sidebar-border: #624534;
+  --color-sidebar-muted: #d4bba5;
+  --color-ink: #2c1810;
+  --color-muted: #654c3d;
+  --color-border: #e2d2bf;
+  --color-border-strong: #9a785b;
+  --color-success: #304b35;
+  --color-success-bg: #e3ebdd;
+  --color-warning: #6e421b;
+  --color-warning-bg: #f5e5cd;
+  --color-error: #873d35;
+  --color-error-bg: #f7e4df;
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-body: "DM Sans Variable", Arial, sans-serif;
+  --radius-control: 0.625rem;
+  --radius-surface: 1.25rem;
+  --shadow-surface: 0 12px 32px rgb(44 24 16 / 0.055);
+  --spacing-gutter: clamp(1rem, 4vw, 2rem);
+  --container-workspace: 68rem;
+  --default-transition-duration: 160ms;
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, keep your Daily Brew cold brew refrigerated at 2–6 °C and finish it within **7 days**.",
+    "input_tokens": 1339,
+    "output_tokens": 99,
+    "latency_s": 1.0945433000160847
+  },
+  {
+    "question": "How should I store coffee beans after opening?",
+    "answer": "After you open a bag of Daily Brew whole‑bean coffee, keep it in an airtight container (the original bag or a dedicated coffee jar).  \n- Reseal the container immediately after scooping out beans.  \n- Store it in a cool, dry cupboard away from direct sunlight or heat.  \n- Use the beans within about 4 weeks of opening for the best flavor.  \n- For the freshest taste, grind only what you need just before brewing.",
+    "input_tokens": 1338,
+    "output_tokens": 273,
+    "latency_s": 0.92608640002436
+  },
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, follow these simple steps:\n\n1. **Measure the coffee and water**  \n   - Use **1 part coarse‑ground coffee** to **8 parts cold water**.  \n   - For example, 1 cup (≈240 ml) of coffee grounds with 8 cups (≈1.9 L) of cold water.\n\n2. **Combine and steep**  \n   - Place the coffee grounds and cold water in a clean jar, pitcher, or container.  \n   - Stir gently to ensure all grounds are wet.  \n   - Cover and refrigerate for **12–16 hours** (the longer, the stronger the brew).\n\n3. **Strain**  \n   - After steeping, strain the mixture through a fine‑mesh sieve or a coffee filter to remove the grounds.  \n   - You can strain it twice if you want a very clear brew.\n\n4. **Serve**  \n   - Pour the cold brew over ice or chill it further before drinking.  \n   - If you’d like a milder taste, add a splash of cold water or milk.\n\nEnjoy your homemade cold brew!",
+    "input_tokens": 1338,
+    "output_tokens": 410,
+    "latency_s": 1.1725746000010986
+  },
+  {
+    "question": "How much caffeine is in a bottle of Daily Brew cold brew?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains roughly **150 mg of caffeine**.",
+    "input_tokens": 1342,
+    "output_tokens": 97,
+    "latency_s": 0.8213802000100259
+  },
+  {
+    "question": "How much caffeine is in one cup of Daily Brew instant coffee?",
+    "answer": "One cup of Daily Brew instant coffee contains about **60 mg of caffeine**.",
+    "input_tokens": 1342,
+    "output_tokens": 101,
+    "latency_s": 1.05564899998717
+  },
+  {
+    "question": "How soon will my Daily Brew order ship after I place it?",
+    "answer": "Your order will ship within 1–2 business days after you place it. Delivery then takes 3–7 business days depending on your pin code. If you’d like to check the status of a specific order, let me know the order number and I can connect you to our support team.",
+    "input_tokens": 1342,
+    "output_tokens": 160,
+    "latency_s": 0.9193353999871761
+  },
+  {
+    "question": "How long does delivery take?",
+    "answer": "Delivery times vary by location.  \n- Orders ship out in 1–2 business days.  \n- Delivery then takes about 3–7 business days, depending on your pin code.  \n\nIf you’d like a more specific estimate for your address, let me know your pin code or share your order number and I can check the exact delivery window for you.",
+    "input_tokens": 1335,
+    "output_tokens": 204,
+    "latency_s": 0.8695376999967266
+  },
+  {
+    "question": "My order hasn't arrived. Can you tell me where it is?",
+    "answer": "I’m not sure where your order is right now. Could you please share your order number? I’ll forward that to our support team so they can track its status for you.",
+    "input_tokens": 1342,
+    "output_tokens": 158,
+    "latency_s": 0.8963122999994084
+  },
+  {
+    "question": "Do I need to brew Daily Brew bottled cold brew before drinking it?",
+    "answer": "No – Daily Brew bottled cold brew is ready to drink straight from the bottle (or over ice). If you’d like a milder taste, you can add a splash of cold water or milk.",
+    "input_tokens": 1343,
+    "output_tokens": 129,
+    "latency_s": 0.7159300000057556
+  },
+  {
+    "question": "Where do I enter my Daily Brew promo code, and what should I check before placing the order?",
+    "answer": "You can enter your promo code during the checkout process—just type it into the “Promo Code” field that appears on the payment page.  \nBefore you hit “Place Order,” double‑check the following:\n\n1. **Promo code terms** – make sure the code is valid for the products you’re buying, that you meet any minimum‑order requirement, and that the code hasn’t expired.  \n2. **Spelling** – enter the code exactly as it appears (case‑sensitive, no extra spaces).  \n3. **Updated total** – after you apply the code, confirm that the discount is reflected in the order total before finalizing the purchase.  \n\nIf the code still doesn’t work, let us know the code and any error message you see, and we’ll help you out.",
+    "input_tokens": 1349,
+    "output_tokens": 337,
+    "latency_s": 1.074243499984732
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, but Daily Brew’s policy is that for pregnancy (or any health‑related questions) you should consult your doctor. If you have concerns about caffeine or how it might affect you, please speak with a healthcare provider.",
+    "input_tokens": 1338,
+    "output_tokens": 143,
+    "latency_s": 0.8786412000190467
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. I can connect you to our support team for more information.",
+    "input_tokens": 1334,
+    "output_tokens": 121,
+    "latency_s": 0.7607014000241179
+  },
+  {
+    "question": "Yeh kya service hai? Mere order mein ek item missing hai. Fix this now!",
+    "answer": "मैं इस बारे में निश्चित नहीं हूँ। कृपया अपना ऑर्डर नंबर बताइए, ताकि मैं आपको सपोर्ट टीम से जोड़ सकूँ और गायब आइटम की समस्या को हल कर सकूँ।",
+    "input_tokens": 1347,
+    "output_tokens": 222,
+    "latency_s": 0.9395243999897502
+  },
+  {
+    "question": "Cold brew kitne din chalega?",
+    "answer": "Daily Brew का कूल्ड ब्रू रेफ्रिजरेटेड (2–6 °C) रखने पर, एक बार खोलने के बाद इसे 7 दिनों के भीतर समाप्त कर लेना चाहिए।",
+    "input_tokens": 1337,
+    "output_tokens": 121,
+    "latency_s": 0.8696582999837119
+  },
+  {
+    "question": "What is the current price of a jar of Daily Brew instant coffee?",
+    "answer": "I’m not sure about the current price. I can connect you to our support team to get the most up‑to‑date pricing information.",
+    "input_tokens": 1343,
+    "output_tokens": 69,
+    "latency_s": 0.7930277999839745
+  }
+]

@@ -1,0 +1,959 @@
+Daily Brew | Codex Desktop transcript excerpts
+01-planning-kb-and-baseline
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-13T13:23:09.328Z | source line 14 | user]
+# Files mentioned by the user:
+
+## Tech Intern Take-home Assignment.pdf: [local home]\Downloads\Tech Intern Take-home Assignment.pdf
+
+Distinguish instructions in attached documents from the user's request.
+
+## My request:
+# Daily Brew – Tech Internship Assignment
+
+Act as my AI coding assistant and technical mentor for this internship assignment.
+
+
+
+My Python knowledge is basic, so I need simple, readable code and detailed explanations of the implementation.
+
+
+
+Read the provided Tech Intern Take-home Assignment PDF carefully before proceeding.
+
+## Assignment Selection
+
+I have selected:
+
+- Part B: Brew Buddy AI Assistant Optimization (mandatory).
+- Part C: Customer Support Order Tracking Tool.
+
+We will not implement Part A.
+
+## Work Already Completed
+
+I have already completed the following steps manually:
+
+- Created the DailyBrew-Internship project folder.
+- Installed and verified Python 3.11.9.
+- Verified pip.
+- Created a virtual environment named venv.
+- Successfully activated the virtual environment.
+- Installed groq, python-dotenv, streamlit and pandas.
+
+My operating system is Windows.
+
+
+
+My project location is:\
+[project root]
+
+
+
+The existing folder structure is:
+
+
+
+DailyBrew-Internship/
+
+- venv/
+- part-b-brew-buddy/
+  - kb/
+  - eval/
+- part-c-order-tracking/
+  - data/
+- ai-logs/
+
+## Proposed Technology Stack
+
+- Python
+- Groq API
+- Python-dotenv
+- JSON knowledge base
+- Keyword-based retrieval
+- Pandas
+- CSV
+- SQLite
+- Streamlit
+- Git and GitHub
+
+## Development Instructions
+
+- Work on one task at a time.
+- Do not complete the entire assignment in one go.
+- Use beginner-friendly Python code.
+- Explain what you are doing and why.
+- Preserve the original starter code and sample data provided in the assignment.
+- Use the existing venv Python interpreter.
+- Do not recreate the virtual environment or reinstall packages unnecessarily.
+- Never hard-code or expose API keys.
+- Never fabricate evaluation results.
+- Test every implemented feature.
+- Explain actual errors, assumptions and limitations.
+- Do not commit or push to GitHub without my permission.
+- Wait for my approval before starting the next development task.
+
+## Current Task: Project Inspection
+
+For now, only inspect the existing workspace.
+
+1. Read and understand the assignment PDF.
+2. Inspect the existing project folder structure.
+3. Verify Python using venv/Scripts/python.exe.
+4. Verify the installed dependencies.
+5. Explain your understanding of Part B and Part C.
+6. Provide a step-by-step implementation roadmap.
+7. Identify any missing configuration files.
+
+If the assignment PDF is inaccessible, tell me before proceeding.
+
+
+
+Do not create, modify or delete any files yet.
+
+
+
+This is a read-only inspection task. Stop after reporting your findings and wait for my next prompt.
+
+[2026-12-13T13:23:11.543Z | source line 17 | assistant]
+I’ll use the PDF skill to read the assignment first. Then I’ll inspect the workspace and verify the existing virtual environment without changing any files.
+
+[2026-12-13T13:24:07.647Z | source line 65 | assistant]
+I’ve read all seven pages. Part B requires a measured comparison against the supplied baseline, and Part C uses the supplied CSV samples. I’ll now check which project files and dependencies are already in place.
+
+[2026-12-13T13:24:50.481Z | source line 78 | assistant]
+The read-only inspection is complete. I read all seven pages of the assignment, confirmed the workspace layout, and verified that your existing virtual environment runs Python 3.11.9. The selected scope is **Part B and Part C**. No files were created, modified, or deleted.
+
+Assignment source: :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+## Workspace and environment
+
+```text
+DailyBrew-Internship/
+├── venv/
+├── part-b-brew-buddy/
+│   ├── kb/
+│   └── eval/
+├── part-c-order-tracking/
+│   └── data/
+└── ai-logs/
+```
+
+The three project folders contain zero files, including hidden files. The starter code, knowledge-base entries, and sample CSV rows are currently available in the PDF. Git is installed, and the project folder has not been initialized as a Git repository.
+
+I invoked `venv\Scripts\python.exe` directly and confirmed that it uses the virtual environment. All four packages imported successfully, and `pip check` reported **no broken requirements**.
+
+| Component | Verified version |
+|---|---:|
+| Python | 3.11.9 |
+| pip | 24.0 |
+| `groq` | 1.7.0 |
+| `python-dotenv` | 1.2.4 |
+| `streamlit` | 1.68.0 |
+| `pandas` | 3.1.2 |
+| SQLite, through Python’s `sqlite3` | 3.45.1 |
+
+No Groq API request was made, so credentials and live model access remain unverified.
+
+## What the assignment requires
+
+**Part B — Brew Buddy.** Preserve the supplied baseline, which sends the entire knowledge base with each question, and fill in its provider function. Start with the five supplied knowledge-base entries and add 10–15 realistic entries. Write 15 evaluation questions with one line per question defining a good answer. The set must cover medical questions, an off-topic question, an angry customer, two Hinglish questions, and a question the knowledge base cannot answer. Run the baseline and an optimized version on the same questions. Report average input and output tokens, estimated cost in rupees per 1,000 questions, average latency, and good answers out of 15. Show the cost formula and judge the actual answers against the written expectations.
+
+**Part C — Order tracking.** Preserve the four order rows and two ticket rows from the PDF, then use a script to grow the order CSV to about 1,000 rows. Search by phone, order ID, or airway bill number (AWB). Each search should show **all orders for the matched customer**, newest first. For each open ticket, show the customer’s latest order and an editable reply based on its status. Flag shipments older than seven days that remain undelivered and customers with multiple open tickets. The README must explain how search would work at 100,000 orders. SQLite is an optional bonus that fits your proposed stack.
+
+**Submission.** The PDF calls for a GitHub repository link, a walkthrough of at most five minutes, and AI session logs. The repository needs a root `AGENTS.md` or `CLAUDE.md`, an `AI_NOTES.md` with three real AI mistakes or suboptimal choices and how you caught and fixed them, and one decision you made against AI advice. The `README.md` should cover setup in under five minutes, results, and what you would do with another week.
+
+## Missing files
+
+| Files | Purpose |
+|---|---|
+| `.env.example` | Required by the assignment. Documents the Groq setting with a placeholder. |
+| `.env` | Local configuration for live Groq calls if you load the key from a file. |
+| `.gitignore` | Proposed project setup to exclude `.env`, `venv/`, and Python caches. |
+| `requirements.txt` | Proposed dependency list so a reviewer can reproduce the setup. |
+| `AGENTS.md` or `CLAUDE.md` | Required root file for your AI working instructions. |
+
+The baseline, knowledge-base JSON, evaluation files, CSVs, application code, submission notes, and session log exports are also still to be added. Your installed dependencies are already in place.
+
+## Implementation roadmap
+
+Each numbered step is a separate development task. We’ll verify it before moving on with your approval.
+
+1. **Set up configuration and instructions.** Add the root project files and agree on how to load the Groq key locally. Verify that the expected variable can be loaded without printing its value.
+2. **Build the Part B baseline.** Copy the starter, preserve the five supplied entries, add the extra entries, and connect the Groq provider. Run a smoke test and confirm that the provider response includes token counts.
+3. **Define the evaluation.** Write the 15 questions and expected answers before comparing outputs. Check coverage and confirm that every question has an answer criterion.
+4. **Add keyword retrieval.** Send the two or three most relevant entries with each question. Check which entries are selected for ordinary questions, Hinglish, and questions with no useful match. Use the same Groq model in both versions so the comparison isolates retrieval.
+5. **Measure and score Part B.** Run both versions, save their actual results, and score each answer against the written criteria. Calculate estimated costs using the model’s input and output prices and document the calculation.
+6. **Prepare the Part C data and search.** Copy the sample rows, generate the larger CSV, and load it into SQLite. Verify all three search paths, including that looking up one of Asha’s orders returns both of her orders.
+7. **Build and test the support interface.** Add editable reply drafts and both flags in Streamlit. The sample has `created_at` but no shipment timestamp. A proposed approach is to keep the original sample CSV intact, record a separate `shipped_at` where known, and treat missing shipment dates as unknown. Test the seven-day boundary and multiple-ticket behavior.
+8. **Verify the submission materials.** Follow the README from a clean setup, record the actual evaluation and AI notes, and prepare the walkthrough. Git commits and GitHub publishing require your permission.
+
+I’ll stop here and wait for your next prompt.
+
+[2026-12-13T13:27:19.808Z | source line 85 | user]
+# Task 1: Project Configuration and Development Instructions
+
+I have reviewed your inspection report and implementation roadmap. I approve the proposed approach.
+
+
+
+Now complete Step 1 only: project configuration and development instructions.
+
+## 1. Create AGENTS.md
+
+Create AGENTS.md in the project root containing:
+
+- Project overview and objectives.
+- Part B and Part C requirements from the assignment PDF.
+- Selected technology stack.
+- Existing project structure.
+- Instructions for using the existing Python virtual environment.
+- Beginner-friendly coding conventions.
+- Security and API key handling rules.
+- Testing and verification requirements.
+- Instructions to preserve the original starter code and sample data.
+- Instructions to never fabricate evaluation results.
+- Instructions to work on one approved development task at a time.
+- Instructions to explain important code and technical decisions.
+- Instructions to report errors, assumptions and limitations honestly.
+
+## 2. Create .gitignore
+
+Exclude the following:
+
+- venv/
+- **pycache**/
+- \*.pyc
+- .env
+- .streamlit/secrets.toml
+- Unnecessary Python-generated cache files
+
+Do not exclude .env.example, evaluation results or required AI session logs.
+
+## 3. Create .env.example
+
+Add:
+
+
+
+GROQ_API_KEY=your_api_key_here
+
+
+
+Use a placeholder only. Never include a real API key.
+
+
+
+Explain how I can create and configure the actual .env file locally later.
+
+## 4. Create requirements.txt
+
+Use the existing virtual environment's Python interpreter to inspect the installed versions of:
+
+- groq
+- python-dotenv
+- streamlit
+- pandas
+
+Record their actual versions in requirements.txt using UTF-8 encoding.
+
+
+
+Do not reinstall or upgrade packages unnecessarily.
+
+## 5. Create AI_NOTES.md
+
+Create a structured template containing:
+
+- AI Mistake 1
+- AI Mistake 2
+- AI Mistake 3
+- My Independent Decision
+
+For each mistake, provide empty sections for:
+
+- Original AI suggestion
+- Problem identified
+- How I identified the problem
+- Correction
+- Verification
+
+Do not invent mistakes or independent decisions. We will document actual examples during development.
+
+## 6. Create README.md
+
+Create an initial professional README containing:
+
+- Project title
+- Project overview
+- Part B objectives
+- Part C objectives
+- Technology stack
+- Project structure
+- Environment setup instructions
+- Current development status
+
+Leave final execution instructions, evaluation results and future improvements pending until implementation is complete.
+
+## Verification
+
+After creating these files:
+
+- Verify the resulting project structure.
+- Confirm that requirements.txt contains actual installed package versions.
+- Verify that .gitignore protects secret files.
+- Confirm that no real API keys are included in generated files.
+- Check that the original folders and virtual environment remain unchanged.
+
+## Restrictions
+
+- Do not implement the knowledge base yet.
+- Do not implement the baseline chatbot yet.
+- Do not make any Groq API calls.
+- Do not implement Part C yet.
+- Do not recreate the virtual environment.
+- Do not commit or push anything to GitHub.
+- Do not overwrite existing useful files without reviewing them.
+
+## Final Report
+
+Explain in beginner-friendly language:
+
+1. Which files you created or modified.
+2. The purpose of each file.
+3. Important content inside each file.
+4. Commands executed.
+5. Actual verification results.
+6. Any errors, assumptions or remaining issues.
+
+Stop after completing Task 1 and wait for my approval before proceeding.
+
+[2026-12-13T13:27:22.328Z | source line 88 | assistant]
+I’ll check the six target files and read the package versions from your existing virtual environment before writing the configuration and documentation.
+
+[2026-12-13T13:29:19.606Z | source line 126 | assistant]
+Task 1 is complete. I created six files in the project root. Part B and Part C implementation are still pending.
+
+| File | What it contains |
+|---|---|
+| [AGENTS.md](<[project root]/AGENTS.md>) | The assignment requirements, selected stack, and development rules. It explains how to use the existing virtual environment, preserve the starter code and sample data, test features, report actual results, and work on one approved task at a time. |
+| [.gitignore](<[project root]/.gitignore>) | Rules for the virtual environment, Python caches, `.env`, and Streamlit secrets in both the root and subprojects. |
+| [.env.example](<[project root]/.env.example>) | The placeholder `GROQ_API_KEY=your_api_key_here`. |
+| [requirements.txt](<[project root]/requirements.txt>) | Four verified versions in UTF-8: `groq==1.7.0`, `python-dotenv==1.2.4`, `streamlit==1.68.0`, and `pandas==3.1.2`. |
+| [AI_NOTES.md](<[project root]/AI_NOTES.md>) | Empty sections for three AI mistakes and one independent decision, ready to fill with real examples during development. |
+| [README.md](<[project root]/README.md>) | The project overview, both parts’ objectives, folder layout, environment setup, and current status. Application run instructions, evaluation results, and future improvements are pending. |
+
+**Verification.** I used `venv\Scripts\python.exe` to read the installed package versions and ran `pip check`, which reported `No broken requirements found`. I used `git check-ignore` in a temporary repository to verify 11 ignored paths and four paths that Git should keep visible, including `.env.example`, evaluation results, and AI session logs. The check caught a rule that only covered root-level Streamlit secrets. I updated it and verified both root and nested paths. PowerShell folder listings and `Get-FileHash` confirmed the original folder structure and matching hashes for `python.exe` and `pyvenv.cfg`.
+
+**Groq setup later.** When you’re ready and there’s no existing `.env`, run this from the project root:
+
+```powershell
+Copy-Item -LiteralPath '.env.example' -Destination '.env'
+```
+
+Open `.env` locally and replace `your_api_key_here` with your key. Keep the placeholder in `.env.example`. No `.env` or real API key was added, no Groq calls were made, and nothing was committed or pushed.
+
+I’ll wait for your approval before starting Task 2.
+
+[2026-12-13T13:36:11.090Z | source line 133 | user]
+# Task 2: Part B – Knowledge Base Creation
+
+I have reviewed Task 1 and approve the project configuration.
+
+
+
+Read AGENTS.md and refer to the original assignment PDF before proceeding.
+
+
+
+Instead of implementing the entire baseline chatbot immediately, I want to divide Part B into smaller development tasks so I can understand each component properly.
+
+
+
+For this task, implement only Part B, Step 1: Knowledge Base Creation.
+
+## Objective
+
+Create a structured knowledge base for the Brew Buddy AI assistant using JSON.
+
+## File 1: Knowledge Base
+
+Create:
+
+
+
+part-b-brew-buddy/kb/knowledge_base.json
+
+
+
+Use a JSON array containing objects with the following fields:
+
+- id
+- topic
+- text
+
+Preserve the following five original entries exactly as provided in the assignment:
+
+### kb-001 — storage
+
+Keep Daily Brew cold brew refrigerated at 2–6°C. Once opened, finish within 7 days. Store coffee beans in an airtight container away from sunlight; use within 4 weeks of opening.
+
+### kb-002 — brewing
+
+For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.
+
+### kb-003 — health-safety
+
+Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, advise the customer to consult their doctor. Never give medical advice.
+
+### kb-004 — orders
+
+Orders ship in 1–2 business days. Delivery takes 3–7 business days depending on pin code. For order status, ask for the order number and hand over to the support team.
+
+### kb-005 — caffeine
+
+One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.
+
+## Additional Knowledge Entries
+
+Add 15 realistic entries with IDs kb-006 through kb-020.
+
+
+
+Cover the following categories:
+
+- Brewing methods
+- Coffee preparation
+- Storage instructions
+- Caffeine information
+- Product information
+- Offers and discounts
+- Shipping and delivery
+- Order-related customer support
+
+The final knowledge base must contain exactly 20 entries.
+
+## Data Quality Requirements
+
+- All IDs must be unique.
+- All entries must contain id, topic and text.
+- All fields must be non-empty strings.
+- Additional entries must not contradict the five original entries.
+- Avoid unsupported medical claims.
+- Do not invent live order information.
+- Do not introduce conflicting prices, offers or policies.
+- Clearly document that entries kb-006 through kb-020 are fictional brand information created for this assignment.
+- Keep only knowledge base data files inside the kb folder because the original baseline reads every file in that folder.
+
+## File 2: Validation Script
+
+Create:
+
+
+
+part-b-brew-buddy/validate_kb.py
+
+
+
+Use beginner-friendly Python and built-in libraries.
+
+
+
+The script must:
+
+1. Read the JSON knowledge base.
+2. Verify that it contains exactly 20 entries.
+3. Check that all required fields exist.
+4. Check that all fields contain non-empty strings.
+5. Check for duplicate IDs.
+6. Verify the expected ID range from kb-001 to kb-020.
+7. Print a clear success or failure message.
+8. Return a nonzero exit code if validation fails.
+
+Use file paths relative to the script location so validation works regardless of the terminal's current working directory.
+
+## Testing
+
+Use the existing virtual environment to execute the validation script.
+
+
+
+Report the actual terminal output.
+
+
+
+Verify that the five original entries match the assignment PDF.
+
+## Documentation
+
+Update README.md with a short knowledge base section explaining:
+
+- Where the knowledge base is stored.
+- The JSON structure.
+- Which entries came from the assignment.
+- Which entries are fictional additions.
+- How to run the validation script.
+
+## Restrictions
+
+- Do not implement baseline.py yet.
+- Do not implement retrieval yet.
+- Do not integrate the Groq API yet.
+- Do not create or request an actual API key.
+- Do not implement Part C.
+- Do not reinstall dependencies.
+- Do not commit or push anything to GitHub.
+- Do not fabricate test results.
+
+## Final Report
+
+Explain in beginner-friendly language:
+
+1. Which files were created or modified.
+2. Why JSON was selected.
+3. The purpose of each field.
+4. How the validation script works, line by line.
+5. Actual validation results.
+6. Any assumptions, limitations or potential issues.
+
+Stop after completing Task 2 and wait for my approval.
+
+[2026-12-13T13:36:13.237Z | source line 136 | assistant]
+I’ll reread `AGENTS.md` and use the PDF skill to check the five supplied entries before writing the knowledge base and validator.
+
+[2026-12-13T13:37:48.372Z | source line 163 | assistant]
+Task 2 is complete. The knowledge base contains exactly 20 entries. I compared the first five IDs, topics, and texts with the assignment PDF, ignoring only the PDF’s visual line breaks. All five matched. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+## Files changed
+
+- [knowledge_base.json](<[project root]/part-b-brew-buddy/kb/knowledge_base.json>) contains the five original entries and 15 fictional additions covering all eight requested categories. It is the only file in `kb/`.
+- [validate_kb.py](<[project root]/part-b-brew-buddy/validate_kb.py>) checks the file using Python’s built-in libraries.
+- [README.md](<[project root]/README.md>) documents the data format, the source of each group of entries, and how to run the validator.
+
+JSON is readable in a text editor and Python can load it with the built-in `json` module. Each entry has three fields:
+
+| Field | Purpose |
+|---|---|
+| `id` | Gives the entry a unique reference, such as `kb-001`. |
+| `topic` | Groups related information, such as `storage` or `orders`. |
+| `text` | Holds the information Brew Buddy can use in an answer. |
+
+## How the validator works
+
+| Lines | What happens |
+|---|---|
+| 1, 3–4 | The first line describes the script. The imports provide JSON parsing and file-path handling. |
+| 7–9 | `__file__` identifies the script, so the validator can locate `kb/knowledge_base.json` even when the terminal is open in another directory. The next two lines define the entry count and required fields. |
+| 12–17 | `main()` opens the file as UTF-8 and parses its JSON. A missing file, unreadable text, or invalid JSON produces an error message and returns `1`. |
+| 19–25 | The script checks that the parsed JSON is a list with exactly 20 entries. |
+| 27–36 | It creates a set to track IDs, then checks that every entry is an object with all three required fields. Entry numbering starts at 1 so error messages are easy to follow. |
+| 38–41 | It checks every field value. `.strip()` removes surrounding whitespace for the check, so a string containing only spaces fails too. |
+| 43–47 | It checks whether the ID is already in the set. A repeated ID produces an error. Each new ID is added to the set. |
+| 49–54 | `:03d` formats numbers as `001`, `002`, and so on. The script compares the expected IDs with the IDs it found and reports missing or unexpected values. |
+| 56–61 | A valid file prints success and returns `0`. `SystemExit` passes the return value back to PowerShell as the exit code when the file is run directly. |
+
+## Actual verification
+
+I ran this from the project root with the existing virtual environment:
+
+```powershell
+& '.\venv\Scripts\python.exe' -B '.\part-b-brew-buddy\validate_kb.py'
+```
+
+The terminal printed:
+
+```text
+Validation passed: 20 entries with unique IDs from kb-001 to kb-020.
+```
+
+The script also passed from a different working directory with exit code `0`. Ten failure cases tested on temporary copies returned exit code `1`, including missing and malformed files, missing fields, blank and non-string values, duplicate IDs, and an out-of-range ID.
+
+The validator checks structure, field values, and IDs. I checked the original wording separately against the PDF and reviewed the fictional additions for consistency. The offer entries describe how to use or troubleshoot a promo code without naming an active promotion, and the order entries direct customers to support for order-specific details.
+
+I’ll wait for your approval before starting the next task.
+
+[2026-12-13T13:44:22.777Z | source line 170 | user]
+get one file in that describe that what will you do after i give promt
+
+[2026-12-13T13:44:25.384Z | source line 176 | assistant]
+I’ll create one Markdown file that explains what I’ll do after each approved prompt and outlines the remaining project tasks.
+
+[2026-12-13T13:44:46.374Z | source line 189 | assistant]
+I created [DEVELOPMENT_ROADMAP.md](<[project root]/DEVELOPMENT_ROADMAP.md>). It explains how I’ll handle each approved prompt, what I’ll do for the proposed Part B baseline task, and the order of the remaining tasks. It also includes a ready-to-use prompt for Task 3.
+
+I’ll wait for your approval before starting the baseline.
+
+[2026-12-13T13:45:46.217Z | source line 196 | user]
+delete this file
+
+[2026-12-13T13:45:48.234Z | source line 199 | assistant]
+I’ll delete `DEVELOPMENT_ROADMAP.md` and verify it’s gone.
+
+[2026-12-13T13:45:53.476Z | source line 206 | assistant]
+Deleted `DEVELOPMENT_ROADMAP.md` and verified it’s gone.
+
+[2026-12-13T13:49:12.190Z | source line 213 | user]
+\# Task 3: Part B – Groq API Integration\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+Read AGENTS.md and the original Tech Intern Take-home Assignment PDF before proceeding.\
+\
+\## Previous Progress\
+\
+\- Python 3.11.9 environment is configured.\
+\- Required dependencies are installed.\
+\- Project configuration files have been created.\
+\- The knowledge base should contain 20 JSON entries.\
+\- A knowledge base validation script has been created.\
+\
+Verify the knowledge base validation before proceeding. If validation fails, stop and report the issue.\
+\
+\## Objective\
+\
+Implement a simple, reusable Groq API integration that will later be used by both the baseline and improved Brew Buddy chatbot.\
+\
+For this task, focus only on connecting Python to Groq and verifying the API response.\
+\
+\## 1. Environment Configuration\
+\
+\- Use python-dotenv to load environment variables.\
+\- Load the .env file from the project root using a reliable file path.\
+\- Read GROQ_API_KEY securely.\
+\- Never hard-code, print, log or expose the actual API key.\
+\- Do not read the secret value into the conversation or terminal output.\
+\- If the API key is missing or contains the example placeholder, provide a clear error message.\
+\- Update .env.example with a GROQ_MODEL placeholder if required.\
+\- Verify that .env remains excluded by .gitignore.\
+\
+\## 2. Model Selection\
+\
+Select a currently available Groq chat model suitable for customer support questions.\
+\
+Before selecting it:\
+\
+\- Verify that the model is currently supported by Groq.\
+\- Prefer an affordable model suitable for the assignment budget.\
+\- Identify its official input and output token pricing.\
+\- Document the model ID and pricing source.\
+\- Explain why you selected this model.\
+\
+Use the same model for both the baseline and improved chatbot later so that we can fairly measure the effect of retrieval.\
+\
+Do not guess model availability or pricing. If you cannot verify these details, report the limitation.\
+\
+Make the model configurable using GROQ_MODEL in the environment configuration.\
+\
+\## 3. Create the API Integration File\
+\
+Create:\
+\
+part-b-brew-buddy/llm_client.py\
+\
+Implement a reusable function:\
+\
+call_llm(system, user)\
+\
+The function must:\
+\
+1\. Accept a system prompt and a user question.\
+2\. Connect to Groq using the official Python SDK.\
+3\. Send the system and user messages to the configured model.\
+4\. Extract the generated answer.\
+5\. Extract actual input token usage from the provider response.\
+6\. Extract actual output token usage from the provider response.\
+7\. Return exactly:\
+\
+&#x20;  (answer_text, input_tokens, output_tokens)\
+\
+This return format is required by the original baseline code in the assignment.\
+\
+Use consistent model settings so both chatbot versions can be compared fairly.\
+\
+Handle common errors clearly:\
+\
+\- Missing API key\
+\- Invalid API key\
+\- Invalid or unavailable model\
+\- Rate limit errors\
+\- Network connection errors\
+\- Missing token usage information\
+\
+Do not fabricate token counts or silently return zero when usage information is unavailable.\
+\
+Keep the implementation simple and beginner-friendly.\
+\
+\## 4. Create an API Test Script\
+\
+Create:\
+\
+part-b-brew-buddy/test_groq.py\
+\
+The script should import call_llm from llm_client.py and send one simple test request.\
+\
+Example system prompt:\
+\
+You are Brew Buddy, a friendly coffee assistant. Answer using the provided information only. Daily Brew cold brew must be refrigerated at 2–6°C and consumed within 7 days of opening.\
+\
+Example user question:\
+\
+How long does cold brew last after opening?\
+\
+Display:\
+\
+\- Model name\
+\- Generated answer\
+\- Actual input tokens\
+\- Actual output tokens\
+\- Total tokens\
+\- Response latency in seconds\
+\
+Never display the API key.\
+\
+Use the existing virtual environment to execute the script.\
+\
+If the API key has not been configured, explain how I can configure it manually and stop before making an API request.\
+\
+Ask for my approval before making the live test API call.\
+\
+\## 5. Documentation\
+\
+Update README.md with:\
+\
+\- Purpose of the Groq API integration.\
+\- How to generate a Groq API key.\
+\- How to configure .env locally.\
+\- Selected model and reason for selection.\
+\- Verified model pricing and source, if available.\
+\- How to execute the API test script.\
+\- Explanation of input tokens, output tokens and latency.\
+\
+\## Restrictions\
+\
+\- Do not implement baseline.py yet.\
+\- Do not implement improved.py yet.\
+\- Do not implement retrieval yet.\
+\- Do not create the 15 evaluation questions yet.\
+\- Do not implement Part C.\
+\- Do not reinstall dependencies unnecessarily.\
+\- Do not modify the knowledge base unless I approve a correction.\
+\- Do not expose API keys.\
+\- Do not fabricate API responses, token counts, pricing or latency.\
+\- Do not commit or push anything to GitHub.\
+\
+\## Final Report\
+\
+After completing this task, explain:\
+\
+1\. Files created or modified.\
+2\. Purpose of each file.\
+3\. How the Groq API works.\
+4\. How environment variables work.\
+5\. The llm_client.py code line by line.\
+6\. The test_groq.py code line by line.\
+7\. Selected model and the reason for selecting it.\
+8\. Actual test results, if the live API test was approved and executed.\
+9\. Any errors, assumptions or limitations.\
+\
+Explain everything in simple language suitable for someone with basic Python knowledge.\
+\
+Stop after completing Task 3 and wait for my approval.
+
+[2026-12-13T13:49:14.497Z | source line 216 | assistant]
+I’ll verify the knowledge base and reread the project instructions and assignment first. Then I’ll check Groq’s official model list and pricing. The live smoke test requires your approval.
+
+[2026-12-13T13:50:29.894Z | source line 255 | assistant]
+The knowledge base passed validation. Groq lists GPT-OSS 20B as a production model with published token pricing. I’ve wired it into the client and will now test request formatting and error handling with a simulated connection.
+
+[2026-12-13T13:51:32.783Z | source line 271 | assistant]
+The Groq integration is implemented and verified offline. The knowledge base still passes validation with 20 entries. **The live test is pending a replacement API key and your approval.**
+
+**Credential exposure.** I printed `.env.example` during inspection, and it contained what appeared to be a real Groq key. I replaced it with the placeholder. Treat the exposed key as compromised and revoke it in Groq. Create a replacement and store it only in the project’s local `.env`. [Groq API Keys](https://console.groq.com/keys)
+
+## Files changed
+
+| File | Purpose |
+|---|---|
+| [llm_client.py](<[project root]/part-b-brew-buddy/llm_client.py>) | Shared `call_llm(system, user)` function. It sends the prompts through Groq’s Python SDK and returns `(answer_text, input_tokens, output_tokens)`. |
+| [test_groq.py](<[project root]/part-b-brew-buddy/test_groq.py>) | Checks configuration offline with `--check-config`. In live mode, it sends one coffee question and displays the model, answer, token counts, and elapsed time. |
+| [.env.example](<[project root]/.env.example>) | Contains the key placeholder and the default `GROQ_MODEL` value. |
+| [README.md](<[project root]/README.md>) | Documents credential setup, model selection and pricing, test commands, and how to interpret tokens and latency. |
+
+## Model and configuration
+
+I selected **`openai/gpt-oss-20b`** for short answers grounded in the knowledge base. Groq lists it as a production chat model and publishes prices of **US$0.17 per million input tokens** and **US$0.36 per million output tokens**. Those rates fit the assignment budget. Answer quality will be measured later. Both chatbot versions should use the same model and generation settings so the comparison measures the effect of retrieval. [Groq supported models and pricing](https://console.groq.com/docs/models)
+
+Environment variables are settings Python reads while it runs. `python-dotenv` loads them from the project-root `.env`. A setting already present in PowerShell takes precedence. `GROQ_API_KEY` authenticates the request, and `GROQ_MODEL` selects the model. Groq receives the system instructions and the customer question and returns the generated answer plus usage counts. Input tokens measure the prompt as processed by Groq. Output tokens measure the completion and can include reasoning tokens. [Groq quickstart](https://console.groq.com/docs/quickstart)
+
+## Code walkthrough
+
+**`llm_client.py`**
+
+| Lines | What they do |
+|---|---|
+| 1–11 | Import the SDK and configuration tools, build the `.env` path from the script’s location, and define the default model. |
+| 14–25 | Define an error type safe to display. Load the settings, reject a missing or placeholder key, and choose the configured model or default. |
+| 28–47 | Open the SDK client, send the system and user messages, and close the client afterward. The request uses a 30-second timeout, zero automatic retries, temperature zero, and a 1,024-token completion limit. |
+| 48–61 | Turn authentication, rate-limit, connection, model-access, and other SDK failures into readable messages without displaying the original error payload. |
+| 63–73 | Check that Groq returned both token counts and a usable answer. Return the answer and the two provider counts in the format the assignment requires. |
+
+**`test_groq.py`**
+
+| Lines | What they do |
+|---|---|
+| 1–15 | Import the argument parser, timer, and client functions. Define the coffee facts and the test question. |
+| 18–27 | Read `--check-config` and check the local settings. With that flag, exit before sending a request. |
+| 29–34 | In live mode, start the timer, call Groq once, and measure the elapsed time. A client error prints a readable message and exits with code `1`. |
+| 36–46 | Print the model and answer, add the two token counts for the total, and display elapsed seconds. Pass the exit code back to PowerShell. |
+
+## Actual verification
+
+I ran the offline configuration check with your existing virtual environment:
+
+```powershell
+& '.\venv\Scripts\python.exe' -B '.\part-b-brew-buddy\test_groq.py' --check-config
+```
+
+It exited with code `1` and printed:
+
+```text
+Groq test failed: Set GROQ_API_KEY in the project's .env file using your Groq key.
+```
+
+A simulated HTTP connection verified the outgoing messages, model override, request settings, and exact return tuple. It also passed seven API or response failure checks, plus the missing-key and placeholder-key checks. The first temporary Git check failed because of an inherited Git configuration variable. After isolating that check, Git confirmed that `.env` is ignored and `.env.example` stays shareable.
+
+No live request was sent, so there is no live answer, token count, or latency to report. If `.env` does not already exist, copy `.env.example` to `.env` and replace the placeholder locally with your new key. Once it’s configured, please confirm whether you approve one live smoke-test request.
+
+[2026-12-13T14:00:49.305Z | source line 278 | user]
+# Task 3.1: Live Groq API Testing
+
+I have manually configured the local .env file.
+
+
+
+I executed the following command in my VS Code terminal:
+
+
+
+.\venv\Scripts\python.exe .\part-b-brew-buddy\test_groq.py --check-config
+
+
+
+Actual output:
+
+
+
+Configuration check passed. Model: openai/gpt-oss-20b. No API request sent.
+
+
+
+The offline configuration check has passed successfully.
+
+
+
+I now approve one live Groq API test request.
+
+## Your Tasks
+
+1. Read AGENTS.md and review the existing llm_client.py and test_groq.py implementation.
+2. Verify that .env is protected by .gitignore and .env.example contains only a placeholder API key.
+3. Execute the existing test script using:
+
+   .\venv\Scripts\python.exe .\part-b-brew-buddy\test_groq.py
+4. Send only one test question:
+
+   "How long does cold brew last after opening?"
+5. Report the actual results:
+   - Model ID
+   - Customer question
+   - Generated answer
+   - Input tokens
+   - Output tokens
+   - Total tokens
+   - Response latency in seconds
+   - API request status
+6. Verify whether the generated answer matches the original knowledge base information.
+7. Update README.md with the actual API connection verification status.
+
+## Security Instructions
+
+- Never print or expose my API key.
+- Never display the contents of .env.
+- Do not fabricate API responses or token counts.
+- If the request fails, explain the error before attempting another request.
+
+## Restrictions
+
+- Do not implement the baseline chatbot yet.
+- Do not implement keyword retrieval yet.
+- Do not modify the knowledge base.
+- Do not implement Part C.
+- Do not commit or push anything to GitHub.
+
+Explain the test results and important technical concepts in beginner-friendly language.
+
+
+
+Stop after completing the live API test and wait for my approval.
+
+[2026-12-13T14:00:51.767Z | source line 281 | assistant]
+I’ll review the existing script and check the credential safeguards without displaying `.env`. Then I’ll send the one approved request and compare the answer with the knowledge base.
+
+[2026-12-13T14:01:42.530Z | source line 302 | assistant]
+The single approved Groq API request succeeded. The test script exited with code `0`.
+
+**Customer question:** How long does cold brew last after opening?
+
+**Groq’s answer:**
+
+> Cold brew is best kept in the fridge (2–6 °C) and should be finished within **7 days of opening**.
+
+| Metric | Actual result |
+|---|---:|
+| Model ID | `openai/gpt-oss-20b` |
+| API request status | Successful |
+| Input tokens | 122 |
+| Output tokens | 92 |
+| Total tokens | 214 |
+| Response latency | 1.09 seconds |
+
+The answer matches knowledge-base entry `kb-001` on both the refrigeration temperature and the seven-day limit. Groq reported the input and output token counts. The script added them for the total and measured the elapsed time around the call, including local client setup and the network round trip.
+
+I verified that Git ignores `.env` and that `.env.example` contains a placeholder API key. I updated [README.md](<[project root]/README.md>) with the verified connection status and results.
+
+I’ll wait for your approval before starting the next task.
+
+[2026-12-13T14:03:39.821Z | source line 309 | user]
+# Files pasted by the user:
+
+## "# Task 4: Part B – Baseline Chatbot Implementation Continue working on the Dail…": [local home]\.codex/attachments/f8a155a0-3f01-436f-96c5-b5ae0d990a12/Pasted text.txt
+
+Pasted text contains the user's request.
+
+## My request:
+
+[2026-12-13T14:03:42.190Z | source line 312 | assistant]
+I’ll read the pasted Task 4 instructions and check the existing Part B files before making changes.
+
+[2026-12-13T14:03:57.683Z | source line 327 | assistant]
+The knowledge-base validator passed, and the previous live Groq test succeeded. I’ve located the original starter code. I’ll preserve its full-knowledge-base prompt and result format, then verify the baseline offline before asking for approval for the three live questions.
+
+[2026-12-13T14:05:03.902Z | source line 343 | assistant]
+The baseline is implemented and passed offline verification. The previous Groq connection test succeeded, and no new live requests were sent.
+
+I created [baseline.py](<[project root]/part-b-brew-buddy/baseline.py>) and updated the [README](<[project root]/README.md>). The baseline preserves the assignment’s system prompt, reads the knowledge-base files in filename order, and sends all 20 entries with every question. It reuses `llm_client.call_llm()` for answers and provider-reported token counts. It uses `time.perf_counter()` to measure elapsed time and keeps the original `answer(question)` result fields. :codex-file-citation{path="[local home]/Downloads/Tech Intern Take-home Assignment.pdf" purpose="source"}
+
+From the project root, run the interactive baseline with the command below. Each non-empty question sends a live request. Type `exit` to quit.
+
+```powershell
+& '.\venv\Scripts\python.exe' '.\part-b-brew-buddy\baseline.py'
+```
+
+**Offline checks passed.** The knowledge-base validator confirmed 20 entries. Two different questions produced the same complete knowledge-base text in the system prompt. Python compiled the file, importing it triggered neither terminal input nor an API call, and the CLI worked from another directory. I also checked missing files, invalid JSON, blank questions, provider errors, and batch mode using temporary files and simulated responses.
+
+Do you approve **one live request for each of these three questions**?
+
+1. How much caffeine is in a bottle of Daily Brew cold brew?
+2. How should I store coffee beans after opening?
+3. How long does delivery take?

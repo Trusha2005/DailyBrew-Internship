@@ -1,0 +1,3783 @@
+Daily Brew | Codex Desktop transcript excerpts
+06-orders-tickets-and-alerts
+Visible user and assistant messages in source order. Local paths and sensitive values may be redacted. Referenced attachments are outside this text export.
+
+[2026-12-14T09:29:58.429Z | source line 3406 | user]
+\# Task 12 – Premium Admin Order Management Dashboard\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are implementing Part C – Order Tracking and Customer Support System.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy.\
+2\. Protected Admin Portal – Admin Studio.\
+\
+Technology stack:\
+\
+\- React\
+\- Vite\
+\- Tailwind CSS\
+\- JavaScript and JSX\
+\- Lucide React\
+\- Framer Motion\
+\- Recharts\
+\- Axios\
+\- FastAPI\
+\- Python\
+\- SQLite\
+\
+Implement a complete, premium, responsive Order Management dashboard inside the protected Admin Studio.\
+\
+Preserve the approved coffee-themed design and all existing Part B functionality.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Task 10 and Task 11.\
+\- Review dataset_summary.json.\
+\- Review the SQLite database schema.\
+\- Review existing order search APIs.\
+\- Review order response models.\
+\- Review AdminLayout and AdminSidebar.\
+\- Review ProtectedRoute and authentication context.\
+\- Review existing Axios configuration.\
+\- Review existing reusable frontend components.\
+\- Review Performance Lab, Knowledge Library and Chatbot Playground designs.\
+\- Review frontend and backend tests.\
+\- Check current Git status.\
+\
+Run relevant existing validation and tests.\
+\
+Report incomplete previous tasks or missing API functionality.\
+\
+Do not assume previous tasks are complete without verification.\
+\
+\## 2. Main Objective\
+\
+Create a professional internal Order Management workspace where administrators can:\
+\
+\- View order statistics.\
+\- Search by customer phone number.\
+\- Search by order ID.\
+\- Search by AWB.\
+\- View complete customer order history.\
+\- Identify the customer's latest order.\
+\- View individual order details.\
+\- Filter and sort orders.\
+\- Navigate paginated results.\
+\- Export authorized order records.\
+\
+All information must come from actual protected backend APIs.\
+\
+Do not use mock data in the production interface.\
+\
+\## 3. Admin Sidebar Integration\
+\
+Extend the existing AdminSidebar.\
+\
+Preserve the existing AI Management section:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\
+Add a new section:\
+\
+CUSTOMER SUPPORT\
+\
+Navigation items:\
+\
+\- Order Management.\
+\- Support Tickets.\
+\- Alerts & Flags.\
+\
+Use appropriate Lucide React icons:\
+\
+\- PackageSearch.\
+\- MessagesSquare.\
+\- BellRing.\
+\
+Implement Order Management in this task.\
+\
+Support Tickets and Alerts & Flags may have clearly labeled upcoming placeholders or disabled navigation until their respective tasks.\
+\
+Do not present unfinished features as working.\
+\
+Preserve existing mobile sidebar, administrator profile and sign-out functionality.\
+\
+\## 4. Protected Route\
+\
+Add:\
+\
+/admin/orders\
+\
+Use the existing AdminLayout and ProtectedRoute.\
+\
+Requirements:\
+\
+\- Administrator authentication is required.\
+\- Unauthenticated visitors are redirected to administrator login.\
+\- Expired sessions are handled using existing authentication behavior.\
+\- Public Brew Buddy must not expose order information.\
+\- Do not add customer registration or login.\
+\
+\## 5. Premium Visual Design\
+\
+Maintain the existing Daily Brew design system.\
+\
+Use existing theme tokens where available.\
+\
+Preferred palette:\
+\
+\- Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Use the existing serif heading and clean body typography.\
+\
+Preserve visual consistency with Performance Lab and Knowledge Library.\
+\
+Design characteristics:\
+\
+\- Warm coffee-inspired colors.\
+\- Elegant typography.\
+\- Spacious layouts.\
+\- Rounded cards.\
+\- Subtle borders.\
+\- Restrained shadows.\
+\- Meaningful icons.\
+\- Smooth but subtle animations.\
+\- Professional dashboard appearance.\
+\
+Avoid excessive gradients, unnecessary animations and generic template styling.\
+\
+\## 6. Page Header\
+\
+Create an elegant page header.\
+\
+Eyebrow:\
+\
+EVERY ORDER TELLS A STORY\
+\
+Main heading:\
+\
+Order Management.\
+\
+Subtitle:\
+\
+Track every brew, from our doorstep to theirs.\
+\
+Include:\
+\
+\- Breadcrumb navigation.\
+\- Refresh action.\
+\- Actual backend connection or data-loading state.\
+\
+Do not display fake online indicators.\
+\
+\## 7. Order Overview Cards\
+\
+Create responsive KPI cards for:\
+\
+\- Total Orders.\
+\- Total Customers.\
+\- Delivered Orders.\
+\- Shipped Orders.\
+\- Packed Orders.\
+\- Returned Orders.\
+\- Total Order Value.\
+\- Average Order Value.\
+\
+Use the actual order summary API.\
+\
+Display values in appropriate formats.\
+\
+Use Indian rupee currency formatting.\
+\
+Do not label total order value as realized revenue.\
+\
+Use icons and concise supporting descriptions.\
+\
+Do not display invented growth percentages, trends or comparisons.\
+\
+Keep the overview compact and visually balanced.\
+\
+\## 8. Order Status Distribution\
+\
+Create a compact order status distribution visualization using Recharts.\
+\
+Display:\
+\
+\- Packed.\
+\- Shipped.\
+\- Delivered.\
+\- Returned.\
+\
+Use actual database counts.\
+\
+Include:\
+\
+\- Status labels.\
+\- Counts.\
+\- Percentages calculated from actual totals.\
+\- Accessible legend.\
+\- Meaningful empty state.\
+\
+Use colors consistently across the dashboard.\
+\
+Avoid unnecessary large charts that distract from order search.\
+\
+\## 9. Smart Order Search\
+\
+Create a prominent search section titled:\
+\
+Find an order.\
+\
+Supporting text:\
+\
+Find any order and view the customer's complete journey.\
+\
+Include a search-type selector:\
+\
+\- Auto detect.\
+\- Phone number.\
+\- Order ID.\
+\- AWB number.\
+\
+Include:\
+\
+\- Search input.\
+\- Search button.\
+\- Clear action.\
+\- Search icon.\
+\- Loading state.\
+\- Input validation.\
+\- Enter-key submission.\
+\
+Placeholder:\
+\
+Search phone number, order ID or AWB...\
+\
+Connect to the existing protected search API.\
+\
+Requirements:\
+\
+\- Trim whitespace.\
+\- Preserve phone numbers as strings.\
+\- Prevent duplicate requests.\
+\- Do not search automatically on every keystroke.\
+\- Do not send requests for empty inputs.\
+\- Handle not-found and ambiguous results.\
+\- Handle expired sessions.\
+\- Handle network failures.\
+\- Prevent stale responses from replacing newer search results.\
+\
+Do not implement frontend-only searching over the current paginated table.\
+\
+\## 10. Search Result Experience\
+\
+After a successful search, display a dedicated customer result panel.\
+\
+Include:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\- Customer initials avatar.\
+\- Total number of customer orders.\
+\- Total customer order value calculated from returned records.\
+\- Latest order.\
+\- Matched order, when applicable.\
+\- Complete customer order history.\
+\
+Clearly distinguish:\
+\
+\- Matched order.\
+\- Latest order.\
+\
+They may be different orders.\
+\
+Do not invent customer email, membership level, address or loyalty information.\
+\
+\## 11. Latest Order Highlight\
+\
+Create a visually distinctive latest-order card.\
+\
+Display:\
+\
+\- Order ID.\
+\- Order status.\
+\- Creation date.\
+\- Product details.\
+\- Order amount.\
+\- Courier.\
+\- AWB.\
+\- Shipment date.\
+\- Delivery date.\
+\
+Use actual returned values.\
+\
+Provide a View Order Details action.\
+\
+Display unavailable information as Not available or Not assigned, depending on the field.\
+\
+Do not generate fake tracking numbers or estimated delivery dates.\
+\
+\## 12. Customer Order History\
+\
+Display all orders belonging to the searched customer.\
+\
+Sort using the backend's deterministic ordering:\
+\
+created_at descending, followed by order_id descending.\
+\
+Use a clean timeline or responsive card-based history.\
+\
+Each order should show:\
+\
+\- Order ID.\
+\- Date.\
+\- Products.\
+\- Status.\
+\- Total amount.\
+\- Courier when available.\
+\- View Details action.\
+\
+Highlight the latest order.\
+\
+Highlight the matched order separately when different.\
+\
+Ensure that customers with multiple orders are displayed correctly.\
+\
+\## 13. All Orders Table\
+\
+Create a premium, responsive order table.\
+\
+Columns:\
+\
+\- Order ID.\
+\- Customer Name.\
+\- Phone Number.\
+\- Order Date.\
+\- Order Status.\
+\- Courier.\
+\- Order Amount.\
+\- Actions.\
+\
+Actions:\
+\
+\- View Order Details.\
+\- View Customer History.\
+\
+Use the existing paginated order listing API.\
+\
+Include:\
+\
+\- Loading skeletons.\
+\- Empty state.\
+\- Error state.\
+\- Retry action.\
+\- Accessible table headers.\
+\- Responsive layout.\
+\
+Do not load all database records into the browser simply to paginate them.\
+\
+\## 14. Status Filters\
+\
+Add status filter tabs or segmented controls:\
+\
+\- All Orders.\
+\- Packed.\
+\- Shipped.\
+\- Delivered.\
+\- Returned.\
+\
+Use actual backend filtering.\
+\
+Reset pagination when changing filters.\
+\
+Display the selected filter clearly.\
+\
+Use actual status counts when available.\
+\
+\## 15. Sorting and Pagination\
+\
+Support sorting by:\
+\
+\- Newest first.\
+\- Oldest first.\
+\- Order ID.\
+\- Highest order value.\
+\- Lowest order value.\
+\
+Support page sizes:\
+\
+\- 10.\
+\- 20.\
+\- 50.\
+\- 100.\
+\
+Use server-side pagination.\
+\
+Display:\
+\
+\- Current page.\
+\- Total pages.\
+\- Total matching orders.\
+\- Previous and next buttons.\
+\- Page number controls where appropriate.\
+\
+Disable invalid navigation actions.\
+\
+Keep filter and sorting states consistent.\
+\
+Do not show incorrect totals while a new request is loading.\
+\
+\## 16. Order Status Badges\
+\
+Create a reusable OrderStatusBadge component.\
+\
+Use consistent styling:\
+\
+Packed:\
+\
+\- Warm amber background.\
+\- Package icon.\
+\
+Shipped:\
+\
+\- Muted blue background.\
+\- Truck icon.\
+\
+Delivered:\
+\
+\- Soft sage green background.\
+\- CheckCircle icon.\
+\
+Returned:\
+\
+\- Muted rose background.\
+\- RotateCcw icon.\
+\
+Use readable text and icons in addition to color.\
+\
+Handle unknown statuses safely.\
+\
+\## 17. Order Details Drawer\
+\
+Create a premium right-side order details drawer.\
+\
+Open it when the administrator selects an order.\
+\
+Include:\
+\
+\- Order ID and status.\
+\- Customer information.\
+\- Order creation date.\
+\- Product information.\
+\- Total amount.\
+\- Pincode.\
+\- Courier details.\
+\- AWB number.\
+\- Shipment information.\
+\- Delivery information.\
+\- Order journey timeline.\
+\
+Include copy actions for:\
+\
+\- Order ID.\
+\- Customer phone number.\
+\- AWB when available.\
+\
+Use actual clipboard functionality.\
+\
+Display success feedback only after successful copying.\
+\
+Drawer requirements:\
+\
+\- Close button.\
+\- Escape-key support.\
+\- Focus management.\
+\- Keyboard accessibility.\
+\- Background overlay.\
+\- Prevent background scrolling.\
+\- Responsive full-screen presentation on small devices.\
+\
+Use subtle Framer Motion transitions.\
+\
+Respect reduced-motion preferences.\
+\
+\## 18. Order Journey Timeline\
+\
+Create a reusable OrderTimeline component.\
+\
+Possible stages:\
+\
+\- Order Created.\
+\- Packed.\
+\- Shipped.\
+\- Delivered.\
+\
+Handle returned orders appropriately.\
+\
+Only display completed stages supported by the available status and timestamps.\
+\
+Do not invent a packed_at or returned_at timestamp.\
+\
+Do not invent historical shipment dates for original sample records.\
+\
+When an order is known to be shipped but its shipment timestamp is unavailable, clearly display:\
+\
+Shipment date unavailable.\
+\
+For packed orders, show that shipment details have not been assigned.\
+\
+Do not claim real-time courier tracking.\
+\
+\## 19. CSV Export\
+\
+Add an Export CSV action.\
+\
+Allow administrators to export:\
+\
+\- Current displayed page.\
+\- Current customer search results.\
+\
+Clearly label the selected export scope.\
+\
+Export only actual authorized records.\
+\
+Include meaningful CSV column headers.\
+\
+Handle commas, quotes and multiline values correctly.\
+\
+Protect exported cells against spreadsheet formula injection.\
+\
+Do not include authentication tokens or internal metadata.\
+\
+Do not silently download the entire customer database.\
+\
+\## 20. Frontend API Service\
+\
+Create or update orderService.js.\
+\
+Provide reusable functions such as:\
+\
+\- getOrderSummary()\
+\- getOrders(params)\
+\- searchOrders(query, searchType)\
+\- getOrderDetails(orderId)\
+\- getCustomerOrders(customerPhone)\
+\
+Reuse the existing Axios instance.\
+\
+Preserve existing cookie authentication configuration.\
+\
+Handle errors consistently.\
+\
+Support request cancellation or equivalent stale-response protection.\
+\
+Do not store administrator tokens in localStorage.\
+\
+Do not automatically retry unauthorized requests.\
+\
+\## 21. Suggested Components\
+\
+Create reusable components where appropriate:\
+\
+\- OrderManagementPage\
+\- OrderOverviewCards\
+\- OrderStatusDistribution\
+\- OrderSearchPanel\
+\- CustomerSearchResult\
+\- LatestOrderCard\
+\- CustomerOrderHistory\
+\- OrdersTable\
+\- OrderFilters\
+\- OrderPagination\
+\- OrderStatusBadge\
+\- OrderDetailsDrawer\
+\- OrderTimeline\
+\- OrderExportButton\
+\
+Follow the existing frontend folder structure.\
+\
+Avoid unnecessary abstraction.\
+\
+Keep React components beginner-friendly and maintainable.\
+\
+\## 22. Loading and Error States\
+\
+Handle:\
+\
+\- Initial dashboard loading.\
+\- Search loading.\
+\- Table loading.\
+\- Order details loading.\
+\- Empty database.\
+\- No matching orders.\
+\- Invalid search query.\
+\- Ambiguous search.\
+\- Backend unavailable.\
+\- Network error.\
+\- Expired administrator session.\
+\
+Use friendly, professional messages.\
+\
+Never expose raw stack traces or SQL errors.\
+\
+Never substitute fake statistics when the backend fails.\
+\
+\## 23. Responsive Design\
+\
+Verify the dashboard at:\
+\
+\- 1440px desktop.\
+\- 1280px laptop.\
+\- 1024px tablet landscape.\
+\- 768px tablet.\
+\- 390px mobile.\
+\- 375px mobile.\
+\
+Requirements:\
+\
+\- Responsive KPI grid.\
+\- Mobile-friendly search controls.\
+\- Accessible filters.\
+\- Readable customer history.\
+\- Responsive order table or mobile order cards.\
+\- Full-screen mobile details drawer.\
+\- No unintended horizontal page overflow.\
+\- No clipped buttons or labels.\
+\- Existing mobile sidebar continues working.\
+\
+\## 24. Accessibility\
+\
+Ensure:\
+\
+\- Proper heading hierarchy.\
+\- Accessible form labels.\
+\- Visible keyboard focus.\
+\- Keyboard-operable filters and controls.\
+\- Accessible icon buttons.\
+\- Meaningful status labels.\
+\- Appropriate dialog semantics.\
+\- Screen-reader-friendly loading and error states.\
+\- Sufficient color contrast.\
+\- Reduced-motion support.\
+\
+\## 25. Security and Privacy\
+\
+All Order Management functionality must remain administrator-only.\
+\
+Requirements:\
+\
+\- Reuse existing protected routes.\
+\- Verify backend authorization.\
+\- Do not expose customer data through public routes.\
+\- Do not persist customer order data in localStorage.\
+\- Clear sensitive order state on logout.\
+\- Do not expose secrets.\
+\- Do not log customer phone numbers unnecessarily.\
+\- Preserve existing authentication and security behavior.\
+\
+Do not introduce customer login.\
+\
+\## 26. Automated Testing\
+\
+Add frontend tests covering:\
+\
+\- Order Management route protection.\
+\- Successful summary loading.\
+\- Correct KPI values.\
+\- Phone number search.\
+\- Order ID search.\
+\- AWB search.\
+\- Empty search validation.\
+\- No matching orders.\
+\- Ambiguous search.\
+\- Search error handling.\
+\- Customer history rendering.\
+\- Latest order highlighting.\
+\- Matched order highlighting.\
+\- Status filtering.\
+\- Server-side pagination.\
+\- Sorting.\
+\- Order details drawer.\
+\- Drawer keyboard accessibility.\
+\- Unknown shipment dates.\
+\- Status badge rendering.\
+\- CSV export.\
+\- Spreadsheet formula injection protection.\
+\- Stale response handling.\
+\- Unauthorized session handling.\
+\- Logout state cleanup.\
+\
+Use mocked API responses in automated tests.\
+\
+Do not use mock records in the production dashboard.\
+\
+Rerun existing frontend and backend regression tests.\
+\
+\## 27. Manual Verification\
+\
+Run the existing FastAPI backend and React frontend.\
+\
+Verify actual database integration using original sample records.\
+\
+Test:\
+\
+\- Search by DB10231.\
+\- Search by 9876500011.\
+\- Search by DL883201.\
+\- Search for a nonexistent order.\
+\- Customer with multiple orders.\
+\- Packed order with no AWB.\
+\- Shipped order with unknown shipment date.\
+\- Status filtering.\
+\- Pagination.\
+\- Order details.\
+\- CSV export.\
+\- Administrator logout.\
+\
+Confirm that all three search identifiers resolve to the appropriate customer.\
+\
+Use actual database results rather than assuming the original sample is the customer's complete history.\
+\
+If browser verification is unavailable, report this limitation explicitly.\
+\
+Do not claim visual testing that was not performed.\
+\
+\## 28. Documentation\
+\
+Update the root README.md and Part C README.md.\
+\
+Document:\
+\
+\- Order Management route.\
+\- Dashboard features.\
+\- API integration.\
+\- Search functionality.\
+\- Customer history.\
+\- Order status filtering.\
+\- Pagination.\
+\- Order details drawer.\
+\- CSV export scope.\
+\- Authentication requirements.\
+\- Testing commands.\
+\- Known limitations.\
+\
+Preserve existing Part B documentation.\
+\
+\## 29. Final Validation\
+\
+Run:\
+\
+\- Frontend build.\
+\- Frontend lint.\
+\- Frontend tests.\
+\- Backend order API tests.\
+\- Existing backend regression tests.\
+\- Database validation.\
+\
+Report actual commands and results.\
+\
+Capture desktop and mobile screenshots if browser access is available.\
+\
+\## Restrictions\
+\
+\- Preserve the approved Daily Brew design.\
+\- Preserve all existing Part B functionality.\
+\- Preserve existing administrator authentication.\
+\- Use actual SQLite database information.\
+\- Do not introduce unnecessary dependencies.\
+\- Do not call Groq.\
+\- Do not call real courier tracking APIs.\
+\- Do not implement ticket management yet.\
+\- Do not implement suggested replies yet.\
+\- Do not implement delayed shipment alerts yet.\
+\- Do not add customer registration or login.\
+\- Do not fabricate statistics.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Complete Order Management page.\
+2\. Updated protected Admin Studio navigation.\
+3\. Actual order statistics.\
+4\. Order status visualization.\
+5\. Smart order search.\
+6\. Customer search result panel.\
+7\. Latest order card.\
+8\. Complete customer order history.\
+9\. Responsive orders table.\
+10\. Status filters.\
+11\. Server-side pagination and sorting.\
+12\. Order details drawer.\
+13\. Order journey timeline.\
+14\. CSV export functionality.\
+15\. Responsive desktop and mobile design.\
+16\. Automated test results.\
+17\. Build and lint results.\
+18\. Screenshots if available.\
+19\. Files created or modified.\
+20\. Updated documentation.\
+21\. Known limitations and assumptions.\
+\
+Explain important React components and API integration in simple language.\
+\
+Stop after completing Task 12.\
+\
+Wait for my approval before starting Task 13 – Premium Support Ticket Management and Editable Suggested Replies.
+
+[2026-12-14T09:30:00.787Z | source line 3409 | assistant]
+I’ll use the PDF skill to confirm the assignment requirements, then verify the SQLite data and protected APIs before building the dashboard inside Admin Studio.
+
+[2026-12-14T09:30:43.546Z | source line 3442 | assistant]
+The dataset and database both validated, and the assignment confirms that all three search types must show the customer’s full history. The current list and detail endpoints omit the customer name, so I’ll add that field from SQLite for the table and drawer.
+
+[2026-12-14T09:35:52.409Z | source line 3508 | assistant]
+The dashboard builds successfully. I’ll now test it in Chrome against a separate local FastAPI process using the existing SQLite database and temporary administrator credentials. The project also has no lint script, so linting is unavailable.
+
+[2026-12-14T09:41:14.477Z | source line 3645 | assistant]
+Chrome confirmed that all three original identifiers resolve to the same customer and two-order history. I also verified both CSV download scopes, clipboard copy, keyboard dismissal of the drawer, and sign-out cleanup. The dashboard passed the horizontal overflow check at all six requested widths.
+
+[2026-12-14T09:41:42.681Z | source line 3655 | assistant]
+Task 12 is complete. Sign in to Admin Studio and open **Customer Support → Order Management** at `/admin/orders`.
+
+The dashboard uses the protected FastAPI endpoints to display actual SQLite data. It shows **1,000 orders, 300 customers, ₹8,64,961 in total order value, and ₹864.96 in average order value**. The status chart shows 150 packed, 250 shipped, 550 delivered, and 50 returned orders.
+
+Search returns the customer’s full order history and labels the matched and latest orders separately. In Chrome, `DB10231`, `9876500011`, and `DL883201` all resolved to **Asha R** and the same two-order history. `DB10231` was the matched order for the ID and AWB searches, while `DB10233` was the latest. The drawer correctly showed the unknown shipment date for `DB10231` and the unassigned AWB for `DB10233`.
+
+The React page coordinates search and loading state. A shared Axios service sends authenticated requests, and FastAPI applies filtering, sorting, and pagination before returning each page. The drawer fetches order details on demand. CSV export is scoped to either the displayed page or the selected customer’s history, with spreadsheet formula protection. Signing out clears the dashboard’s in-memory order data.
+
+| Verification | Result |
+|---|---|
+| Frontend tests | 34 passed |
+| Backend tests | 46 passed, including all 9 order API tests |
+| Part C data and database tests | 24 passed. Dataset and database validation also passed |
+| Chrome | Verified all six requested widths, protected access, search, pagination, filters, sorting, drawer keyboard controls, clipboard copy, both CSV downloads, and sign-out |
+| Production build | Passed. Vite reported a bundle-size warning |
+| Lint | The project has no lint script |
+
+**Files changed** include the [Order Management page](<[project root]/frontend/src/pages/admin/OrderManagement.jsx>), [order components](<[project root]/frontend/src/components/orders>), [Axios service](<[project root]/frontend/src/services/orderService.js>), theme styles, protected navigation, order API models and tests, and both READMEs. The list and detail APIs now include the customer name from SQLite. Setup and test commands are in the [Part C guide](<[project root]/part-c-order-tracking/README.md>).
+
+[Desktop screenshot](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task12-orders-desktop.png>) · [Mobile screenshot](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task12-orders-mobile.png>) · [Mobile order drawer](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task12-order-drawer-mobile.png>)
+
+The dashboard reflects the saved SQLite snapshot. Support Tickets and Alerts & Flags are labeled upcoming. Git status was unavailable because this workspace has no `.git` directory.
+
+I’ll wait for your approval before starting Task 13.
+
+[2026-12-14T09:45:00.982Z | source line 3662 | user]
+\# Task 13 – Premium Support Ticket Management and Smart Editable Replies\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are implementing Part C – Order Tracking and Customer Support System.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy.\
+2\. Protected Admin Portal – Admin Studio.\
+\
+Technology stack:\
+\
+\- React\
+\- Vite\
+\- Tailwind CSS\
+\- JavaScript and JSX\
+\- Lucide React\
+\- Framer Motion\
+\- Recharts\
+\- Axios\
+\- FastAPI\
+\- Python\
+\- SQLite\
+\
+Implement a complete, premium Support Ticket Management workspace inside the protected Admin Studio.\
+\
+Preserve all existing Part B functionality, administrator authentication, Order Management functionality and the approved coffee-themed design.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 10, 11 and 12.\
+\- Review tickets.csv and orders.csv.\
+\- Review original assignment sample records.\
+\- Review the SQLite database schema.\
+\- Review database connection and import modules.\
+\- Review existing order services and search APIs.\
+\- Review administrator authentication dependencies.\
+\- Review AdminLayout and AdminSidebar.\
+\- Review Order Management components.\
+\- Review existing frontend API services.\
+\- Review frontend and backend tests.\
+\- Check current Git status.\
+\
+Run relevant existing tests.\
+\
+Report missing dependencies, incomplete tasks or inconsistent data.\
+\
+Do not assume previous tasks are complete without verification.\
+\
+\## 2. Main Objective\
+\
+Create an internal customer support workspace where administrators can:\
+\
+\- View all support tickets.\
+\- Filter open and closed tickets.\
+\- Search customer complaints.\
+\- View ticket details.\
+\- Identify the associated customer.\
+\- Retrieve the customer's latest order.\
+\- View complete customer order history.\
+\- Generate personalized status-based suggested replies.\
+\- Edit suggested replies.\
+\- Copy replies to the clipboard.\
+\- Reset edited drafts.\
+\- Close and reopen support tickets.\
+\
+All data must come from actual protected backend APIs.\
+\
+Do not use mock records in the production interface.\
+\
+\## 3. Backend Architecture\
+\
+Create or update:\
+\
+backend/\
+&#x20;   routers/\
+&#x20;       tickets.py\
+&#x20;   services/\
+&#x20;       ticket_service.py\
+&#x20;       reply_service.py\
+&#x20;   tests/\
+&#x20;       test_tickets.py\
+&#x20;       test_reply_service.py\
+\
+Reuse existing database modules and authentication dependencies.\
+\
+Follow the existing backend architecture.\
+\
+Keep Python code simple, modular and beginner-friendly.\
+\
+Do not create another database.\
+\
+\## 4. Support Ticket Service\
+\
+Implement reusable service functions for:\
+\
+\- Listing support tickets.\
+\- Searching support tickets.\
+\- Retrieving ticket details.\
+\- Retrieving associated customer information.\
+\- Retrieving latest customer order.\
+\- Retrieving complete customer order history.\
+\- Calculating ticket statistics.\
+\- Updating ticket status.\
+\- Generating suggested replies.\
+\
+Use parameterized SQLite queries.\
+\
+Use existing indexes and database relationships.\
+\
+Avoid unnecessary database queries.\
+\
+Use transactions for status updates.\
+\
+Do not expose raw database errors.\
+\
+\## 5. Protected Ticket APIs\
+\
+Implement the following endpoints or equivalent routes consistent with the existing project architecture.\
+\
+GET /api/admin/tickets\
+\
+Support query parameters:\
+\
+\- page\
+\- page_size\
+\- status\
+\- channel\
+\- q\
+\- sort_order\
+\
+GET /api/admin/tickets/summary\
+\
+Return actual support ticket statistics.\
+\
+GET /api/admin/tickets/{ticket_id}\
+\
+Return ticket details, customer information and latest order.\
+\
+GET /api/admin/tickets/{ticket_id}/suggested-reply\
+\
+Return a status-based suggested reply for an open ticket.\
+\
+PATCH /api/admin/tickets/{ticket_id}/status\
+\
+Update ticket status to open or closed.\
+\
+Use appropriate Pydantic request and response models.\
+\
+Register static routes before dynamic ticket ID routes.\
+\
+Protect every endpoint using the existing administrator authentication dependency.\
+\
+Apply existing CSRF protections to state-changing requests.\
+\
+Do not introduce a separate authentication system.\
+\
+\## 6. Ticket Listing and Search\
+\
+Implement server-side pagination.\
+\
+Default page size: 20.\
+\
+Maximum page size: 100.\
+\
+Support searching by:\
+\
+\- Ticket ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- Ticket message.\
+\
+Support filtering by:\
+\
+\- All tickets.\
+\- Open tickets.\
+\- Closed tickets.\
+\- WhatsApp.\
+\- Email.\
+\
+Support sorting:\
+\
+\- Newest first.\
+\- Oldest first.\
+\
+Use deterministic secondary sorting by ticket ID.\
+\
+Validate search input length.\
+\
+Use safe parameterized queries.\
+\
+Escape SQL LIKE wildcard characters where literal matching is intended.\
+\
+Document that message substring searching may require a scan and could benefit from full-text search at larger scale.\
+\
+Do not load the entire ticket database into the browser.\
+\
+\## 7. Ticket Summary Statistics\
+\
+Return actual calculated values:\
+\
+\- Total tickets.\
+\- Open tickets.\
+\- Closed tickets.\
+\- WhatsApp tickets.\
+\- Email tickets.\
+\- Closed ticket percentage.\
+\
+Calculate:\
+\
+Closed ticket percentage = closed tickets / total tickets × 100.\
+\
+Handle zero tickets safely.\
+\
+Label this value as closed ticket percentage, not verified customer satisfaction or successful resolution rate.\
+\
+Do not invent:\
+\
+\- Average response time.\
+\- Customer satisfaction score.\
+\- Average resolution time.\
+\- Historical growth percentages.\
+\
+These metrics are not supported by the current dataset.\
+\
+\## 8. Ticket Details\
+\
+Return:\
+\
+\- Ticket ID.\
+\- Customer phone.\
+\- Customer name.\
+\- Created timestamp.\
+\- Channel.\
+\- Original customer message.\
+\- Ticket status.\
+\- Latest customer order.\
+\- Customer order count.\
+\
+Reuse the existing order history service where possible.\
+\
+Provide an action to view complete customer order history through the existing Order Management functionality.\
+\
+The latest order must use deterministic sorting:\
+\
+created_at descending, followed by order_id descending.\
+\
+Do not assume that the latest order is necessarily the order mentioned in the complaint.\
+\
+If the complaint references a different order ID, show a warning requiring administrator review.\
+\
+Do not silently associate the complaint with the wrong order.\
+\
+\## 9. Smart Suggested Reply Engine\
+\
+Implement a deterministic Python rule-based reply generator.\
+\
+Do not use Groq, external LLMs or paid AI APIs.\
+\
+Use:\
+\
+\- Customer name.\
+\- Customer message.\
+\- Ticket channel.\
+\- Latest order ID.\
+\- Latest order status.\
+\- Courier information.\
+\- AWB number.\
+\- Available shipment timestamps.\
+\- Available delivery timestamps.\
+\
+Use simple reusable Python functions and message templates.\
+\
+The generator must work for arbitrary customer names and order IDs.\
+\
+Do not hardcode replies for the original assignment sample tickets.\
+\
+Clearly identify generated responses as editable suggested drafts.\
+\
+\## 10. Packed Order Reply\
+\
+When the latest order status is packed:\
+\
+\- Greet the customer politely.\
+\- Acknowledge their concern.\
+\- Mention the actual order ID.\
+\- Explain that the order is currently packed.\
+\- Explain that shipment or tracking details are not available when applicable.\
+\- Thank the customer for their patience.\
+\
+Do not promise an exact shipping or delivery date.\
+\
+Do not invent courier information.\
+\
+\## 11. Shipped Order Reply\
+\
+When the latest order status is shipped:\
+\
+\- Greet the customer.\
+\- Acknowledge their concern.\
+\- Mention the actual order ID.\
+\- Mention the courier if available.\
+\- Mention the AWB if available.\
+\- Explain that the tracking number can be used to check shipment information.\
+\
+Handle missing courier and AWB values gracefully.\
+\
+Do not invent delivery estimates.\
+\
+Do not claim to have checked a live courier tracking system.\
+\
+If the shipment is known to be delayed, acknowledge the concern without promising a resolution.\
+\
+Do not use created_at as a replacement for shipped_at.\
+\
+\## 12. Delivered Order Reply\
+\
+When the latest order status is delivered:\
+\
+\- Greet the customer.\
+\- Mention the actual order ID.\
+\- Explain that the order is marked as delivered in the records.\
+\- Include the delivery date only when available.\
+\- If the customer reports non-delivery, acknowledge the discrepancy.\
+\- Suggest further investigation by the support team.\
+\
+Do not dismiss the customer's complaint.\
+\
+Do not claim that the customer personally received the order.\
+\
+Do not invent proof of delivery.\
+\
+\## 13. Returned Order Reply\
+\
+When the latest order status is returned:\
+\
+\- Greet the customer.\
+\- Apologize for the inconvenience.\
+\- Mention the actual order ID.\
+\- Explain that the order is marked as returned.\
+\- Explain that the support team can review the return and available next steps.\
+\
+Do not promise a refund, replacement or compensation.\
+\
+Do not claim that a refund has already been issued.\
+\
+\## 14. Missing or Unknown Order Handling\
+\
+Handle:\
+\
+\- Customer with no order history.\
+\- Missing latest order.\
+\- Unknown order status.\
+\- Missing customer name.\
+\- Missing courier.\
+\- Missing AWB.\
+\- Unknown shipment timestamp.\
+\- Unknown delivery timestamp.\
+\
+Generate a safe fallback draft.\
+\
+Ask for an order ID or additional information when needed.\
+\
+Never invent order details.\
+\
+Return a clear warning to the administrator when manual review is required.\
+\
+\## 15. Customer Complaint Awareness\
+\
+Add lightweight rule-based complaint classification where practical.\
+\
+Possible complaint types:\
+\
+\- Order status inquiry.\
+\- Delivery delay.\
+\- Missing delivery.\
+\- Damaged product.\
+\- Wrong product.\
+\- Refund request.\
+\- General complaint.\
+\
+Use simple keyword and phrase matching.\
+\
+Support common English and Hinglish expressions.\
+\
+The classification is an optional enhancement and must not override verified order information.\
+\
+For damaged products, wrong products and refund requests, generate empathetic responses requiring administrator review.\
+\
+Do not automatically approve refunds or compensation.\
+\
+For uncertain classifications, use a general acknowledgment.\
+\
+Do not claim perfect language understanding.\
+\
+\## 16. Channel-Aware Replies\
+\
+Support both WhatsApp and email.\
+\
+WhatsApp replies:\
+\
+\- Short.\
+\- Friendly.\
+\- Conversational.\
+\- Easy to read.\
+\
+Email replies:\
+\
+\- Professional greeting.\
+\- Clear explanation.\
+\- Appropriate closing.\
+\
+For email, optionally return a suggested subject separately.\
+\
+Use English by default.\
+\
+If adding Hinglish templates, use explicit supported rules and document their limitations.\
+\
+Do not claim automatic multilingual translation.\
+\
+\## 17. Suggested Reply Response\
+\
+Return structured information such as:\
+\
+\- ticket_id\
+\- customer_name\
+\- channel\
+\- order_id\
+\- order_status\
+\- complaint_type\
+\- suggested_reply\
+\- suggested_subject, when applicable\
+\- template_type\
+\- requires_manual_review\
+\- warnings\
+\- generation_method\
+\
+Set generation_method to rule_based.\
+\
+Include the actual order information used to generate the draft.\
+\
+Do not include fake confidence scores.\
+\
+Do not claim the reply has been sent.\
+\
+Closed tickets should not generate new suggested replies unless reopened.\
+\
+\## 18. Ticket Status Management\
+\
+Allow administrators to:\
+\
+\- Mark an open ticket as closed.\
+\- Reopen a closed ticket.\
+\
+Use the protected PATCH endpoint.\
+\
+Require explicit confirmation before changing ticket status.\
+\
+Update the SQLite database using a transaction.\
+\
+Return the updated ticket status.\
+\
+Refresh the ticket list and summary after successful updates.\
+\
+Handle repeated status updates safely.\
+\
+Do not delete ticket records.\
+\
+Do not modify original source CSV files.\
+\
+Document that the CSV files are initial seed data and SQLite contains current operational ticket status.\
+\
+Do not automatically close a ticket when its suggested reply is copied.\
+\
+Do not claim that closing a ticket sends a message to the customer.\
+\
+\## 19. Frontend Route and Navigation\
+\
+Implement:\
+\
+/admin/tickets\
+\
+Use the existing AdminLayout and ProtectedRoute.\
+\
+Activate Support Tickets in the AdminSidebar.\
+\
+Preserve:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\- Order Management.\
+\- Administrator profile.\
+\- Sign out.\
+\- Mobile navigation.\
+\
+Alerts & Flags remains an upcoming feature until Task 14.\
+\
+Do not expose ticket information through public Brew Buddy routes.\
+\
+\## 20. Premium Page Design\
+\
+Maintain the existing coffee-themed design.\
+\
+Use existing design tokens and reusable components.\
+\
+Preferred palette:\
+\
+\- Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Page eyebrow:\
+\
+A LITTLE CARE IN EVERY CUP\
+\
+Page heading:\
+\
+Support Studio.\
+\
+Subtitle:\
+\
+Turn customer concerns into better coffee experiences.\
+\
+Use elegant typography, warm surfaces, rounded cards, subtle shadows and restrained animations.\
+\
+Avoid unnecessary visual clutter.\
+\
+\## 21. Ticket Overview Cards\
+\
+Create responsive KPI cards displaying:\
+\
+\- Total Tickets.\
+\- Open Tickets.\
+\- Closed Tickets.\
+\- Closed Ticket Percentage.\
+\
+Use actual summary API values.\
+\
+Optionally display WhatsApp and email counts in a compact secondary section.\
+\
+Do not invent statistics or trends.\
+\
+Provide meaningful loading, empty and error states.\
+\
+\## 22. Ticket Inbox Layout\
+\
+Create a professional split-view workspace.\
+\
+Desktop layout:\
+\
+Left panel:\
+\
+\- Ticket search.\
+\- Status filters.\
+\- Channel filters.\
+\- Paginated ticket list.\
+\
+Right panel:\
+\
+\- Selected ticket details.\
+\- Customer information.\
+\- Original complaint.\
+\- Latest order.\
+\- Suggested reply editor.\
+\- Ticket actions.\
+\
+Use a balanced layout with enough space for the reply editor.\
+\
+On mobile, use a ticket list and separate detail view or responsive drawer.\
+\
+Do not compress the desktop split layout into unreadable mobile columns.\
+\
+\## 23. Ticket List Cards\
+\
+Each ticket should display:\
+\
+\- Customer initials.\
+\- Customer name.\
+\- Ticket ID.\
+\- Channel.\
+\- Short customer message preview.\
+\- Created date.\
+\- Open or closed status.\
+\
+Highlight the selected ticket.\
+\
+Use appropriate Lucide icons for WhatsApp-style messages and email.\
+\
+Do not use a misleading official integration indicator.\
+\
+Handle long messages gracefully.\
+\
+Use actual ticket data.\
+\
+\## 24. Ticket Details Panel\
+\
+Display:\
+\
+\- Ticket ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- Ticket channel.\
+\- Created timestamp.\
+\- Ticket status.\
+\- Original customer message.\
+\
+Preserve the original customer message exactly.\
+\
+Render customer-provided content safely as text.\
+\
+Do not execute HTML or scripts contained in messages.\
+\
+Provide an accessible copy-phone action.\
+\
+\## 25. Latest Order Card\
+\
+Create a premium espresso-colored latest-order card.\
+\
+Display:\
+\
+\- Order ID.\
+\- Product details.\
+\- Order status.\
+\- Order amount.\
+\- Created date.\
+\- Courier and AWB when available.\
+\
+Provide:\
+\
+\- View Order Details.\
+\- View Customer History.\
+\
+Reuse existing Order Management components where practical.\
+\
+Show missing information clearly.\
+\
+If the latest order may not match the complaint, display a manual-review warning.\
+\
+\## 26. Smart Suggested Reply Editor\
+\
+Create an editable textarea.\
+\
+Display:\
+\
+\- Suggested reply.\
+\- Character count.\
+\- Generation method.\
+\- Optional email subject.\
+\- Relevant manual-review warnings.\
+\
+Actions:\
+\
+\- Generate Reply.\
+\- Copy Reply.\
+\- Reset Draft.\
+\
+Generate the initial draft for the selected open ticket using the protected API.\
+\
+Allow administrators to edit every part of the suggested reply.\
+\
+Preserve edits during unrelated page refreshes where practical.\
+\
+Do not overwrite an edited draft without confirmation.\
+\
+When switching tickets with unsaved edits, warn the administrator before discarding the draft.\
+\
+Do not persist sensitive drafts in localStorage.\
+\
+Clear drafts when the administrator logs out.\
+\
+\## 27. Copy Reply Functionality\
+\
+Use the actual browser Clipboard API or a suitable existing fallback.\
+\
+Requirements:\
+\
+\- Copy the current edited draft, not only the original template.\
+\- Disable copying empty drafts.\
+\- Display success feedback only after copying succeeds.\
+\- Handle clipboard permission failures.\
+\- Never automatically send a message.\
+\
+Clearly label the action:\
+\
+Copy Reply.\
+\
+Do not add a fake Send WhatsApp or Send Email button.\
+\
+No external messaging integration is required.\
+\
+\## 28. Reset and Regenerate\
+\
+Reset Draft should restore the original generated reply.\
+\
+If regeneration fetches current order information, clearly distinguish it from resetting the existing draft.\
+\
+Require confirmation before replacing administrator edits.\
+\
+Do not automatically regenerate replies on every keystroke.\
+\
+Do not call Groq.\
+\
+\## 29. Close and Reopen Actions\
+\
+For open tickets:\
+\
+\- Display Mark as Closed.\
+\
+For closed tickets:\
+\
+\- Display Reopen Ticket.\
+\
+Use accessible confirmation dialogs.\
+\
+Show loading state during updates.\
+\
+Disable duplicate status updates.\
+\
+Refresh actual ticket status and summary counts after successful requests.\
+\
+If the update fails, preserve the previous status and show a clear error.\
+\
+\## 30. Frontend API Service\
+\
+Create or update ticketService.js.\
+\
+Provide reusable functions:\
+\
+\- getTickets(params)\
+\- getTicketSummary()\
+\- getTicketDetails(ticketId)\
+\- getSuggestedReply(ticketId)\
+\- updateTicketStatus(ticketId, status)\
+\
+Reuse the existing Axios instance.\
+\
+Preserve cookie authentication and CSRF handling.\
+\
+Handle stale responses when switching tickets quickly.\
+\
+Do not automatically retry state-changing requests.\
+\
+\## 31. Suggested React Components\
+\
+Create reusable components where appropriate:\
+\
+\- SupportTicketsPage\
+\- TicketOverviewCards\
+\- TicketInbox\
+\- TicketListItem\
+\- TicketFilters\
+\- TicketDetailsPanel\
+\- TicketStatusBadge\
+\- CustomerMessageCard\
+\- TicketLatestOrderCard\
+\- SuggestedReplyEditor\
+\- TicketStatusActions\
+\- TicketPagination\
+\
+Reuse existing UI components.\
+\
+Keep components beginner-friendly.\
+\
+Avoid unnecessary abstractions.\
+\
+\## 32. Responsive Design and Accessibility\
+\
+Verify at:\
+\
+\- 1440px.\
+\- 1280px.\
+\- 1024px.\
+\- 768px.\
+\- 390px.\
+\- 375px.\
+\
+Ensure:\
+\
+\- Responsive overview cards.\
+\- Readable ticket messages.\
+\- Mobile-friendly ticket selection.\
+\- Accessible textarea labels.\
+\- Keyboard-operable controls.\
+\- Visible focus states.\
+\- Accessible confirmation dialogs.\
+\- Meaningful loading and error announcements.\
+\- Sufficient color contrast.\
+\- Reduced-motion support.\
+\- No unintended horizontal page overflow.\
+\
+\## 33. Security and Privacy\
+\
+All support functionality must remain administrator-only.\
+\
+Requirements:\
+\
+\- Reuse existing authentication.\
+\- Protect every ticket API.\
+\- Protect status-changing requests against CSRF.\
+\- Validate all inputs.\
+\- Use parameterized SQL.\
+\- Render messages safely.\
+\- Do not expose customer data publicly.\
+\- Do not store sensitive ticket information in localStorage.\
+\- Clear sensitive state on logout.\
+\- Do not log full customer messages unnecessarily.\
+\- Never expose secrets.\
+\
+Do not add customer registration or login.\
+\
+\## 34. Backend Automated Testing\
+\
+Test:\
+\
+\- Ticket listing.\
+\- Status filtering.\
+\- Channel filtering.\
+\- Search by ticket ID.\
+\- Search by customer phone.\
+\- Search by customer name.\
+\- Search by message.\
+\- Pagination.\
+\- Sorting.\
+\- Summary accuracy.\
+\- Ticket details.\
+\- Latest order selection.\
+\- Packed order reply.\
+\- Shipped order reply.\
+\- Delivered order reply.\
+\- Returned order reply.\
+\- Missing courier and AWB.\
+\- Unknown shipment dates.\
+\- Missing order fallback.\
+\- Refund request safety.\
+\- Damaged product complaint.\
+\- Delivered but not received complaint.\
+\- Different order ID mentioned in complaint.\
+\- English and Hinglish keyword handling.\
+\- WhatsApp reply formatting.\
+\- Email reply formatting.\
+\- Closed ticket reply restrictions.\
+\- Closing and reopening tickets.\
+\- Invalid status updates.\
+\- Unauthorized requests.\
+\- CSRF protection.\
+\- SQL injection attempts.\
+\- Database unavailable errors.\
+\
+Use temporary databases.\
+\
+Do not modify the main application database during tests.\
+\
+\## 35. Frontend Automated Testing\
+\
+Test:\
+\
+\- Protected Support Tickets route.\
+\- Summary card rendering.\
+\- Ticket inbox loading.\
+\- Ticket filtering.\
+\- Search.\
+\- Pagination.\
+\- Ticket selection.\
+\- Ticket details rendering.\
+\- Latest order rendering.\
+\- Suggested reply generation.\
+\- Editable reply.\
+\- Copying edited content.\
+\- Clipboard error handling.\
+\- Reset draft.\
+\- Unsaved edit confirmation.\
+\- Manual-review warnings.\
+\- Close ticket confirmation.\
+\- Reopen ticket.\
+\- Failed status update.\
+\- Stale response handling.\
+\- Empty states.\
+\- Expired session handling.\
+\- Logout state cleanup.\
+\
+Use mocked API responses in tests only.\
+\
+Rerun existing frontend and backend regression tests.\
+\
+\## 36. Manual Verification\
+\
+Run the existing FastAPI backend and React frontend.\
+\
+Verify original sample tickets:\
+\
+\- T501.\
+\- T502.\
+\
+For each ticket:\
+\
+\- Verify the original message.\
+\- Verify customer identity.\
+\- Retrieve the actual latest customer order.\
+\- Generate the suggested reply.\
+\- Check that the reply matches actual order information.\
+\- Edit the reply.\
+\- Copy the edited reply.\
+\- Reset the draft.\
+\
+Also verify all four order-status templates using appropriate actual or isolated test records.\
+\
+Test closing and reopening a synthetic ticket.\
+\
+Restore its original status after manual testing unless explicitly instructed otherwise.\
+\
+Do not permanently alter the original sample ticket statuses during verification.\
+\
+If browser verification is unavailable, report that limitation explicitly.\
+\
+\## 37. Documentation\
+\
+Update root README
+
+[2026-12-14T09:45:03.758Z | source line 3665 | assistant]
+I’ll use the PDF skill to confirm the reply requirements, then recheck the existing order dashboard, SQLite data, and admin protections before adding Support Studio.
+
+[2026-12-14T09:45:35.775Z | source line 3688 | assistant]
+The seed data and SQLite database both validated, and all 46 existing backend tests passed. Ticket status will be the one field this workspace can change in SQLite. If a complaint names an order different from the customer’s latest order, the draft will ask for confirmation before making any order-specific claim.
+
+[2026-12-14T09:52:33.291Z | source line 3768 | assistant]
+Support Studio is implemented, and the first full test run passed. I’ll now check the original tickets in Chrome against a temporary copy of the database. That lets me verify closing and reopening a synthetic ticket while preserving the application database and sample records.
+
+[2026-12-14T09:56:29.232Z | source line 3844 | assistant]
+Task 13 is complete. Sign in to Admin Studio and open **Support Tickets** at [http://127.0.0.1:5173/admin/tickets](http://127.0.0.1:5173/admin/tickets).
+
+The inbox shows **200 tickets, 120 open and 80 closed**, for a **40% closed ticket percentage**. Administrators can search by ticket ID, customer name, phone, or message, filter by status and channel, and open the customer’s order history. Suggested replies use the saved order status and tracking details. If a complaint mentions a different order, Support Studio flags it for review and asks the customer to confirm the order before making any order-specific claim.
+
+Drafts can be edited, copied, reset, or regenerated. They stay in page memory, and copying never sends a message. Closing or reopening a ticket requires confirmation and updates SQLite through the existing administrator session and CSRF protection.
+
+### Verification
+
+- **T501** showed Asha R’s original message and latest order `DB10233`. Its draft correctly described the order as packed.
+- **T502** showed Meera S’s original message and latest order `DB10234`. Its draft correctly described the order as returned and flagged the refund request for review.
+- In Chrome, I edited, copied, and reset both drafts. I also closed and reopened a synthetic ticket on a temporary database copy and verified that the counts returned to their starting values.
+- Chrome passed checks at all six requested widths, including stale ticket selection, failed status updates, expired sessions, and sign-out cleanup.
+- **38 frontend, 60 backend, and 24 Part C tests passed.** Dataset and database validation passed. The production build succeeded with a Vite bundle-size warning. The project has no lint script.
+
+The [Part C guide](<[project root]/part-c-order-tracking/README.md>) documents the new APIs, reply rules, and test commands. The main changes are in the [Support Studio page](<[project root]/frontend/src/pages/admin/SupportTickets.jsx>), [ticket API](<[project root]/backend/routers/tickets.py>), and [reply engine](<[project root]/backend/services/reply_service.py>).
+
+[Desktop screenshot](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task13-support-desktop.png>) · [Mobile ticket](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task13-support-mobile.png>) · [Mobile reply editor](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task13-reply-mobile.png>)
+
+The reply engine uses English templates and recognizes a limited set of English and Hinglish phrases. It made no Groq calls. The original CSVs and application database retained their seed records and statuses.
+
+I’ll wait for your approval before starting Task 14, Alerts & Flags.
+
+[2026-12-14T09:59:04.049Z | source line 3851 | user]
+\# Task 14 – Smart Alerts and Customer Support Flags\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are implementing Part C – Order Tracking and Customer Support System.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy.\
+2\. Protected Admin Portal – Admin Studio.\
+\
+Technology stack:\
+\
+\- React\
+\- Vite\
+\- Tailwind CSS\
+\- Lucide React\
+\- Framer Motion\
+\- Recharts\
+\- Axios\
+\- FastAPI\
+\- Python\
+\- SQLite\
+\
+Implement a complete, premium Alerts & Flags dashboard inside the protected Admin Studio.\
+\
+Preserve all existing Part B functionality, administrator authentication, Order Management, Support Studio and the approved coffee-themed design.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 10, 11, 12 and 13.\
+\- Review generated order and support ticket datasets.\
+\- Review dataset_summary.json.\
+\- Review SQLite schema and indexes.\
+\- Review existing database connection modules.\
+\- Review order_service.py.\
+\- Review ticket_service.py.\
+\- Review reply_service.py.\
+\- Review existing order and ticket APIs.\
+\- Review administrator authentication dependencies.\
+\- Review AdminLayout and AdminSidebar.\
+\- Review Order Management and Support Studio components.\
+\- Review existing frontend and backend tests.\
+\- Check current Git status.\
+\
+Run relevant existing tests.\
+\
+Report missing files, incomplete tasks and inconsistent data.\
+\
+Do not assume previous tasks are complete without verification.\
+\
+\## 2. Main Objective\
+\
+Create a proactive customer support monitoring system that identifies:\
+\
+\- Orders shipped more than seven days ago that remain undelivered.\
+\- Customers with more than one open support ticket.\
+\- Shipped orders with unavailable shipment timestamps.\
+\- High-priority cases based on transparent, documented rules.\
+\
+Allow administrators to investigate flagged records through existing Order Management and Support Studio functionality.\
+\
+All alerts must be calculated from actual SQLite records.\
+\
+Do not use hardcoded alert counts.\
+\
+\## 3. Backend Architecture\
+\
+Create or update:\
+\
+backend/\
+&#x20;   routers/\
+&#x20;       alerts.py\
+&#x20;   services/\
+&#x20;       alert_service.py\
+&#x20;   tests/\
+&#x20;       test_alerts.py\
+\
+Reuse the existing SQLite database, connection modules, order services and ticket services.\
+\
+Do not create another database.\
+\
+Keep the implementation modular and beginner-friendly.\
+\
+\## 4. Delayed Shipment Detection\
+\
+Implement a reusable function to identify delayed shipments.\
+\
+An order qualifies only when:\
+\
+\- Order status is shipped.\
+\- shipped_at is available.\
+\- Shipment age is strictly greater than seven days.\
+\- The order remains undelivered.\
+\
+Use the actual shipment timestamp.\
+\
+Do not use created_at as a substitute for shipped_at.\
+\
+Exclude:\
+\
+\- Packed orders.\
+\- Delivered orders.\
+\- Returned orders.\
+\- Orders shipped exactly seven days ago.\
+\- Orders shipped less than seven days ago.\
+\- Shipped orders with unknown shipment timestamps.\
+\
+Calculate shipment age using consistent timezone-aware timestamps.\
+\
+Compare exact elapsed time rather than rounded whole-day values.\
+\
+\## 5. Reference Time Handling\
+\
+The generated dataset uses a documented synthetic reference timestamp.\
+\
+Support a configurable reference time for deterministic demonstrations and testing.\
+\
+Provide two clearly distinguished modes where practical:\
+\
+\- Demo mode using the dataset reference timestamp.\
+\- Current-time mode using the actual current time.\
+\
+Use a consistent reference timestamp throughout each alert calculation.\
+\
+Display the active reference timestamp in the dashboard.\
+\
+Clearly identify demo mode.\
+\
+Do not silently change the reference date.\
+\
+Do not present synthetic historical alerts as real customer incidents.\
+\
+Use fixed reference timestamps in automated tests.\
+\
+\## 6. Delayed Shipment Details\
+\
+For every delayed shipment, return:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- Order creation timestamp.\
+\- Shipment timestamp.\
+\- Order status.\
+\- Courier.\
+\- AWB.\
+\- Product details.\
+\- Order amount.\
+\- Shipment age.\
+\- Time beyond the seven-day threshold.\
+\- Priority.\
+\- Alert reason.\
+\
+Use actual database values.\
+\
+Return null for unavailable optional fields.\
+\
+Do not invent tracking information or estimated delivery dates.\
+\
+\## 7. Customer Flag Detection\
+\
+Identify customers with more than one open support ticket.\
+\
+Use SQL grouping and aggregation.\
+\
+Count only tickets with status open.\
+\
+Group by customer phone number.\
+\
+A customer qualifies when the open ticket count is greater than one.\
+\
+Exclude:\
+\
+\- Customers with no open tickets.\
+\- Customers with exactly one open ticket.\
+\- Customers with multiple closed tickets but only one open ticket.\
+\
+Return one customer flag per qualifying customer.\
+\
+Do not create duplicate customer flags.\
+\
+\## 8. Flagged Customer Details\
+\
+For each flagged customer, return:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\- Open ticket count.\
+\- Closed ticket count.\
+\- Total ticket count.\
+\- Latest open ticket timestamp.\
+\- Latest order, when available.\
+\- Relevant open ticket IDs.\
+\- Priority.\
+\- Flag reason.\
+\
+Allow administrators to view:\
+\
+\- Complete customer order history.\
+\- Associated open support tickets.\
+\
+Do not infer customer sentiment or satisfaction from ticket count alone.\
+\
+\## 9. Unknown Shipment Dates\
+\
+Create a separate data-quality category for shipped orders with missing shipment timestamps.\
+\
+These orders must not be automatically classified as delayed.\
+\
+Display:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Courier.\
+\- AWB.\
+\- Available order details.\
+\- Reason: Shipment timestamp unavailable.\
+\
+Explain that shipment age cannot be calculated.\
+\
+Provide an action to inspect the order.\
+\
+Preserve original assignment records with unknown timestamps.\
+\
+Do not fabricate missing dates.\
+\
+\## 10. Priority Classification\
+\
+Implement simple, transparent priority rules.\
+\
+Suggested delayed shipment rules:\
+\
+\- Medium: shipment age greater than seven days but less than fourteen days.\
+\- High: shipment age fourteen days or more.\
+\
+Suggested customer flag rules:\
+\
+\- Medium: exactly two open support tickets.\
+\- High: three or more open support tickets.\
+\
+These are application-level prioritization choices, not original assignment requirements.\
+\
+Document the rules.\
+\
+Keep the thresholds centralized and easy to change.\
+\
+Do not use AI-generated risk scores.\
+\
+Do not label unknown shipment timestamps as high-priority delays without evidence.\
+\
+\## 11. Alert Summary Statistics\
+\
+Return actual calculated values:\
+\
+\- Delayed shipment count.\
+\- Flagged customer count.\
+\- High-priority shipment count.\
+\- High-priority customer flag count.\
+\- Combined high-priority alert count.\
+\- Unknown shipment timestamp count.\
+\- Reference timestamp.\
+\- Active reference mode.\
+\
+Clearly distinguish alert records from unique customers.\
+\
+A customer may have multiple delayed orders and also have a customer flag.\
+\
+Do not present the combined alert count as a unique customer count.\
+\
+Do not invent statistics.\
+\
+\## 12. Protected FastAPI Endpoints\
+\
+Implement the following endpoints or equivalent routes consistent with the existing architecture.\
+\
+GET /api/admin/alerts/summary\
+\
+Return actual alert summary statistics.\
+\
+GET /api/admin/alerts/delayed-shipments\
+\
+Return paginated delayed shipment records.\
+\
+GET /api/admin/alerts/flagged-customers\
+\
+Return paginated flagged customer records.\
+\
+GET /api/admin/alerts/unknown-shipment-dates\
+\
+Return paginated shipped orders with unavailable shipment dates.\
+\
+Support appropriate query parameters:\
+\
+\- page\
+\- page_size\
+\- priority\
+\- q\
+\- sort_order\
+\
+Use Pydantic response models.\
+\
+Protect every endpoint using existing administrator authentication dependencies.\
+\
+Do not introduce a separate authentication system.\
+\
+\## 13. Pagination, Search and Filtering\
+\
+Implement server-side pagination.\
+\
+Default page size: 20.\
+\
+Maximum page size: 100.\
+\
+Delayed shipment search should support:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- AWB.\
+\
+Flagged customer search should support:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\
+Support priority filters:\
+\
+\- All priorities.\
+\- High.\
+\- Medium.\
+\
+Use deterministic sorting.\
+\
+Default delayed shipment ordering:\
+\
+Oldest shipment first, followed by order ID.\
+\
+Default customer flag ordering:\
+\
+Open ticket count descending, followed by latest open ticket timestamp descending and customer phone number.\
+\
+Use parameterized SQL queries.\
+\
+Validate all query parameters.\
+\
+\## 14. SQL Query Efficiency\
+\
+Reuse existing indexes where possible.\
+\
+Review indexes supporting:\
+\
+\- Order status and shipped_at.\
+\- Customer phone and order creation date.\
+\- Ticket status and customer phone.\
+\- Customer phone and ticket status.\
+\
+Use efficient SQL queries.\
+\
+Avoid retrieving all records into Python solely to count or filter them.\
+\
+Avoid N+1 database queries.\
+\
+Use EXPLAIN QUERY PLAN to inspect important alert queries.\
+\
+Add new indexes only when justified.\
+\
+Document the query and indexing strategy for approximately 100,000 orders.\
+\
+Do not claim performance improvements without measurement.\
+\
+\## 15. Dynamic Alert Updates\
+\
+Calculate alerts dynamically from current database state.\
+\
+Do not create permanent alert records unless necessary.\
+\
+When an administrator closes or reopens a support ticket:\
+\
+\- Recalculate relevant customer flags.\
+\- Refresh alert summary statistics.\
+\- Remove a customer flag when their open ticket count becomes one or zero.\
+\- Restore the flag when their open ticket count becomes greater than one.\
+\
+Use fresh API requests when entering or refreshing the dashboard.\
+\
+Do not require database regeneration.\
+\
+Do not automatically dismiss valid shipment alerts.\
+\
+Do not add fake real-time WebSocket functionality.\
+\
+\## 16. Frontend Route and Navigation\
+\
+Implement:\
+\
+/admin/alerts\
+\
+Use existing AdminLayout and ProtectedRoute.\
+\
+Activate Alerts & Flags in AdminSidebar.\
+\
+Preserve:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\- Order Management.\
+\- Support Tickets.\
+\- Administrator profile.\
+\- Sign out.\
+\- Mobile navigation.\
+\
+Keep all alert functionality administrator-only.\
+\
+\## 17. Premium Visual Design\
+\
+Maintain the approved Daily Brew coffee-themed design.\
+\
+Use existing theme tokens.\
+\
+Preferred palette:\
+\
+\- Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Use muted amber and rose tones for attention indicators.\
+\
+Page eyebrow:\
+\
+CARE BEYOND EVERY ORDER\
+\
+Page heading:\
+\
+Attention Center.\
+\
+Subtitle:\
+\
+Stay ahead of delays and give every customer the care they deserve.\
+\
+Use elegant typography, rounded cards, warm surfaces, subtle borders and restrained animations.\
+\
+Avoid excessive red warning colors.\
+\
+\## 18. Alert Overview Cards\
+\
+Create responsive KPI cards for:\
+\
+\- Delayed Shipments.\
+\- Flagged Customers.\
+\- High-Priority Alerts.\
+\- Unknown Shipment Dates.\
+\
+Use actual summary API values.\
+\
+Each card should contain:\
+\
+\- Relevant Lucide icon.\
+\- Actual count.\
+\- Concise explanation.\
+\- Appropriate attention styling.\
+\
+Make cards useful navigation shortcuts to the corresponding alert category where appropriate.\
+\
+Do not display fake growth percentages.\
+\
+\## 19. Attention Banner\
+\
+Create a premium espresso-colored attention banner.\
+\
+When active alerts exist, display:\
+\
+Some orders need a little extra care.\
+\
+Supporting text:\
+\
+Review shipment delays and repeated customer concerns.\
+\
+When no active alerts exist, display a meaningful positive empty state.\
+\
+Keep unknown shipment date warnings visible separately.\
+\
+Do not display an all-clear message when the backend request failed.\
+\
+\## 20. Alert Category Tabs\
+\
+Create three functional tabs:\
+\
+1\. Delayed Shipments.\
+2\. Flagged Customers.\
+3\. Unknown Shipment Dates.\
+\
+Show actual category counts.\
+\
+Preserve selected category state.\
+\
+Reset pagination appropriately when changing categories.\
+\
+Support loading, empty and error states independently.\
+\
+\## 21. Delayed Shipments Table\
+\
+Create a responsive table with columns:\
+\
+\- Order ID.\
+\- Customer.\
+\- Courier.\
+\- AWB.\
+\- Shipment Date.\
+\- Shipment Age.\
+\- Priority.\
+\- Actions.\
+\
+Actions:\
+\
+\- View Order.\
+\- View Customer History.\
+\
+Reuse the existing Order Details Drawer and customer history functionality where practical.\
+\
+Show shipment age accurately.\
+\
+For a shipment exceeding seven days by less than one day, avoid displaying a misleading age that appears to meet the non-delayed boundary.\
+\
+Use appropriate day and hour formatting.\
+\
+Do not invent shipment information.\
+\
+\## 22. Flagged Customers Table\
+\
+Create a responsive table or card layout displaying:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\- Open ticket count.\
+\- Closed ticket count.\
+\- Latest open ticket date.\
+\- Latest order status.\
+\- Priority.\
+\- Actions.\
+\
+Actions:\
+\
+\- View Customer Orders.\
+\- View Open Tickets.\
+\
+Integrate with existing Order Management and Support Studio.\
+\
+When navigating to Support Studio, apply the appropriate customer and open-ticket filters.\
+\
+Do not expose unrelated customer records.\
+\
+\## 23. Unknown Shipment Dates Table\
+\
+Display shipped orders that cannot be evaluated for delay.\
+\
+Include:\
+\
+\- Order ID.\
+\- Customer.\
+\- Courier.\
+\- AWB.\
+\- Shipment date status.\
+\- View Order action.\
+\
+Use a neutral data-quality indicator.\
+\
+Explain:\
+\
+Shipment age cannot be calculated because the shipment timestamp is unavailable.\
+\
+Do not show these records as confirmed delayed shipments.\
+\
+\## 24. Priority Badges\
+\
+Create a reusable AlertPriorityBadge component.\
+\
+Support:\
+\
+High:\
+\
+\- Muted rose styling.\
+\- AlertTriangle icon.\
+\
+Medium:\
+\
+\- Warm amber styling.\
+\- Clock or Flag icon.\
+\
+Unknown:\
+\
+\- Neutral styling.\
+\- CircleHelp icon.\
+\
+Use meaningful text and icons in addition to color.\
+\
+Maintain sufficient contrast.\
+\
+\## 25. Alert Explanation Panel\
+\
+Add a compact section explaining how alerts are calculated.\
+\
+Delayed shipments:\
+\
+Orders with status shipped and a known shipment timestamp older than seven days.\
+\
+Flagged customers:\
+\
+Customers with more than one open support ticket.\
+\
+Unknown shipment dates:\
+\
+Shipped orders without sufficient timestamp information.\
+\
+Explain the priority thresholds.\
+\
+Display the active reference timestamp and demo/current-time mode.\
+\
+Make the explanation accessible and easy to understand.\
+\
+\## 26. Refresh Functionality\
+\
+Add a Refresh action.\
+\
+Refresh actual alert summary and selected category records.\
+\
+Display the last successful refresh time.\
+\
+Do not display a successful refresh time if the request failed.\
+\
+Prevent duplicate refresh requests.\
+\
+Avoid stale responses overwriting newer results.\
+\
+Do not introduce unnecessary background polling.\
+\
+\## 27. CSV Export\
+\
+Optionally allow administrators to export the current displayed alert category page.\
+\
+Clearly identify the export scope.\
+\
+Reuse existing safe CSV export utilities.\
+\
+Protect against spreadsheet formula injection.\
+\
+Do not export the entire customer database automatically.\
+\
+Do not include secrets or internal metadata.\
+\
+Prioritize mandatory alert functionality before implementing optional export.\
+\
+\## 28. Frontend API Service\
+\
+Create or update alertService.js.\
+\
+Provide reusable functions:\
+\
+\- getAlertSummary()\
+\- getDelayedShipments(params)\
+\- getFlaggedCustomers(params)\
+\- getUnknownShipmentDates(params)\
+\
+Reuse existing Axios configuration.\
+\
+Preserve administrator cookie authentication.\
+\
+Handle request cancellation and stale responses.\
+\
+Use consistent error handling.\
+\
+\## 29. Suggested React Components\
+\
+Create reusable components where appropriate:\
+\
+\- AlertsPage\
+\- AlertOverviewCards\
+\- AttentionBanner\
+\- AlertCategoryTabs\
+\- DelayedShipmentsTable\
+\- FlaggedCustomersTable\
+\- UnknownShipmentDatesTable\
+\- AlertPriorityBadge\
+\- AlertFilters\
+\- AlertPagination\
+\- AlertRulesPanel\
+\
+Reuse existing components.\
+\
+Keep React code beginner-friendly.\
+\
+Avoid unnecessary abstraction.\
+\
+\## 30. Responsive Design\
+\
+Verify at:\
+\
+\- 1440px desktop.\
+\- 1280px laptop.\
+\- 1024px tablet.\
+\- 768px tablet.\
+\- 390px mobile.\
+\- 375px mobile.\
+\
+Ensure:\
+\
+\- Responsive KPI cards.\
+\- Readable alert tables.\
+\- Mobile-friendly alert cards where needed.\
+\- Accessible category tabs.\
+\- Usable search and filter controls.\
+\- Working order and ticket navigation.\
+\- No clipped text or buttons.\
+\- No unintended horizontal page overflow.\
+\
+Preserve existing responsive Admin Studio navigation.\
+\
+\## 31. Accessibility\
+\
+Ensure:\
+\
+\- Proper heading hierarchy.\
+\- Accessible form labels.\
+\- Visible keyboard focus.\
+\- Keyboard-operable tabs.\
+\- Meaningful alert labels.\
+\- Accessible icon buttons.\
+\- Screen-reader-friendly loading states.\
+\- Sufficient color contrast.\
+\- Reduced-motion support.\
+\
+Do not rely on color alone to communicate priority.\
+\
+\## 32. Security and Privacy\
+\
+All alert functionality must remain administrator-only.\
+\
+Requirements:\
+\
+\- Protect every alert API.\
+\- Reuse existing authentication.\
+\- Validate all query parameters.\
+\- Use parameterized SQL.\
+\- Do not expose customer information publicly.\
+\- Do not persist sensitive alert data in localStorage.\
+\- Clear sensitive state on logout.\
+\- Do not expose secrets.\
+\- Do not expose raw SQL errors.\
+\- Preserve existing security behavior.\
+\
+Do not add customer registration or login.\
+\
+\## 33. Backend Automated Testing\
+\
+Test:\
+\
+\- Shipped order older than seven days.\
+\- Shipped order exactly seven days old.\
+\- Shipped order seven days and one second old.\
+\- Shipped order younger than seven days.\
+\- Delivered order with long shipment duration.\
+\- Old packed order.\
+\- Returned order.\
+\- Shipped order with unknown shipment timestamp.\
+\- Consistent timezone handling.\
+\- Deterministic reference timestamp.\
+\- Customer with zero open tickets.\
+\- Customer with one open ticket.\
+\- Customer with two open tickets.\
+\- Customer with three or more open tickets.\
+\- Closed tickets excluded from flag calculations.\
+\- Customer flag removed after closing a ticket.\
+\- Customer flag restored after reopening a ticket.\
+\- Unique customer flags.\
+\- Priority threshold boundaries.\
+\- Alert summary accuracy.\
+\- Pagination.\
+\- Search.\
+\- Filtering.\
+\- Deterministic sorting.\
+\- Unauthorized requests.\
+\- SQL injection attempts.\
+\- Database unavailable errors.\
+\
+Use isolated temporary databases.\
+\
+Do not modify the main application database during tests.\
+\
+\## 34. Frontend Automated Testing\
+\
+Test:\
+\
+\- Protected Alerts & Flags route.\
+\- Actual summary response rendering.\
+\- Delayed shipment table.\
+\- Flagged customer table.\
+\- Unknown shipment date table.\
+\- Category tab switching.\
+\- Priority filtering.\
+\- Search.\
+\- Pagination.\
+\- Priority badges.\
+\- Reference timestamp display.\
+\- Demo mode labeling.\
+\- Order details navigation.\
+\- Customer history navigation.\
+\- Support ticket navigation.\
+\- Refresh functionality.\
+\- Empty states.\
+\- Error states.\
+\- Stale response handling.\
+\- Expired administrator session.\
+\- Logout state cleanup.\
+\
+Use mocked API responses in tests only.\
+\
+Do not use mock data in the production interface.\
+\
+\## 35. Manual Verification\
+\
+Run the existing FastAPI backend and React frontend.\
+\
+Verify:\
+\
+\- Actual delayed shipment count.\
+\- Actual flagged customer count.\
+\- Actual high-priority alert count.\
+\- Actual unknown shipment timestamp count.\
+\- Shipment age calculations.\
+\- Priority classifications.\
+\- Order Details Drawer integration.\
+\- Customer history integration.\
+\- Support Studio integration.\
+\- Search and filters.\
+\- Pagination.\
+\- Refresh behavior.\
+\- Mobile responsiveness.\
+\
+Verify a customer with exactly two open tickets.\
+\
+Close one synthetic ticket.\
+\
+Confirm the customer flag disappears after refresh.\
+\
+Reopen the ticket.\
+\
+Confirm the flag returns.\
+\
+Restore the original ticket status after verification.\
+\
+Do not permanently alter original assignment sample records.\
+\
+If browser verification is unavailable, report the limitation explicitly.\
+\
+\## 36. Documentation\
+\
+Update root README.md and Part C README.md.\
+\
+Explain:\
+\
+\- Alert dashboard functionality.\
+\- Delayed shipment detection.\
+\- Seven-day boundary condition.\
+\- Difference between created_at and shipped_at.\
+\- Unknown shipment timestamp handling.\
+\- Multiple-open-ticket customer flags.\
+\- Priority classification rules.\
+\- Reference timestamp and demo mode.\
+\- Alert API endpoints.\
+\- SQL query and indexing strategy.\
+\- Dynamic alert recalculation.\
+\- Authentication requirements.\
+\- Testing commands.\
+\- Known limitations.\
+\
+Preserve all existing Part B documentation.\
+\
+\## 37. Final Validation\
+\
+Run:\
+\
+\- Backend alert tests.\
+\- Existing order API tests.\
+\- Existing ticket API tests.\
+\- Existing Part B backend regression tests.\
+\- Frontend tests.\
+\- Frontend lint.\
+\- Frontend build.\
+\- Database integrity checks.\
+\
+Report actual commands and results.\
+\
+Capture desktop and mobile screenshots if browser access is available.\
+\
+Do not claim tests or visual verification that were not performed.\
+\
+\## Restrictions\
+\
+\- Preserve all existing Part B functionality.\
+\- Preserve Order Management and Support Studio.\
+\- Preserve administrator authentication.\
+\- Preserve the approved coffee-themed design.\
+\- Use actual SQLite records.\
+\- Do not fabricate alert counts.\
+\- Do not invent shipment timestamps.\
+\- Do not call Groq.\
+\- Do not call courier tracking APIs.\
+\- Do not send external notifications.\
+\- Do not introduce unnecessary dependencies.\
+\- Do not add customer registration or login.\
+\- Do not automatically issue refunds.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Protected alert APIs.\
+2\. Delayed shipment detection.\
+3\. Multiple-open-ticket customer flags.\
+4\. Unknown shipment timestamp handling.\
+5\. Transparent priority classification.\
+6\. Actual alert summary statistics.\
+7\. Premium Attention Center dashboard.\
+8\. Responsive alert tables.\
+9\. Search, filters and pagination.\
+10\. Order Management integration.\
+11\. Support Studio integration.\
+12\. Dynamic alert recalculation.\
+13\. Reference timestamp handling.\
+14\. Backend test results.\
+15\. Frontend test results.\
+16\. Build and lint results.\
+17\. Screenshots if available.\
+18\. Files created or modified.\
+19\. Updated documentation.\
+20\. Known limitations and assumptions.\
+\
+Explain the important Python functions, SQL queries and React components in simple language.\
+\
+Stop after completing Task 14.\
+\
+Wait for my approval before starting Task 15 – Complete Application Integration, Security Review and Final Testing.
+
+[2026-12-14T09:59:07.003Z | source line 3854 | assistant]
+I’ll use the PDF skill to confirm the assignment’s alert rules, then verify the existing order and ticket data before building the protected Attention Center.
+
+[2026-12-14T09:59:39.557Z | source line 3873 | assistant]
+The dataset, SQLite integrity checks, and all 60 existing backend tests passed. I’ll default the dashboard to the dataset’s fixed demo timestamp and keep the current-time option explicit. Missing shipment dates will appear in their own category.
+
+[2026-12-14T12:21:18.224Z | source line 3897 | user]
+continue to work
+
+[2026-12-14T12:26:24.422Z | source line 3922 | user]
+\# Task 14 – Smart Alerts and Customer Support Flags\
+\
+Continue working on the DailyBrew-Internship project.\
+\
+We are implementing Part C – Order Tracking and Customer Support System.\
+\
+Our application follows a two-portal architecture:\
+\
+1\. Public Customer Portal – Brew Buddy.\
+2\. Protected Admin Portal – Admin Studio.\
+\
+Technology stack:\
+\
+\- React\
+\- Vite\
+\- Tailwind CSS\
+\- Lucide React\
+\- Framer Motion\
+\- Recharts\
+\- Axios\
+\- FastAPI\
+\- Python\
+\- SQLite\
+\
+Implement a complete, premium Alerts & Flags dashboard inside the protected Admin Studio.\
+\
+Preserve all existing Part B functionality, administrator authentication, Order Management, Support Studio and the approved coffee-themed design.\
+\
+\## 1. Review Previous Work\
+\
+Before implementation:\
+\
+\- Read AGENTS.md and README.md.\
+\- Review the original internship assignment PDF.\
+\- Verify completion of Tasks 10, 11, 12 and 13.\
+\- Review generated order and support ticket datasets.\
+\- Review dataset_summary.json.\
+\- Review SQLite schema and indexes.\
+\- Review existing database connection modules.\
+\- Review order_service.py.\
+\- Review ticket_service.py.\
+\- Review reply_service.py.\
+\- Review existing order and ticket APIs.\
+\- Review administrator authentication dependencies.\
+\- Review AdminLayout and AdminSidebar.\
+\- Review Order Management and Support Studio components.\
+\- Review existing frontend and backend tests.\
+\- Check current Git status.\
+\
+Run relevant existing tests.\
+\
+Report missing files, incomplete tasks and inconsistent data.\
+\
+Do not assume previous tasks are complete without verification.\
+\
+\## 2. Main Objective\
+\
+Create a proactive customer support monitoring system that identifies:\
+\
+\- Orders shipped more than seven days ago that remain undelivered.\
+\- Customers with more than one open support ticket.\
+\- Shipped orders with unavailable shipment timestamps.\
+\- High-priority cases based on transparent, documented rules.\
+\
+Allow administrators to investigate flagged records through existing Order Management and Support Studio functionality.\
+\
+All alerts must be calculated from actual SQLite records.\
+\
+Do not use hardcoded alert counts.\
+\
+\## 3. Backend Architecture\
+\
+Create or update:\
+\
+backend/\
+&#x20;   routers/\
+&#x20;       alerts.py\
+&#x20;   services/\
+&#x20;       alert_service.py\
+&#x20;   tests/\
+&#x20;       test_alerts.py\
+\
+Reuse the existing SQLite database, connection modules, order services and ticket services.\
+\
+Do not create another database.\
+\
+Keep the implementation modular and beginner-friendly.\
+\
+\## 4. Delayed Shipment Detection\
+\
+Implement a reusable function to identify delayed shipments.\
+\
+An order qualifies only when:\
+\
+\- Order status is shipped.\
+\- shipped_at is available.\
+\- Shipment age is strictly greater than seven days.\
+\- The order remains undelivered.\
+\
+Use the actual shipment timestamp.\
+\
+Do not use created_at as a substitute for shipped_at.\
+\
+Exclude:\
+\
+\- Packed orders.\
+\- Delivered orders.\
+\- Returned orders.\
+\- Orders shipped exactly seven days ago.\
+\- Orders shipped less than seven days ago.\
+\- Shipped orders with unknown shipment timestamps.\
+\
+Calculate shipment age using consistent timezone-aware timestamps.\
+\
+Compare exact elapsed time rather than rounded whole-day values.\
+\
+\## 5. Reference Time Handling\
+\
+The generated dataset uses a documented synthetic reference timestamp.\
+\
+Support a configurable reference time for deterministic demonstrations and testing.\
+\
+Provide two clearly distinguished modes where practical:\
+\
+\- Demo mode using the dataset reference timestamp.\
+\- Current-time mode using the actual current time.\
+\
+Use a consistent reference timestamp throughout each alert calculation.\
+\
+Display the active reference timestamp in the dashboard.\
+\
+Clearly identify demo mode.\
+\
+Do not silently change the reference date.\
+\
+Do not present synthetic historical alerts as real customer incidents.\
+\
+Use fixed reference timestamps in automated tests.\
+\
+\## 6. Delayed Shipment Details\
+\
+For every delayed shipment, return:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- Order creation timestamp.\
+\- Shipment timestamp.\
+\- Order status.\
+\- Courier.\
+\- AWB.\
+\- Product details.\
+\- Order amount.\
+\- Shipment age.\
+\- Time beyond the seven-day threshold.\
+\- Priority.\
+\- Alert reason.\
+\
+Use actual database values.\
+\
+Return null for unavailable optional fields.\
+\
+Do not invent tracking information or estimated delivery dates.\
+\
+\## 7. Customer Flag Detection\
+\
+Identify customers with more than one open support ticket.\
+\
+Use SQL grouping and aggregation.\
+\
+Count only tickets with status open.\
+\
+Group by customer phone number.\
+\
+A customer qualifies when the open ticket count is greater than one.\
+\
+Exclude:\
+\
+\- Customers with no open tickets.\
+\- Customers with exactly one open ticket.\
+\- Customers with multiple closed tickets but only one open ticket.\
+\
+Return one customer flag per qualifying customer.\
+\
+Do not create duplicate customer flags.\
+\
+\## 8. Flagged Customer Details\
+\
+For each flagged customer, return:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\- Open ticket count.\
+\- Closed ticket count.\
+\- Total ticket count.\
+\- Latest open ticket timestamp.\
+\- Latest order, when available.\
+\- Relevant open ticket IDs.\
+\- Priority.\
+\- Flag reason.\
+\
+Allow administrators to view:\
+\
+\- Complete customer order history.\
+\- Associated open support tickets.\
+\
+Do not infer customer sentiment or satisfaction from ticket count alone.\
+\
+\## 9. Unknown Shipment Dates\
+\
+Create a separate data-quality category for shipped orders with missing shipment timestamps.\
+\
+These orders must not be automatically classified as delayed.\
+\
+Display:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Courier.\
+\- AWB.\
+\- Available order details.\
+\- Reason: Shipment timestamp unavailable.\
+\
+Explain that shipment age cannot be calculated.\
+\
+Provide an action to inspect the order.\
+\
+Preserve original assignment records with unknown timestamps.\
+\
+Do not fabricate missing dates.\
+\
+\## 10. Priority Classification\
+\
+Implement simple, transparent priority rules.\
+\
+Suggested delayed shipment rules:\
+\
+\- Medium: shipment age greater than seven days but less than fourteen days.\
+\- High: shipment age fourteen days or more.\
+\
+Suggested customer flag rules:\
+\
+\- Medium: exactly two open support tickets.\
+\- High: three or more open support tickets.\
+\
+These are application-level prioritization choices, not original assignment requirements.\
+\
+Document the rules.\
+\
+Keep the thresholds centralized and easy to change.\
+\
+Do not use AI-generated risk scores.\
+\
+Do not label unknown shipment timestamps as high-priority delays without evidence.\
+\
+\## 11. Alert Summary Statistics\
+\
+Return actual calculated values:\
+\
+\- Delayed shipment count.\
+\- Flagged customer count.\
+\- High-priority shipment count.\
+\- High-priority customer flag count.\
+\- Combined high-priority alert count.\
+\- Unknown shipment timestamp count.\
+\- Reference timestamp.\
+\- Active reference mode.\
+\
+Clearly distinguish alert records from unique customers.\
+\
+A customer may have multiple delayed orders and also have a customer flag.\
+\
+Do not present the combined alert count as a unique customer count.\
+\
+Do not invent statistics.\
+\
+\## 12. Protected FastAPI Endpoints\
+\
+Implement the following endpoints or equivalent routes consistent with the existing architecture.\
+\
+GET /api/admin/alerts/summary\
+\
+Return actual alert summary statistics.\
+\
+GET /api/admin/alerts/delayed-shipments\
+\
+Return paginated delayed shipment records.\
+\
+GET /api/admin/alerts/flagged-customers\
+\
+Return paginated flagged customer records.\
+\
+GET /api/admin/alerts/unknown-shipment-dates\
+\
+Return paginated shipped orders with unavailable shipment dates.\
+\
+Support appropriate query parameters:\
+\
+\- page\
+\- page_size\
+\- priority\
+\- q\
+\- sort_order\
+\
+Use Pydantic response models.\
+\
+Protect every endpoint using existing administrator authentication dependencies.\
+\
+Do not introduce a separate authentication system.\
+\
+\## 13. Pagination, Search and Filtering\
+\
+Implement server-side pagination.\
+\
+Default page size: 20.\
+\
+Maximum page size: 100.\
+\
+Delayed shipment search should support:\
+\
+\- Order ID.\
+\- Customer name.\
+\- Customer phone number.\
+\- AWB.\
+\
+Flagged customer search should support:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\
+Support priority filters:\
+\
+\- All priorities.\
+\- High.\
+\- Medium.\
+\
+Use deterministic sorting.\
+\
+Default delayed shipment ordering:\
+\
+Oldest shipment first, followed by order ID.\
+\
+Default customer flag ordering:\
+\
+Open ticket count descending, followed by latest open ticket timestamp descending and customer phone number.\
+\
+Use parameterized SQL queries.\
+\
+Validate all query parameters.\
+\
+\## 14. SQL Query Efficiency\
+\
+Reuse existing indexes where possible.\
+\
+Review indexes supporting:\
+\
+\- Order status and shipped_at.\
+\- Customer phone and order creation date.\
+\- Ticket status and customer phone.\
+\- Customer phone and ticket status.\
+\
+Use efficient SQL queries.\
+\
+Avoid retrieving all records into Python solely to count or filter them.\
+\
+Avoid N+1 database queries.\
+\
+Use EXPLAIN QUERY PLAN to inspect important alert queries.\
+\
+Add new indexes only when justified.\
+\
+Document the query and indexing strategy for approximately 100,000 orders.\
+\
+Do not claim performance improvements without measurement.\
+\
+\## 15. Dynamic Alert Updates\
+\
+Calculate alerts dynamically from current database state.\
+\
+Do not create permanent alert records unless necessary.\
+\
+When an administrator closes or reopens a support ticket:\
+\
+\- Recalculate relevant customer flags.\
+\- Refresh alert summary statistics.\
+\- Remove a customer flag when their open ticket count becomes one or zero.\
+\- Restore the flag when their open ticket count becomes greater than one.\
+\
+Use fresh API requests when entering or refreshing the dashboard.\
+\
+Do not require database regeneration.\
+\
+Do not automatically dismiss valid shipment alerts.\
+\
+Do not add fake real-time WebSocket functionality.\
+\
+\## 16. Frontend Route and Navigation\
+\
+Implement:\
+\
+/admin/alerts\
+\
+Use existing AdminLayout and ProtectedRoute.\
+\
+Activate Alerts & Flags in AdminSidebar.\
+\
+Preserve:\
+\
+\- Performance Lab.\
+\- Knowledge Library.\
+\- Chatbot Playground.\
+\- Order Management.\
+\- Support Tickets.\
+\- Administrator profile.\
+\- Sign out.\
+\- Mobile navigation.\
+\
+Keep all alert functionality administrator-only.\
+\
+\## 17. Premium Visual Design\
+\
+Maintain the approved Daily Brew coffee-themed design.\
+\
+Use existing theme tokens.\
+\
+Preferred palette:\
+\
+\- Espresso: #2C1810\
+\- Coffee Brown: #6F4E37\
+\- Caramel: #C68B59\
+\- Warm Cream: #F5EBDD\
+\- Vanilla: #FFFCF7\
+\- Sage Green: #84967C\
+\
+Use muted amber and rose tones for attention indicators.\
+\
+Page eyebrow:\
+\
+CARE BEYOND EVERY ORDER\
+\
+Page heading:\
+\
+Attention Center.\
+\
+Subtitle:\
+\
+Stay ahead of delays and give every customer the care they deserve.\
+\
+Use elegant typography, rounded cards, warm surfaces, subtle borders and restrained animations.\
+\
+Avoid excessive red warning colors.\
+\
+\## 18. Alert Overview Cards\
+\
+Create responsive KPI cards for:\
+\
+\- Delayed Shipments.\
+\- Flagged Customers.\
+\- High-Priority Alerts.\
+\- Unknown Shipment Dates.\
+\
+Use actual summary API values.\
+\
+Each card should contain:\
+\
+\- Relevant Lucide icon.\
+\- Actual count.\
+\- Concise explanation.\
+\- Appropriate attention styling.\
+\
+Make cards useful navigation shortcuts to the corresponding alert category where appropriate.\
+\
+Do not display fake growth percentages.\
+\
+\## 19. Attention Banner\
+\
+Create a premium espresso-colored attention banner.\
+\
+When active alerts exist, display:\
+\
+Some orders need a little extra care.\
+\
+Supporting text:\
+\
+Review shipment delays and repeated customer concerns.\
+\
+When no active alerts exist, display a meaningful positive empty state.\
+\
+Keep unknown shipment date warnings visible separately.\
+\
+Do not display an all-clear message when the backend request failed.\
+\
+\## 20. Alert Category Tabs\
+\
+Create three functional tabs:\
+\
+1\. Delayed Shipments.\
+2\. Flagged Customers.\
+3\. Unknown Shipment Dates.\
+\
+Show actual category counts.\
+\
+Preserve selected category state.\
+\
+Reset pagination appropriately when changing categories.\
+\
+Support loading, empty and error states independently.\
+\
+\## 21. Delayed Shipments Table\
+\
+Create a responsive table with columns:\
+\
+\- Order ID.\
+\- Customer.\
+\- Courier.\
+\- AWB.\
+\- Shipment Date.\
+\- Shipment Age.\
+\- Priority.\
+\- Actions.\
+\
+Actions:\
+\
+\- View Order.\
+\- View Customer History.\
+\
+Reuse the existing Order Details Drawer and customer history functionality where practical.\
+\
+Show shipment age accurately.\
+\
+For a shipment exceeding seven days by less than one day, avoid displaying a misleading age that appears to meet the non-delayed boundary.\
+\
+Use appropriate day and hour formatting.\
+\
+Do not invent shipment information.\
+\
+\## 22. Flagged Customers Table\
+\
+Create a responsive table or card layout displaying:\
+\
+\- Customer name.\
+\- Customer phone number.\
+\- Open ticket count.\
+\- Closed ticket count.\
+\- Latest open ticket date.\
+\- Latest order status.\
+\- Priority.\
+\- Actions.\
+\
+Actions:\
+\
+\- View Customer Orders.\
+\- View Open Tickets.\
+\
+Integrate with existing Order Management and Support Studio.\
+\
+When navigating to Support Studio, apply the appropriate customer and open-ticket filters.\
+\
+Do not expose unrelated customer records.\
+\
+\## 23. Unknown Shipment Dates Table\
+\
+Display shipped orders that cannot be evaluated for delay.\
+\
+Include:\
+\
+\- Order ID.\
+\- Customer.\
+\- Courier.\
+\- AWB.\
+\- Shipment date status.\
+\- View Order action.\
+\
+Use a neutral data-quality indicator.\
+\
+Explain:\
+\
+Shipment age cannot be calculated because the shipment timestamp is unavailable.\
+\
+Do not show these records as confirmed delayed shipments.\
+\
+\## 24. Priority Badges\
+\
+Create a reusable AlertPriorityBadge component.\
+\
+Support:\
+\
+High:\
+\
+\- Muted rose styling.\
+\- AlertTriangle icon.\
+\
+Medium:\
+\
+\- Warm amber styling.\
+\- Clock or Flag icon.\
+\
+Unknown:\
+\
+\- Neutral styling.\
+\- CircleHelp icon.\
+\
+Use meaningful text and icons in addition to color.\
+\
+Maintain sufficient contrast.\
+\
+\## 25. Alert Explanation Panel\
+\
+Add a compact section explaining how alerts are calculated.\
+\
+Delayed shipments:\
+\
+Orders with status shipped and a known shipment timestamp older than seven days.\
+\
+Flagged customers:\
+\
+Customers with more than one open support ticket.\
+\
+Unknown shipment dates:\
+\
+Shipped orders without sufficient timestamp information.\
+\
+Explain the priority thresholds.\
+\
+Display the active reference timestamp and demo/current-time mode.\
+\
+Make the explanation accessible and easy to understand.\
+\
+\## 26. Refresh Functionality\
+\
+Add a Refresh action.\
+\
+Refresh actual alert summary and selected category records.\
+\
+Display the last successful refresh time.\
+\
+Do not display a successful refresh time if the request failed.\
+\
+Prevent duplicate refresh requests.\
+\
+Avoid stale responses overwriting newer results.\
+\
+Do not introduce unnecessary background polling.\
+\
+\## 27. CSV Export\
+\
+Optionally allow administrators to export the current displayed alert category page.\
+\
+Clearly identify the export scope.\
+\
+Reuse existing safe CSV export utilities.\
+\
+Protect against spreadsheet formula injection.\
+\
+Do not export the entire customer database automatically.\
+\
+Do not include secrets or internal metadata.\
+\
+Prioritize mandatory alert functionality before implementing optional export.\
+\
+\## 28. Frontend API Service\
+\
+Create or update alertService.js.\
+\
+Provide reusable functions:\
+\
+\- getAlertSummary()\
+\- getDelayedShipments(params)\
+\- getFlaggedCustomers(params)\
+\- getUnknownShipmentDates(params)\
+\
+Reuse existing Axios configuration.\
+\
+Preserve administrator cookie authentication.\
+\
+Handle request cancellation and stale responses.\
+\
+Use consistent error handling.\
+\
+\## 29. Suggested React Components\
+\
+Create reusable components where appropriate:\
+\
+\- AlertsPage\
+\- AlertOverviewCards\
+\- AttentionBanner\
+\- AlertCategoryTabs\
+\- DelayedShipmentsTable\
+\- FlaggedCustomersTable\
+\- UnknownShipmentDatesTable\
+\- AlertPriorityBadge\
+\- AlertFilters\
+\- AlertPagination\
+\- AlertRulesPanel\
+\
+Reuse existing components.\
+\
+Keep React code beginner-friendly.\
+\
+Avoid unnecessary abstraction.\
+\
+\## 30. Responsive Design\
+\
+Verify at:\
+\
+\- 1440px desktop.\
+\- 1280px laptop.\
+\- 1024px tablet.\
+\- 768px tablet.\
+\- 390px mobile.\
+\- 375px mobile.\
+\
+Ensure:\
+\
+\- Responsive KPI cards.\
+\- Readable alert tables.\
+\- Mobile-friendly alert cards where needed.\
+\- Accessible category tabs.\
+\- Usable search and filter controls.\
+\- Working order and ticket navigation.\
+\- No clipped text or buttons.\
+\- No unintended horizontal page overflow.\
+\
+Preserve existing responsive Admin Studio navigation.\
+\
+\## 31. Accessibility\
+\
+Ensure:\
+\
+\- Proper heading hierarchy.\
+\- Accessible form labels.\
+\- Visible keyboard focus.\
+\- Keyboard-operable tabs.\
+\- Meaningful alert labels.\
+\- Accessible icon buttons.\
+\- Screen-reader-friendly loading states.\
+\- Sufficient color contrast.\
+\- Reduced-motion support.\
+\
+Do not rely on color alone to communicate priority.\
+\
+\## 32. Security and Privacy\
+\
+All alert functionality must remain administrator-only.\
+\
+Requirements:\
+\
+\- Protect every alert API.\
+\- Reuse existing authentication.\
+\- Validate all query parameters.\
+\- Use parameterized SQL.\
+\- Do not expose customer information publicly.\
+\- Do not persist sensitive alert data in localStorage.\
+\- Clear sensitive state on logout.\
+\- Do not expose secrets.\
+\- Do not expose raw SQL errors.\
+\- Preserve existing security behavior.\
+\
+Do not add customer registration or login.\
+\
+\## 33. Backend Automated Testing\
+\
+Test:\
+\
+\- Shipped order older than seven days.\
+\- Shipped order exactly seven days old.\
+\- Shipped order seven days and one second old.\
+\- Shipped order younger than seven days.\
+\- Delivered order with long shipment duration.\
+\- Old packed order.\
+\- Returned order.\
+\- Shipped order with unknown shipment timestamp.\
+\- Consistent timezone handling.\
+\- Deterministic reference timestamp.\
+\- Customer with zero open tickets.\
+\- Customer with one open ticket.\
+\- Customer with two open tickets.\
+\- Customer with three or more open tickets.\
+\- Closed tickets excluded from flag calculations.\
+\- Customer flag removed after closing a ticket.\
+\- Customer flag restored after reopening a ticket.\
+\- Unique customer flags.\
+\- Priority threshold boundaries.\
+\- Alert summary accuracy.\
+\- Pagination.\
+\- Search.\
+\- Filtering.\
+\- Deterministic sorting.\
+\- Unauthorized requests.\
+\- SQL injection attempts.\
+\- Database unavailable errors.\
+\
+Use isolated temporary databases.\
+\
+Do not modify the main application database during tests.\
+\
+\## 34. Frontend Automated Testing\
+\
+Test:\
+\
+\- Protected Alerts & Flags route.\
+\- Actual summary response rendering.\
+\- Delayed shipment table.\
+\- Flagged customer table.\
+\- Unknown shipment date table.\
+\- Category tab switching.\
+\- Priority filtering.\
+\- Search.\
+\- Pagination.\
+\- Priority badges.\
+\- Reference timestamp display.\
+\- Demo mode labeling.\
+\- Order details navigation.\
+\- Customer history navigation.\
+\- Support ticket navigation.\
+\- Refresh functionality.\
+\- Empty states.\
+\- Error states.\
+\- Stale response handling.\
+\- Expired administrator session.\
+\- Logout state cleanup.\
+\
+Use mocked API responses in tests only.\
+\
+Do not use mock data in the production interface.\
+\
+\## 35. Manual Verification\
+\
+Run the existing FastAPI backend and React frontend.\
+\
+Verify:\
+\
+\- Actual delayed shipment count.\
+\- Actual flagged customer count.\
+\- Actual high-priority alert count.\
+\- Actual unknown shipment timestamp count.\
+\- Shipment age calculations.\
+\- Priority classifications.\
+\- Order Details Drawer integration.\
+\- Customer history integration.\
+\- Support Studio integration.\
+\- Search and filters.\
+\- Pagination.\
+\- Refresh behavior.\
+\- Mobile responsiveness.\
+\
+Verify a customer with exactly two open tickets.\
+\
+Close one synthetic ticket.\
+\
+Confirm the customer flag disappears after refresh.\
+\
+Reopen the ticket.\
+\
+Confirm the flag returns.\
+\
+Restore the original ticket status after verification.\
+\
+Do not permanently alter original assignment sample records.\
+\
+If browser verification is unavailable, report the limitation explicitly.\
+\
+\## 36. Documentation\
+\
+Update root README.md and Part C README.md.\
+\
+Explain:\
+\
+\- Alert dashboard functionality.\
+\- Delayed shipment detection.\
+\- Seven-day boundary condition.\
+\- Difference between created_at and shipped_at.\
+\- Unknown shipment timestamp handling.\
+\- Multiple-open-ticket customer flags.\
+\- Priority classification rules.\
+\- Reference timestamp and demo mode.\
+\- Alert API endpoints.\
+\- SQL query and indexing strategy.\
+\- Dynamic alert recalculation.\
+\- Authentication requirements.\
+\- Testing commands.\
+\- Known limitations.\
+\
+Preserve all existing Part B documentation.\
+\
+\## 37. Final Validation\
+\
+Run:\
+\
+\- Backend alert tests.\
+\- Existing order API tests.\
+\- Existing ticket API tests.\
+\- Existing Part B backend regression tests.\
+\- Frontend tests.\
+\- Frontend lint.\
+\- Frontend build.\
+\- Database integrity checks.\
+\
+Report actual commands and results.\
+\
+Capture desktop and mobile screenshots if browser access is available.\
+\
+Do not claim tests or visual verification that were not performed.\
+\
+\## Restrictions\
+\
+\- Preserve all existing Part B functionality.\
+\- Preserve Order Management and Support Studio.\
+\- Preserve administrator authentication.\
+\- Preserve the approved coffee-themed design.\
+\- Use actual SQLite records.\
+\- Do not fabricate alert counts.\
+\- Do not invent shipment timestamps.\
+\- Do not call Groq.\
+\- Do not call courier tracking APIs.\
+\- Do not send external notifications.\
+\- Do not introduce unnecessary dependencies.\
+\- Do not add customer registration or login.\
+\- Do not automatically issue refunds.\
+\- Do not commit or push to GitHub.\
+\
+\## Final Deliverables\
+\
+Provide:\
+\
+1\. Protected alert APIs.\
+2\. Delayed shipment detection.\
+3\. Multiple-open-ticket customer flags.\
+4\. Unknown shipment timestamp handling.\
+5\. Transparent priority classification.\
+6\. Actual alert summary statistics.\
+7\. Premium Attention Center dashboard.\
+8\. Responsive alert tables.\
+9\. Search, filters and pagination.\
+10\. Order Management integration.\
+11\. Support Studio integration.\
+12\. Dynamic alert recalculation.\
+13\. Reference timestamp handling.\
+14\. Backend test results.\
+15\. Frontend test results.\
+16\. Build and lint results.\
+17\. Screenshots if available.\
+18\. Files created or modified.\
+19\. Updated documentation.\
+20\. Known limitations and assumptions.\
+\
+Explain the important Python functions, SQL queries and React components in simple language.\
+\
+Stop after completing Task 14.\
+\
+Wait for my approval before starting Task 15 – Complete Application Integration, Security Review and Final Testing.
+
+[2026-12-14T12:26:41.863Z | source line 3927 | assistant]
+The alert queries now return 30 delayed shipments, 31 flagged customers, and one shipped order missing its shipment date in demo mode. I’ll finish the dashboard and verify that closing and reopening a synthetic ticket removes and restores its customer flag.
+
+[2026-12-14T12:34:55.907Z | source line 4075 | assistant]
+Chrome confirmed that closing one of a synthetic customer’s two open tickets dropped the flagged-customer count from 31 to 30. Reopening it restored the count to 31. I also changed the mobile tables to stacked cards so the record actions stay visible without horizontal scrolling.
+
+[2026-12-14T12:35:34.569Z | source line 4095 | assistant]
+**Task 14 is complete.** Sign in to Admin Studio and open [Alerts & Flags](http://127.0.0.1:5173/admin/alerts). The Attention Center supports search, priority filters, pagination, and direct links to Order Management and the selected customer’s open tickets in Support Studio.
+
+| Alert | Actual count at 14 Dec 2026, 12:00 noon IST |
+|---|---:|
+| Delayed shipments | 30 |
+| Customers with multiple open tickets | 31 |
+| High-priority alert records | 18 (16 shipments and 2 customer flags) |
+| Shipped orders with unknown shipment dates | 1 |
+
+SQLite uses the recorded shipment time and excludes orders that are exactly seven days old. The synthetic order shipped **seven days and one second** before the demo reference qualified. The original order `DB10231` remained in the unknown-date category. The dashboard defaults to the dataset’s demo clock, and current-time mode captures a new reference each time you refresh.
+
+I verified in Chrome that closing one of a synthetic customer’s two open tickets removed their flag and dropped the count to **30**. Reopening it restored the flag and the count to **31**. This check used a temporary SQLite copy. The application database passed validation against the original seed records afterward. SQLite’s query plans confirmed use of the shipment-time, customer-ticket, and customer-order-history indexes.
+
+**Verification:** 67 backend tests, 41 frontend tests, and 24 Part C data and database tests passed. Chrome checks passed at all six requested widths, including mobile cards, both workflow handoffs, refresh recovery, and session expiry. The production build passed with a Vite bundle-size warning. The frontend has no lint script.
+
+The main changes are the [React dashboard](<[project root]/frontend/src/pages/admin/Alerts.jsx>), [protected alert routes](<[project root]/backend/routers/alerts.py>), and [SQLite alert queries](<[project root]/backend/services/alert_service.py>). Both READMEs were updated. The [Part C guide](<[project root]/part-c-order-tracking/README.md>) records the rules, API parameters, test commands, and indexing strategy.
+
+[Desktop](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task14-alerts-desktop.png>) · [Mobile overview](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task14-alerts-mobile.png>) · [Mobile alert record](<[local home]/.codex/visualizations/2026/12/13/01a26f92-47ef-7672-849c-85234f2bc969/task14-alerts-mobile-records.png>)
+
+Alerts reflect saved SQLite records and recalculate on entry or refresh. The alert workload was not benchmarked at 100,000 orders. Git status was unavailable because the workspace has no `.git` directory.
+
+I’ll wait for your approval before starting Task 15.
