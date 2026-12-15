@@ -1,5 +1,7 @@
 # Brew Buddy live evaluation and proposed quality review
 
+This is the historical proposal for the original attempts. The [approved official comparison](20261215T094411Z-official-q04-retry/comparison_report.md) includes the successful Smart Strict Q04 retry and all 30 human-approved scores.
+
 The official baseline and improved strict runs used the same 15 questions and shared Groq model settings. The hybrid run used its own 10-question dataset. Scores below are proposed for independent review. The quality score fields in the raw CSV files are still blank.
 
 ## Official performance

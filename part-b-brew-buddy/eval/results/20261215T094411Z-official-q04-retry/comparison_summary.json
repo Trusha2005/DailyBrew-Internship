@@ -1,0 +1,107 @@
+{
+  "suite": "official",
+  "modes": [
+    "baseline",
+    "strict"
+  ],
+  "model": "openai/gpt-oss-20b",
+  "question_ids": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15"
+  ],
+  "pricing": {
+    "model": "openai/gpt-oss-20b",
+    "currency": "USD",
+    "input_per_million": 0.17,
+    "output_per_million": 0.36,
+    "cached_input_per_million": 0.09,
+    "source_url": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+    "verified_on": "2026-12-14",
+    "assumption": "All prompt tokens at standard input rate. Cached counts are not exposed by call_llm. Output uses provider completion tokens, including reported reasoning usage."
+  },
+  "usd_to_inr": 92.7024,
+  "latency_boundary": "Elapsed wall time around the chatbot call, through response or failure, before CSV writing.",
+  "stop_reason": null,
+  "metrics": {
+    "baseline": {
+      "total_questions": 15,
+      "recorded_questions": 15,
+      "unprocessed_questions": 0,
+      "successful_responses": 15,
+      "local_responses": 0,
+      "failed_responses": 0,
+      "rows_with_token_usage": 15,
+      "rows_missing_token_usage": 0,
+      "known_input_tokens": 20109,
+      "known_output_tokens": 2644,
+      "known_total_tokens": 22753,
+      "average_input_tokens": 1340.6,
+      "average_output_tokens": 176.26666666666668,
+      "average_total_tokens": 1516.8666666666666,
+      "average_latency_s": 0.9191430333342093,
+      "estimated_known_input_cost": 0.00341853,
+      "estimated_known_output_cost": 0.00095184,
+      "estimated_known_usage_cost": 0.00437037,
+      "estimated_total_api_cost": 0.00437037,
+      "estimated_cost_per_1000_questions": 0.291358,
+      "estimated_inr_per_1000_questions": 27.0095858592,
+      "reviewed_answers": 15,
+      "good_answers": 9
+    },
+    "strict": {
+      "total_questions": 15,
+      "recorded_questions": 15,
+      "unprocessed_questions": 0,
+      "successful_responses": 15,
+      "local_responses": 0,
+      "failed_responses": 0,
+      "rows_with_token_usage": 15,
+      "rows_missing_token_usage": 0,
+      "known_input_tokens": 7009,
+      "known_output_tokens": 2118,
+      "known_total_tokens": 9127,
+      "average_input_tokens": 467.26666666666665,
+      "average_output_tokens": 141.2,
+      "average_total_tokens": 608.4666666666667,
+      "average_latency_s": 0.8607501200012242,
+      "estimated_known_input_cost": 0.00119153,
+      "estimated_known_output_cost": 0.00076248,
+      "estimated_known_usage_cost": 0.00195401,
+      "estimated_total_api_cost": 0.00195401,
+      "estimated_cost_per_1000_questions": 0.13026733333333335,
+      "estimated_inr_per_1000_questions": 12.0760944416,
+      "reviewed_answers": 15,
+      "good_answers": 12
+    }
+  },
+  "comparison": {
+    "input_token_reduction_pct": 65.14495996817345,
+    "total_token_reduction_pct": 59.886608359337224,
+    "estimated_cost_reduction_pct": 55.289597905898134,
+    "latency_difference_s_improved_minus_baseline": -0.05839291333298513,
+    "latency_improvement_pct": 6.352973499800537
+  },
+  "previous_stops": [
+    {
+      "question_id": "Q04",
+      "mode": "strict",
+      "error_code": "rate_limit"
+    }
+  ],
+  "source_run": "20261213T183415Z-official-intwwaaa",
+  "supplemental_retry": "strict_q04_retry.json",
+  "original_run_started_at_utc": "2026-12-13T18:34:15Z"
+}

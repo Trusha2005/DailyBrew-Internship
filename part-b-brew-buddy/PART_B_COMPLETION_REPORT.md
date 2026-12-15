@@ -1,5 +1,7 @@
 # Part B completion report
 
+The December 14 audit below records the original run. On December 15, 2026, the project author approved the completed official comparison, including the successful Smart Strict Q04 retry. Final scores are Baseline 9/15 and Smart Strict 12/15. The [approved evaluation report](eval/results/20261215T094411Z-official-q04-retry/comparison_report.md) includes the current results.
+
 Audit date **December 14, 2026**, Asia/Kolkata. Scope covers the original Part B assignment, the local customer and admin applications, saved evaluation evidence, and an application-level security review.
 
 Task 15 repeated the offline and browser checks and documented the author's explicit choice of React in [AI_NOTES.md](../AI_NOTES.md). Test counts below describe the original Part B audit. See the [final test report](../docs/FINAL_TEST_REPORT.md) for current counts and [submission readiness](../docs/SUBMISSION_READINESS.md) for remaining author review and submission work.

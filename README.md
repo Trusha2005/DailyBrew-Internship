@@ -327,7 +327,7 @@ Admin Studio has a split-screen sign-in page and a separate shell with Performan
 
 ## Current development status
 
-The baseline and improved chatbots, evaluation runner, FastAPI backend, React chat, and protected Performance Lab, Knowledge Library, and Chatbot Playground are in place. Proposed quality scores are ready for independent review. One official strict request failed with HTTP 429 and remains recorded as a failure. Part C Order Management, Support Tickets, and Alerts & Flags are available in Admin Studio.
+The baseline and improved chatbots, evaluation runner, FastAPI backend, React chat, and protected Performance Lab, Knowledge Library, and Chatbot Playground are in place. An authorized retry filled the missing Smart Strict Q04 answer. The original HTTP 429 remains in the evaluation history. The project author approved all 30 official answer scores on December 15, 2026. Part C Order Management, Support Tickets, and Alerts & Flags are available in Admin Studio.
 
 ### Run and review the official evaluation
 
@@ -369,16 +369,16 @@ Add `--usd-to-inr` followed by a documented positive conversion rate to save an 
 
 ### Official evaluation results · December 14, 2026
 
-The baseline answered all 15 questions. Improved strict answered 14. Groq returned HTTP 429 on improved strict Q04, and the paced continuation finished the remaining questions without retrying that row. The cost and token comparison below uses the 14 questions for which both versions have complete measurements.
+The original evaluation recorded 15 Baseline answers and 14 Smart Strict answers. Smart Strict Q04 received HTTP 429. One authorized retry on December 15, 2026 produced the missing answer with the original question, model and generation settings. The completed comparison uses 15 successful answers per version, including the separately timed Q04 retry. Prior successful responses and the original failed attempt were preserved.
 
 | Version | Avg. input tokens | Avg. output tokens | Estimated cost per 1,000 questions (₹) | Avg. latency | Human-approved good answers (out of 15) |
 |---|---:|---:|---:|---:|---:|
-| Baseline | 1,340.50 | 181.93 | ₹27.20 | 0.926 s | Pending review |
-| Smart Strict (Mine) | 467.36 | 145.71 | ₹12.23 | 0.845 s | Pending review |
+| Baseline | 1,340.60 | 176.27 | ₹27.01 | 0.919 s | 9/15 |
+| Smart Strict (Mine) | 467.27 | 141.20 | ₹12.08 | 0.861 s | 12/15 |
 
-On these 14 pairs, improved strict used 65.14% fewer input tokens and 59.73% fewer total tokens. The standard-rate cost estimate fell 55.04%, and average latency fell 8.76%. Q04's failed request has unknown usage, so complete 15-question strict cost and token savings remain unavailable. Costs use ₹92.7024 per US dollar, the December 11, 2026 FBIL reference rate published by RBI. The proposed scores are 9/15 for Baseline and 11/15 for Smart Strict, with the Q04 service failure counted as a proposed fail. Both totals await independent review. [RBI exchange rates](https://www.rbi.org.in/?Id=420)
+Across the completed comparison, Smart Strict used 65.14% fewer input tokens and 59.89% fewer total tokens. Estimated cost fell 55.29%, and average response latency fell 6.35%. These figures use the successful attempts. Usage for the failed Q04 attempt is unknown, so the figures do not represent the full cost of all attempts. Costs use the saved rate of ₹92.7024 per US dollar, the December 11, 2026 FBIL reference rate published by RBI. [RBI exchange rates](https://www.rbi.org.in/?Id=420)
 
-[Official results JSON](part-b-brew-buddy/eval/results/20261213T183415Z-official-intwwaaa/comparison_summary.json) · [Per-question review](part-b-brew-buddy/eval/results/live_evaluation_review.md)
+[Approved evaluation report](part-b-brew-buddy/eval/results/20261215T094411Z-official-q04-retry/comparison_report.md) · [Completed results JSON](part-b-brew-buddy/eval/results/20261215T094411Z-official-q04-retry/comparison_summary.json) · [Q04 attempt history](part-b-brew-buddy/eval/results/20261215T094411Z-official-q04-retry/strict_q04_retry.json) · [Original results JSON](part-b-brew-buddy/eval/results/20261213T183415Z-official-intwwaaa/comparison_summary.json)
 
 The separate hybrid run returned 10 of 10 API responses. It used 5,032 input and 2,673 output tokens, averaged 0.985 seconds, and had an estimated cost of US$0.001818. Its proposed quality score is 5/10. The review flags inaccurate preparation guidance and cases where general knowledge blurred into Daily Brew-specific claims. [Hybrid results JSON](part-b-brew-buddy/eval/results/20261213T184456Z-hybrid-b6yc70ri/hybrid_summary.json)
 
@@ -388,7 +388,7 @@ Sign in to [Admin Studio](http://127.0.0.1:5173/admin/login) and open [Performan
 
 - **Overview** shows the official comparison above, token and cost usage, latency, delivery counts, and human review progress. Cost switches to USD if the saved INR conversion lacks verified provenance. The methodology panel links to the pricing and exchange-rate sources recorded with the run.
 - **Evaluation Explorer** shows all 15 fixed questions, including any missing attempts, with search, category and review filters, the rubric, side-by-side answers, and context from the protected knowledge base. Proposed verdicts are labeled separately. Retrieved entries show what was supplied to the model.
-- **Brew your savings** multiplies the saved estimated cost per 1,000 questions by monthly volume ÷ 1,000 for each version. Monthly savings equal Baseline cost minus Smart Strict cost. Annual savings multiply the monthly difference by 12. Estimates assume similar questions, token usage, and provider pricing. The current projection uses the 14 measured pairs.
+- **Brew your savings** multiplies the saved estimated cost per 1,000 questions by monthly volume ÷ 1,000 for each version. Monthly savings equal Baseline cost minus Smart Strict cost. Annual savings multiply the monthly difference by 12. Estimates assume similar questions, token usage, and provider pricing. The current projection uses 15 measured pairs.
 - **Hybrid Analysis** uses the separate 10-question run. It contains no medical example. The official Explorer contains the medical safety question. **Playground Analytics** uses the current administrator session's manual experiments and displays known usage with measurement counts.
 - **Export Results** downloads the official comparison CSV, detailed evaluation CSV, or evaluation summary JSON. Exports preserve unknown values and pending reviews and escape spreadsheet-formula prefixes in text. These downloads use the protected results already loaded in the dashboard and leave the source files untouched.
 

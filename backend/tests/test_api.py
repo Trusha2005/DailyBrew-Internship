@@ -158,29 +158,32 @@ class ApiTests(unittest.TestCase):
         self.assertEqual([entry["id"] for entry in result["entries"]], ["kb-001", "kb-011"])
         self.assertEqual(self.client.get("/api/knowledge", params={"topic": "coffee"}).json()["count"], 0)
 
-    def test_actual_analytics_are_offline_and_quality_stays_pending(self):
+    def test_actual_analytics_are_offline_and_report_approved_quality(self):
         with patch("llm_client.check_configuration") as configure:
             summary = self.client.get("/api/analytics/summary").json()
             results = self.client.get("/api/analytics/results").json()
             hybrid = self.client.get("/api/analytics/hybrid").json()
         configure.assert_not_called()
         self.assertEqual(summary["status"], "complete")
-        self.assertEqual(summary["metrics"]["strict"]["failed_responses"], 1)
-        self.assertIsNone(summary["metrics"]["strict"]["estimated_inr_per_1000_questions"])
-        self.assertEqual(summary["matched_successful_pairs"]["question_count"], 14)
-        self.assertAlmostEqual(summary["matched_successful_pairs"]["metrics"]["strict"]["estimated_inr_per_1000_questions"], 12.22817, places=5)
-        self.assertIsNone(summary["quality"]["strict"]["human_approved_good_answers"])
-        self.assertEqual(summary["quality"]["strict"]["proposed_good_answers"], 11)
+        self.assertEqual(summary["metrics"]["strict"]["failed_responses"], 0)
+        self.assertEqual(summary["matched_successful_pairs"]["question_count"], 15)
+        self.assertAlmostEqual(summary["metrics"]["strict"]["estimated_inr_per_1000_questions"], 12.07609, places=5)
+        for mode, expected_score in (("baseline", 9), ("strict", 12)):
+            with self.subTest(mode=mode):
+                quality = summary["quality"][mode]
+                self.assertEqual(quality["status"], "approved")
+                self.assertEqual(quality["human_reviewed_count"], 15)
+                self.assertEqual(quality["human_approved_good_answers"], expected_score)
+                self.assertEqual(summary["metrics"][mode]["good_answers"], expected_score)
+                self.assertEqual(sum(row["quality_score"] for row in results["results"][mode]), expected_score)
         self.assertEqual(summary["exchange_rate"]["date"], "2026-12-11")
         self.assertEqual(summary["pricing"]["verified_on"], "2026-12-14")
-        self.assertEqual(summary["started_at"], "2026-12-13T18:34:15+00:00")
-        self.assertEqual(summary["quality"]["strict"]["human_approved_pass_count"], 0)
         self.assertNotIn("results", summary)
         row = results["results"]["strict"][3]
         self.assertEqual(row["question_id"], "Q04")
-        self.assertEqual(row["proposed_review"]["verdict"], "FAIL")
-        self.assertIsNone(row["quality_score"])
-        self.assertIsNone(row["total_tokens"])
+        self.assertEqual(row["response_status"], "api_success")
+        self.assertEqual(row["quality_score"], 1)
+        self.assertEqual(row["total_tokens"], 544)
         self.assertIn("kb-001", results["knowledge_entries"])
         self.assertEqual([item["question_id"] for item in results["questions"]],
                          [f"Q{i:02d}" for i in range(1, 16)])
